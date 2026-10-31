@@ -42,6 +42,39 @@
     });
   });
 
+  // === Pronunciation ("Pronounced 'Lĕh-'nérd 'Skin-'nérd") ===
+  // Browser speech synthesis, no audio files. Buttons carry data-say-pt /
+  // data-say-en with a phonetic respelling; hidden when the API is missing.
+  var synth = window.speechSynthesis;
+  var sayButtons = document.querySelectorAll('.say__btn');
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+    sayButtons.forEach(function (b) { b.hidden = true; });
+  } else {
+    sayButtons.forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var pt = currentLang === 'pt';
+        var text = btn.getAttribute(pt ? 'data-say-pt' : 'data-say-en');
+        var lang = pt ? 'pt-BR' : 'en-US';
+        synth.cancel();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = lang;
+        u.rate = 0.85;
+        var voices = synth.getVoices();
+        var voice = voices.filter(function (v) {
+          return v.lang.replace('_', '-').toLowerCase() === lang.toLowerCase();
+        })[0] || voices.filter(function (v) {
+          return v.lang.toLowerCase().indexOf(lang.slice(0, 2)) === 0;
+        })[0];
+        if (voice) u.voice = voice;
+        btn.classList.add('is-speaking');
+        u.onend = u.onerror = function () { btn.classList.remove('is-speaking'); };
+        synth.speak(u);
+      });
+    });
+  }
+
   // === Sticky nav shadow ===
   var nav = document.getElementById('nav');
   window.addEventListener('scroll', function () {

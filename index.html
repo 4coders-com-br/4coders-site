@@ -6,6 +6,7 @@
   <title>4coders — Software Studio</title>
   <meta name="description" content="Construímos produtos de software com engenharia de qualidade. We build software products with quality engineering.">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/products.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,7 +23,7 @@
       <div class="nav__links" id="navLinks">
         <a href="#about" data-pt="Sobre" data-en="About">Sobre</a>
         <a href="#stack" data-pt="Stack" data-en="Stack">Stack</a>
-        <a href="#products" data-pt="Produtos" data-en="Products">Produtos</a>
+        <a href="products.html" data-pt="Produtos" data-en="Products">Produtos</a>
         <a href="trader.html" data-pt="Little Trader" data-en="Little Trader">Little Trader</a>
         <a href="#contact" data-pt="Contato" data-en="Contact">Contato</a>
         <button class="lang-toggle" id="langToggle" aria-label="Toggle language">EN</button>
@@ -127,53 +128,130 @@
     <div class="container">
       <div class="section-tag" data-pt="Produtos" data-en="Products">Produtos</div>
       <h2 class="section-title" data-pt="O que construímos" data-en="What we build">O que construímos</h2>
+      <p class="pd__lead" style="max-width:760px;margin:-28px 0 40px;"
+         data-pt="Cinco produtos pequenos do mesmo repositório, cada um contra um problema que a gente conhece de perto. Os nomes terminam em -zck; a pronúncia está ao lado de cada um, à la Lynyrd Skynyrd."
+         data-en="Five small products from the same repository, each against a problem we know up close. The names end in -zck; the pronunciation sits next to each one, Lynyrd Skynyrd style.">Cinco produtos pequenos do mesmo repositório, cada um contra um problema que a gente conhece de perto. Os nomes terminam em -zck; a pronúncia está ao lado de cada um, à la Lynyrd Skynyrd.</p>
       <div class="programs__grid">
 
-        <a href="trader.html" class="program-card program-card--featured" style="text-decoration:none;">
-          <div class="program-card__badge" data-pt="Produto principal" data-en="Flagship product">Produto principal</div>
-          <div class="program-card__title" data-pt="Little Trader" data-en="Little Trader">Little Trader</div>
-          <div class="program-card__desc"
-               data-pt="Sistema de trading funcional onde dados imutáveis encontram o caos do mercado. Streams Pulsar, banco Datomic, motor de execução portado do backtest à produção, e Mel — uma assistente local de IA que nunca esquece."
-               data-en="A functional trading system where immutable data meets market chaos. Pulsar streams, Datomic database, execution engine ported from backtest to production, and Mel — a local AI assistant that never forgets.">
-            Sistema de trading funcional onde dados imutáveis encontram o caos do mercado. Streams Pulsar, banco Datomic, motor de execução portado do backtest à produção, e Mel — uma assistente local de IA que nunca esquece.
+        <div class="program-card program-card--featured">
+          <div class="program-card__badge" data-pt="Produto principal · backtest em operação" data-en="Flagship · backtesting in use">Produto principal · backtest em operação</div>
+          <div class="program-card__title-row">
+            <div class="program-card__title">Little Trader</div>
+            <span class="say">
+              <button class="say__btn" type="button" data-say-pt="lítol trêider" data-say-en="little trader" aria-label="Ouvir pronúncia / Listen">▶</button>
+              <span class="say__label" data-pt="'LÍ-tol TRÊI-der'" data-en="'LIT-ul TRAY-der'">'LÍ-tol TRÊI-der'</span>
+            </span>
           </div>
-          <ul class="program-card__features">
-            <li data-pt="Streams imutáveis Pulsar — mesmos dados do backtest à produção" data-en="Immutable Pulsar streams — same data from backtest to production">Streams imutáveis Pulsar — mesmos dados do backtest à produção</li>
-            <li data-pt="Datomic + Fulcro: schema aditivo, zero boilerplate CRUD" data-en="Datomic + Fulcro: additive schema, zero CRUD boilerplate">Datomic + Fulcro: schema aditivo, zero boilerplate CRUD</li>
-            <li data-pt="Clara Rules: padrões Renko como fatos lógicos" data-en="Clara Rules: Renko patterns as logical facts">Clara Rules: padrões Renko como fatos lógicos</li>
-            <li data-pt="Mel: IA local com acesso total aos dados do sistema" data-en="Mel: local AI with full access to system data">Mel: IA local com acesso total aos dados do sistema</li>
-            <li data-pt="5 níveis de playbook: de crossovers a redes neurais quant" data-en="5 playbook levels: from crossovers to quant neural networks">5 níveis de playbook: de crossovers a redes neurais quant</li>
-          </ul>
-        </a>
-
-        <div class="program-card">
-          <div class="program-card__badge" data-pt="Em desenvolvimento" data-en="In development">Em desenvolvimento</div>
-          <div class="program-card__title" data-pt="Little Family" data-en="Little Family">Little Family</div>
           <div class="program-card__desc"
-               data-pt="Plataforma de produtos da família Little — compartilhando infraestrutura, auth, e padrões de desenvolvimento entre diferentes domínios de negócio."
-               data-en="The Little Family product platform — sharing infrastructure, auth, and development patterns across different business domains.">
-            Plataforma de produtos da família Little — compartilhando infraestrutura, auth, e padrões de desenvolvimento entre diferentes domínios de negócio.
-          </div>
+               data-pt="O gráfico bonito esconde o buraco no histórico. Little Trader é a bancada de um trader solo de BTC na Deribit: histórico em camadas com barra de disponibilidade, um relógio só para backtest, paper e live, e execuções guardadas pelo setup que as gerou."
+               data-en="The pretty chart hides the hole in the history. Little Trader is a solo BTC trader's workbench on Deribit: tiered history with an availability bar, one clock for backtest, paper and live, and executions kept by the setup that produced them.">O gráfico bonito esconde o buraco no histórico. Little Trader é a bancada de um trader solo de BTC na Deribit: histórico em camadas com barra de disponibilidade, um relógio só para backtest, paper e live, e execuções guardadas pelo setup que as gerou.</div>
           <ul class="program-card__features">
-            <li data-pt="Infraestrutura compartilhada" data-en="Shared infrastructure">Infraestrutura compartilhada</li>
-            <li data-pt="Auth unificado entre produtos" data-en="Unified auth across products">Auth unificado entre produtos</li>
-            <li data-pt="Padrões de desenvolvimento consistentes" data-en="Consistent development patterns">Padrões de desenvolvimento consistentes</li>
+            <li data-pt="Candles e Renko de 1 min a 1 dia, overlays só onde a janela cabe sem buracos" data-en="Candles and Renko from 1m to 1D, overlays only where the window fits with no holes">Candles e Renko de 1 min a 1 dia, overlays só onde a janela cabe sem buracos</li>
+            <li data-pt="Estratégia brick-run com execuções guardadas e trades listados" data-en="Brick-run strategy with kept runs and listed trades">Estratégia brick-run com execuções guardadas e trades listados</li>
+            <li data-pt="Legenda honesta: 'histórico durável, sem alegação de preço ao vivo'" data-en="Honest caption: 'durable history, no live-price claim'">Legenda honesta: 'histórico durável, sem alegação de preço ao vivo'</li>
+            <li data-pt="Ainda não: ordens, fills e dinheiro simulado" data-en="Not yet: orders, fills and simulated money">Ainda não: ordens, fills e dinheiro simulado</li>
           </ul>
+          <a href="products.html#trader" class="program-card__cta" data-pt="Telas, motivos e o que já faz →" data-en="Screens, reasons and what it does →">Telas, motivos e o que já faz →</a>
         </div>
 
         <div class="program-card">
-          <div class="program-card__badge" data-pt="Educação" data-en="Education">Educação</div>
-          <div class="program-card__title" data-pt="Learn Platform" data-en="Learn Platform">Learn Platform</div>
-          <div class="program-card__desc"
-               data-pt="Plataforma de aprendizado integrada ao sistema de trading. Do REPL-first ao modelagem quant — aprenda construindo sobre dados reais."
-               data-en="Learning platform integrated with the trading system. From REPL-first to quant modeling — learn by building on real data.">
-            Plataforma de aprendizado integrada ao sistema de trading. Do REPL-first ao modelagem quant — aprenda construindo sobre dados reais.
+          <div class="program-card__badge" data-pt="Imóveis · uso pessoal" data-en="Property · personal use">Imóveis · uso pessoal</div>
+          <div class="program-card__title-row">
+            <div class="program-card__title">Hauzck</div>
+            <span class="say">
+              <button class="say__btn" type="button" data-say-pt="ráuzéqui" data-say-en="howz-eck" aria-label="Ouvir pronúncia / Listen">▶</button>
+              <span class="say__label" data-pt="'RÁUZ-équi'" data-en="'HOWZ-eck'">'RÁUZ-équi'</span>
+            </span>
           </div>
+          <div class="program-card__desc"
+               data-pt="O apartamento bom some em dois dias e ninguém avisa quando o preço cai. Hauzck acompanha anúncios em Curitiba e no Paraná, aluguel e Minha Casa Minha Vida, com histórico de preço só-acréscimo, custo total e checklist de sete itens."
+               data-en="The good apartment is gone in two days and nobody tells you when the price drops. Hauzck follows listings in Curitiba and Paraná, rentals and Minha Casa Minha Vida, with append-only price history, total cost and a seven-item checklist.">O apartamento bom some em dois dias e ninguém avisa quando o preço cai. Hauzck acompanha anúncios em Curitiba e no Paraná, aluguel e Minha Casa Minha Vida, com histórico de preço só-acréscimo, custo total e checklist de sete itens.</div>
           <ul class="program-card__features">
-            <li data-pt="Currículo de Clojure e trading" data-en="Clojure and trading curriculum">Currículo de Clojure e trading</li>
-            <li data-pt="Cherry REPL no navegador" data-en="Cherry REPL in browser">Cherry REPL no navegador</li>
-            <li data-pt="Dados reais, não simulações" data-en="Real data, not simulations">Dados reais, não simulações</li>
+            <li data-pt="Chaves na Mão, QuintoAndar, Imovelweb, Marketplace e listas de imobiliárias" data-en="Chaves na Mão, QuintoAndar, Imovelweb, Marketplace and agency lists">Chaves na Mão, QuintoAndar, Imovelweb, Marketplace e listas de imobiliárias</li>
+            <li data-pt="Política de pet e fotos lidas por LLM local; nota de bairro via OpenStreetMap" data-en="Pet policy and photos read by a local LLM; neighbourhood score via OpenStreetMap">Política de pet e fotos lidas por LLM local; nota de bairro via OpenStreetMap</li>
+            <li data-pt="Mapa que distingue coordenada exata de centroide de bairro" data-en="A map that tells an exact coordinate from a neighbourhood centroid">Mapa que distingue coordenada exata de centroide de bairro</li>
+            <li data-pt="Coleta educada, desligada por padrão, sem resolver captcha" data-en="Polite collection, off by default, no captcha solving">Coleta educada, desligada por padrão, sem resolver captcha</li>
           </ul>
+          <a href="products.html#hauzck" class="program-card__cta" data-pt="Telas, motivos e o que já faz →" data-en="Screens, reasons and what it does →">Telas, motivos e o que já faz →</a>
+        </div>
+
+        <div class="program-card">
+          <div class="program-card__badge" data-pt="Viagens · pesquisa de uma rota" data-en="Travel · one-route research">Viagens · pesquisa de uma rota</div>
+          <div class="program-card__title-row">
+            <div class="program-card__title">Flyzck</div>
+            <span class="say">
+              <button class="say__btn" type="button" data-say-pt="fláizéqui" data-say-en="flies-eck" aria-label="Ouvir pronúncia / Listen">▶</button>
+              <span class="say__label" data-pt="'FLÁIZ-équi'" data-en="'FLYZ-eck'">'FLÁIZ-équi'</span>
+            </span>
+          </div>
+          <div class="program-card__desc"
+               data-pt="O 'a partir de R$ 752' não tem data, bagagem nem volta. Flyzck guarda observações de preço de avião, ônibus e hospedagem entre Curitiba e Assunção, cada uma com fonte, horário e condições, e só compara o que é comparável."
+               data-en="The 'from R$ 752' has no date, bag or return. Flyzck keeps price observations for flights, buses and lodging between Curitiba and Asunción, each with source, time and terms, and only compares what is comparable.">O 'a partir de R$ 752' não tem data, bagagem nem volta. Flyzck guarda observações de preço de avião, ônibus e hospedagem entre Curitiba e Assunção, cada uma com fonte, horário e condições, e só compara o que é comparável.</div>
+          <ul class="program-card__features">
+            <li data-pt="Observações imutáveis; 'não informado' é um valor, não um erro" data-en="Immutable observations; 'not informed' is a value, not an error">Observações imutáveis; 'não informado' é um valor, não um erro</li>
+            <li data-pt="Chave por digest de conteúdo: reimportar nunca duplica" data-en="Keyed by content digest: re-importing never duplicates">Chave por digest de conteúdo: reimportar nunca duplica</li>
+            <li data-pt="Variação só dentro da mesma tarifa, modo e moeda" data-en="Deltas only within the same fare, mode and currency">Variação só dentro da mesma tarifa, modo e moeda</li>
+            <li data-pt="Ainda não: reserva, conversão de moeda, alertas" data-en="Not yet: booking, currency conversion, alerts">Ainda não: reserva, conversão de moeda, alertas</li>
+          </ul>
+          <a href="products.html#flyzck" class="program-card__cta" data-pt="Telas, motivos e o que já faz →" data-en="Screens, reasons and what it does →">Telas, motivos e o que já faz →</a>
+        </div>
+
+        <div class="program-card">
+          <div class="program-card__badge" data-pt="Finanças pessoais · sem conexão bancária" data-en="Personal finance · no bank connection">Finanças pessoais · sem conexão bancária</div>
+          <div class="program-card__title-row">
+            <div class="program-card__title">Finzck</div>
+            <span class="say">
+              <button class="say__btn" type="button" data-say-pt="fínzéqui" data-say-en="fins-eck" aria-label="Ouvir pronúncia / Listen">▶</button>
+              <span class="say__label" data-pt="'FÍNZ-équi'" data-en="'FINZ-eck'">'FÍNZ-équi'</span>
+            </span>
+          </div>
+          <div class="program-card__desc"
+               data-pt="A diferença de R$ 37 que foi 'ajustada' até sumir não sumiu. Finzck é um livro-razão pessoal de partidas dobradas: contas por moeda, diário imutável, extratos com prévia antes de confirmar, orçamento e cenários de caixa."
+               data-en="The R$ 37 difference that was 'adjusted' until it vanished did not vanish. Finzck is a personal double-entry ledger: accounts per currency, an immutable journal, statements previewed before confirming, budgets and cash scenarios.">A diferença de R$ 37 que foi 'ajustada' até sumir não sumiu. Finzck é um livro-razão pessoal de partidas dobradas: contas por moeda, diário imutável, extratos com prévia antes de confirmar, orçamento e cenários de caixa.</div>
+          <ul class="program-card__features">
+            <li data-pt="Fecha exatamente em cada moeda; estorno preserva o original" data-en="Balances exactly in each currency; a reversal keeps the original">Fecha exatamente em cada moeda; estorno preserva o original</li>
+            <li data-pt="CSV e OFX em duas fases, idempotente: repetir nunca duplica" data-en="CSV and OFX in two phases, idempotent: repeating never duplicates">CSV e OFX em duas fases, idempotente: repetir nunca duplica</li>
+            <li data-pt="Conciliação mostra a diferença; nunca força um ajuste" data-en="Reconciliation shows the difference; it never forces an adjustment">Conciliação mostra a diferença; nunca força um ajuste</li>
+            <li data-pt="PTAX do Banco Central sob demanda; nada de credencial bancária" data-en="Banco Central PTAX on demand; no bank credentials">PTAX do Banco Central sob demanda; nada de credencial bancária</li>
+          </ul>
+          <a href="products.html#finzck" class="program-card__cta" data-pt="Telas, motivos e o que já faz →" data-en="Screens, reasons and what it does →">Telas, motivos e o que já faz →</a>
+        </div>
+
+        <div class="program-card">
+          <div class="program-card__badge" data-pt="Mudança Brasil → Paraguai · no ar, por convite" data-en="Brazil → Paraguay move · live, by invitation">Mudança Brasil → Paraguai · no ar, por convite</div>
+          <div class="program-card__title-row">
+            <div class="program-card__title">Relozck</div>
+            <span class="say">
+              <button class="say__btn" type="button" data-say-pt="relózéqui" data-say-en="reh-loze-eck" aria-label="Ouvir pronúncia / Listen">▶</button>
+              <span class="say__label" data-pt="'re-LÓZ-équi'" data-en="'reh-LOZ-eck'">'re-LÓZ-équi'</span>
+            </span>
+          </div>
+          <div class="program-card__desc"
+               data-pt="Ninguém conta que a certidão precisa de apostila e que a apostila precisa da certidão nova. Relozck transforma a mudança num mapa: 43 etapas, cada uma com órgão, documentos, prazo, fonte e grau de confiança, recalculadas a cada resposta."
+               data-en="Nobody tells you the certificate needs an apostille and the apostille needs the fresh certificate. Relozck turns the move into a map: 43 steps, each with authority, documents, timing, source and confidence grade, recomputed on every answer.">Ninguém conta que a certidão precisa de apostila e que a apostila precisa da certidão nova. Relozck transforma a mudança num mapa: 43 etapas, cada uma com órgão, documentos, prazo, fonte e grau de confiança, recalculadas a cada resposta.</div>
+          <ul class="program-card__features">
+            <li data-pt="Mapa de dependências e bifurcações; a mesma linha do tempo no navegador e no servidor" data-en="Dependency map with forks; the same timeline in the browser and on the server">Mapa de dependências e bifurcações; a mesma linha do tempo no navegador e no servidor</li>
+            <li data-pt="Fonte oficial, secundária ou 'a verificar' em cada etapa, à vista" data-en="Official, secondary or 'to verify' on every step, in plain sight">Fonte oficial, secundária ou 'a verificar' em cada etapa, à vista</li>
+            <li data-pt="Consultor convida e revoga; sem cadastro aberto; o servidor é a única cópia" data-en="The consultant invites and revokes; no open sign-up; the server is the only copy">Consultor convida e revoga; sem cadastro aberto; o servidor é a única cópia</li>
+            <li data-pt="Não é assessoria jurídica, e diz isso em toda tela" data-en="Not legal advice, and it says so on every screen">Não é assessoria jurídica, e diz isso em toda tela</li>
+          </ul>
+          <a href="products.html#relozck" class="program-card__cta" data-pt="Telas, motivos e o que já faz →" data-en="Screens, reasons and what it does →">Telas, motivos e o que já faz →</a>
+        </div>
+
+        <div class="program-card">
+          <div class="program-card__badge" data-pt="Plataforma comum" data-en="Shared platform">Plataforma comum</div>
+          <div class="program-card__title-row">
+            <div class="program-card__title" data-pt="Uma espinha, cinco entregáveis" data-en="One spine, five deployables">Uma espinha, cinco entregáveis</div>
+          </div>
+          <div class="program-card__desc"
+               data-pt="Os cinco vivem no mesmo workspace Polylith e se montam dos mesmos tijolos: identidade, EQL, Datomic, coleta educada, LLM local, ledger. O que um aprende, os outros herdam sem copiar código."
+               data-en="All five live in the same Polylith workspace and are assembled from the same bricks: identity, EQL, Datomic, polite collection, local LLM, ledger. What one learns, the others inherit without copying code.">Os cinco vivem no mesmo workspace Polylith e se montam dos mesmos tijolos: identidade, EQL, Datomic, coleta educada, LLM local, ledger. O que um aprende, os outros herdam sem copiar código.</div>
+          <ul class="program-card__features">
+            <li data-pt="bcrypt, cookie httpOnly SameSite=Strict, RBAC que nega por padrão" data-en="bcrypt, httpOnly SameSite=Strict cookie, RBAC that denies by default">bcrypt, cookie httpOnly SameSite=Strict, RBAC que nega por padrão</li>
+            <li data-pt="Pathom 3 na mesma origem; um Datomic lógico por produto" data-en="Same-origin Pathom 3; one logical Datomic per product">Pathom 3 na mesma origem; um Datomic lógico por produto</li>
+            <li data-pt="nREPL no sistema rodando; manifesto MCP somente leitura" data-en="nREPL in the running system; read-only MCP manifest">nREPL no sistema rodando; manifesto MCP somente leitura</li>
+          </ul>
+          <a href="products.html#platform" class="program-card__cta" data-pt="Como a espinha é feita →" data-en="How the spine is built →">Como a espinha é feita →</a>
         </div>
 
       </div>
@@ -225,7 +303,7 @@
       <div class="footer__links">
         <a href="#about" data-pt="Sobre" data-en="About">Sobre</a>
         <a href="#stack" data-pt="Stack" data-en="Stack">Stack</a>
-        <a href="#products" data-pt="Produtos" data-en="Products">Produtos</a>
+        <a href="products.html" data-pt="Produtos" data-en="Products">Produtos</a>
         <a href="trader.html" data-pt="Little Trader" data-en="Little Trader">Little Trader</a>
         <a href="#contact" data-pt="Contato" data-en="Contact">Contato</a>
       </div>

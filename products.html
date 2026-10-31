@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos — Little Trader, Hauzck, Flyzck, Finzck, Relozck | 4coders</title>
+  <meta name="description" content="Os cinco produtos do little-repo: o que acontece sem cada um, os problemas comuns que evitam, o que já fazem hoje e capturas reais. The five little-repo products, with real screenshots.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="logo-4">4</span><span class="logo-coders">coders</span>
+      </a>
+      <div class="nav__links" id="navLinks">
+        <a href="index.html#about" data-pt="Sobre" data-en="About">Sobre</a>
+        <a href="index.html#stack" data-pt="Stack" data-en="Stack">Stack</a>
+        <a href="products.html" class="nav-link--active" data-pt="Produtos" data-en="Products">Produtos</a>
+        <a href="trader.html" data-pt="Little Trader" data-en="Little Trader">Little Trader</a>
+        <a href="index.html#contact" data-pt="Contato" data-en="Contact">Contato</a>
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">EN</button>
+      </div>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="pd-hero">
+    <div class="container">
+      <p class="hero__tag" data-pt="Projetos do repositório little-repo" data-en="Projects from the little-repo workspace">Projetos do repositório little-repo</p>
+      <h1 class="pd-hero__title"
+          data-pt="Cinco produtos pequenos. Um problema cada. Nenhuma promessa que o código não cumpre."
+          data-en="Five small products. One problem each. No promise the code does not keep.">Cinco produtos pequenos. Um problema cada. Nenhuma promessa que o código não cumpre.</h1>
+      <p class="pd-hero__desc"
+         data-pt="Cada um nasceu de uma dor concreta: um histórico de preço com buracos, um apartamento que sumiu do portal, uma passagem que 'subiu' só porque mudou a tarifa, uma conciliação fechada na marra, uma mudança de país sem mapa. Abaixo: o que acontece sem a ferramenta, os problemas que vemos de perto, o que cada uma já faz hoje e capturas reais do ambiente de desenvolvimento, tiradas em 31/10/2026."
+         data-en="Each one was born from a concrete pain: a price history with holes, an apartment that vanished from the portal, a fare that 'went up' only because the terms changed, a reconciliation forced shut, a move abroad with no map. Below: what happens without the tool, the problems we see up close, what each one already does today, and real screenshots from the development environment, taken on 2026-10-31.">Cada um nasceu de uma dor concreta: um histórico de preço com buracos, um apartamento que sumiu do portal, uma passagem que 'subiu' só porque mudou a tarifa, uma conciliação fechada na marra, uma mudança de país sem mapa. Abaixo: o que acontece sem a ferramenta, os problemas que vemos de perto, o que cada uma já faz hoje e capturas reais do ambiente de desenvolvimento, tiradas em 31/10/2026.</p>
+      <div class="pd-index">
+        <a href="#trader"><span class="dot"></span>Little Trader</a>
+        <a href="#hauzck"><span class="dot"></span>Hauzck</a>
+        <a href="#flyzck"><span class="dot"></span>Flyzck</a>
+        <a href="#finzck"><span class="dot"></span>Finzck</a>
+        <a href="#relozck"><span class="dot"></span>Relozck</a>
+        <a href="#platform"><span class="dot"></span><span data-pt="Plataforma comum" data-en="Shared platform">Plataforma comum</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- Little Trader                                                   -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section class="pd" id="trader">
+    <div class="container">
+      <div class="pd__head">
+        <div>
+          <span class="pd__status" data-pt="Backtest em operação · dinheiro simulado ainda não" data-en="Backtesting in use · simulated money not yet">Backtest em operação · dinheiro simulado ainda não</span>
+          <div class="pd__name-row">
+            <h2 class="pd__name">Little Trader</h2>
+            <span class="say">
+              <button class="say__btn" type="button" data-say-pt="lítol trêider" data-say-en="little trader" aria-label="Ouvir pronúncia / Listen">▶</button>
+              <span class="say__label" data-pt="Pronuncia-se 'LÍ-tol TRÊI-der'" data-en="Pronounced 'LIT-ul TRAY-der'">Pronuncia-se 'LÍ-tol TRÊI-der'</span>
+            </span>
+          </div>
+          <p class="pd__hook"
+             data-pt="O gráfico bonito esconde o buraco no histórico. E a estratégia que 'funcionou' só funcionou porque ninguém olhou de perto."
+             data-en="The pretty chart hides the hole in the history. And the strategy that 'worked' only worked because nobody looked closely.">O gráfico bonito esconde o buraco no histórico. E a estratégia que 'funcionou' só funcionou porque ninguém olhou de perto.</p>
+        </div>
+        <div>
+          <p class="pd__lead"
+             data-pt="Little Trader é a bancada de um trader solo de derivativos de BTC na Deribit: histórico de preço em camadas, um relógio único compartilhado por backtest, paper e live, e execuções guardadas pelo setup que as gerou."
+             data-en="Little Trader is the workbench of a solo BTC derivatives trader on Deribit: tiered price history, one clock shared by backtest, paper and live, and executions kept by the setup that produced them.">Little Trader é a bancada de um trader solo de derivativos de BTC na Deribit: histórico de preço em camadas, um relógio único compartilhado por backtest, paper e live, e execuções guardadas pelo setup que as gerou.</p>
+          <p class="pd__lead"
+             data-pt="É o produto principal e o mais antigo. A página dedicada conta a arquitetura; aqui ficam as razões."
+             data-en="It is the flagship and the oldest product. The dedicated page tells the architecture; this is about the reasons.">É o produto principal e o mais antigo. A página dedicada conta a arquitetura; aqui ficam as razões.</p>
+        </div>
+      </div>
+
+      <div class="pd__cols">
+        <div class="pd-col pd-col--without">
+          <h3 data-pt="Sem isso, o que acontece" data-en="Without it, what happens">Sem isso, o que acontece</h3>
+          <ul>
+            <li data-pt="Indicadores calculados por cima de buracos nos dados: a média 'suaviza' um fim de semana que nunca existiu." data-en="Indicators computed across gaps in the data: the average 'smooths' a weekend that never happened.">Indicadores calculados por cima de buracos nos dados: a média 'suaviza' um fim de semana que nunca existiu.</li>
+            <li data-pt="Um backtest que você não consegue repetir, porque ninguém sabe quais parâmetros rodaram." data-en="A backtest you cannot repeat, because nobody knows which parameters actually ran.">Um backtest que você não consegue repetir, porque ninguém sabe quais parâmetros rodaram.</li>
+            <li data-pt="Um preço 'ao vivo' que parou há vinte minutos, e você só descobre na hora de entrar." data-en="A 'live' price that stopped twenty minutes ago, which you only find out when you enter.">Um preço 'ao vivo' que parou há vinte minutos, e você só descobre na hora de entrar.</li>
+            <li data-pt="CSVs soltos em pastas, cada um com um recorte diferente do mesmo mercado." data-en="Loose CSVs in folders, each a different cut of the same market.">CSVs soltos em pastas, cada um com um recorte diferente do mesmo mercado.</li>
+          </ul>
+        </div>
+        <div class="pd-col pd-col--common">
+          <h3 data-pt="Problemas comuns que vemos" data-en="Common problems we see">Problemas comuns que vemos</h3>
+          <ul>
+            <li data-pt="Marcadores de trade que ficam órfãos no momento em que você arrasta o gráfico." data-en="Trade markers left orphaned the moment you drag the chart.">Marcadores de trade que ficam órfãos no momento em que você arrasta o gráfico.</li>
+            <li data-pt="Confundir 'reduzi a janela' com 'mudei a estratégia'." data-en="Mistaking 'I narrowed the window' for 'I changed the strategy'.">Confundir 'reduzi a janela' com 'mudei a estratégia'.</li>
+            <li data-pt="Baixar o mesmo histórico de novo a cada reload, até bater no limite da API." data-en="Downloading the same history again on every reload, right up to the API limit.">Baixar o mesmo histórico de novo a cada reload, até bater no limite da API.</li>
+            <li data-pt="Botões de 'live' que só desabilitam na tela, não no sistema." data-en="'Live' buttons that are disabled on screen but not in the system.">Botões de 'live' que só desabilitam na tela, não no sistema.</li>
+          </ul>
+        </div>
+        <div class="pd-col pd-col--avoid">
+          <h3 data-pt="O que você evita usando" data-en="What you avoid by using it">O que você evita usando</h3>
+          <ul>
+            <li data-pt="Cada painel mostra sua barra de disponibilidade: o que está no lago frio, o que está quente, onde há buracos." data-en="Every panel shows its availability bar: what sits in the cold lake, what is hot, where the holes are.">Cada painel mostra sua barra de disponibilidade: o que está no lago frio, o que está quente, onde há buracos.</li>
+            <li data-pt="Uma execução é identificada pelo setup. Mudou o setup, é outra execução; só reduziu a janela, nada reroda." data-en="An execution is identified by its setup. Change the setup and it is another execution; narrow the window and nothing re-runs.">Uma execução é identificada pelo setup. Mudou o setup, é outra execução; só reduziu a janela, nada reroda.</li>
+            <li data-pt="Legenda honesta em todo gráfico: 'histórico durável, sem alegação de preço ao vivo' ou 'ao vivo, atualizado a cada N s'." data-en="An honest caption on every chart: 'durable history, no live-price claim' or 'live, refreshed every N s'.">Legenda honesta em todo gráfico: 'histórico durável, sem alegação de preço ao vivo' ou 'ao vivo, atualizado a cada N s'.</li>
+            <li data-pt="Cache local de barras no navegador e backfill retomável no servidor." data-en="A local bar cache in the browser and a resumable backfill on the server.">Cache local de barras no navegador e backfill retomável no servidor.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pd__shots">
+        <figure class="shot">
+          <img src="img/products/trader-dashboard.png" alt="Little Trader: histórico diário de BTC-PERPETUAL com barra de disponibilidade" loading="lazy">
+          <figcaption data-pt="BTC-PERPETUAL diário, 2018 → hoje. Embaixo, a barra de disponibilidade: faixa fria (Parquet), faixa quente (Datomic), sem buracos." data-en="BTC-PERPETUAL daily, 2018 → today. Below it, the availability bar: cold band (Parquet), hot band (Datomic), no holes.">BTC-PERPETUAL diário, 2018 → hoje. Embaixo, a barra de disponibilidade: faixa fria (Parquet), faixa quente (Datomic), sem buracos.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/products/trader-strategy.png" alt="Little Trader: painel de estratégia brick-run" loading="lazy">
+          <figcaption data-pt="A regra brick-run: entra após N bricks na mesma direção; stop e alvo contados em bricks, então valem em qualquer preço e resolução." data-en="The brick-run rule: enter after N bricks the same way; stop and target counted in bricks, so they mean the same at any price and resolution.">A regra brick-run: entra após N bricks na mesma direção; stop e alvo contados em bricks, então valem em qualquer preço e resolução.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/products/trader-execution.png" alt="Little Trader: execuções guardadas e trades" loading="lazy">
+          <figcaption data-pt="Execuções guardadas: cada uma identificada pelo setup, com os trades que teria feito sobre o histórico armazenado." data-en="Kept runs: each identified by its setup, with the trades it would have taken over stored history.">Execuções guardadas: cada uma identificada pelo setup, com os trades que teria feito sobre o histórico armazenado.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/products/trader-login.png" alt="Little Trader: tela de login" loading="lazy">
+          <figcaption data-pt="A porta: bcrypt, cookie httpOnly SameSite=Strict de 24 h, e a revisão do build estampada no rodapé." data-en="The door: bcrypt, a 24 h httpOnly SameSite=Strict cookie, and the build revision stamped in the footer.">A porta: bcrypt, cookie httpOnly SameSite=Strict de 24 h, e a revisão do build estampada no rodapé.</figcaption>
+        </figure>
+      </div>
+
+      <div class="pd__facts">
+        <div>
+          <h3 data-pt="O que já faz hoje" data-en="What it does today">O que já faz hoje</h3>
+          <ul class="pd__features">
+            <li data-pt="Gráfico multi-painel (Lightweight Charts) de 1 min a 1 dia, séries em candles ou Renko." data-en="Multi-panel chart (Lightweight Charts) from 1m to 1D, candle or Renko series.">Gráfico multi-painel (Lightweight Charts) de 1 min a 1 dia, séries em candles ou Renko.</li>
+            <li data-pt="Overlays SMA, EMA, Bollinger, MACD e equity, desenhados só onde a janela inteira cabe em barras consecutivas." data-en="SMA, EMA, Bollinger, MACD and equity overlays, drawn only where the whole window fits on consecutive bars.">Overlays SMA, EMA, Bollinger, MACD e equity, desenhados só onde a janela inteira cabe em barras consecutivas.</li>
+            <li data-pt="Relógio único: Backtest é uma fita que você dirige; Paper e Live seguem o feed e recusam o transporte." data-en="One clock: Backtest is a tape you drive; Paper and Live follow the feed and refuse the transport controls.">Relógio único: Backtest é uma fita que você dirige; Paper e Live seguem o feed e recusam o transporte.</li>
+            <li data-pt="Estratégia brick-run com execuções guardadas e lista de trades; marcadores só aparecem quando o setup na tela é o mesmo." data-en="Brick-run strategy with kept runs and a trade list; markers appear only when the setup on screen is the same.">Estratégia brick-run com execuções guardadas e lista de trades; marcadores só aparecem quando o setup na tela é o mesmo.</li>
+            <li data-pt="Busca de instrumentos no catálogo da Deribit; 'Request history…' inicia um backfill retomável." data-en="Instrument search over the Deribit listing; 'Request history…' starts a resumable backfill.">Busca de instrumentos no catálogo da Deribit; 'Request history…' inicia um backfill retomável.</li>
+            <li data-pt="WebSocket ao vivo para o painel em foco, só deltas: um feed parado nunca parece vivo." data-en="Live WebSocket for the focused panel, deltas only: a stopped feed never looks live.">WebSocket ao vivo para o painel em foco, só deltas: um feed parado nunca parece vivo.</li>
+            <li data-pt="Semente comprometida de 1.831 barras diárias de BTC-PERPETUAL; ingestão contínua é opt-in." data-en="A committed seed of 1,831 daily BTC-PERPETUAL bars; continuous ingest is opt-in.">Semente comprometida de 1.831 barras diárias de BTC-PERPETUAL; ingestão contínua é opt-in.</li>
+            <li data-pt="Gaveta de carteira testnet da Deribit; sem credenciais, ela diz que não há credenciais." data-en="A Deribit testnet wallet drawer; with no credentials it says there are no credentials.">Gaveta de carteira testnet da Deribit; sem credenciais, ela diz que não há credenciais.</li>
+            <li data-pt="Painel de status que reporta venue, backfill, lago frio, ingestão e storage sem maquiagem ('ingest is off · nothing is writing')." data-en="A status drawer that reports venue, backfill, cold store, ingest and storage without make-up ('ingest is off · nothing is writing').">Painel de status que reporta venue, backfill, lago frio, ingestão e storage sem maquiagem ('ingest is off · nothing is writing').</li>
+            <li data-pt="Login bcrypt, cookie httpOnly SameSite=Strict, RBAC por capacidade que nega por padrão." data-en="bcrypt login, httpOnly SameSite=Strict cookie, capability RBAC that denies by default.">Login bcrypt, cookie httpOnly SameSite=Strict, RBAC por capacidade que nega por padrão.</li>
+          </ul>
+        </div>
+        <div class="pd__notyet">
+          <h3 data-pt="Ainda não" data-en="Not yet">Ainda não</h3>
+          <p data-pt="Ordens, fills, sessões e dinheiro simulado não existem. Paper e Live são modos do relógio e do feed, não dinheiro. Opções na Deribit estão em plano." data-en="Orders, fills, sessions and simulated money do not exist. Paper and Live are clock and feed modes, not money. Deribit options are a plan.">Ordens, fills, sessões e dinheiro simulado não existem. Paper e Live são modos do relógio e do feed, não dinheiro. Opções na Deribit estão em plano.</p>
+          <p class="pd__honest" data-pt="As capturas são do ambiente de desenvolvimento local, com o histórico real da Deribit carregado na semente." data-en="The screenshots are from the local development environment, with the real Deribit history loaded from the seed.">As capturas são do ambiente de desenvolvimento local, com o histórico real da Deribit carregado na semente.</p>
+          <p><a href="trader.html" class="program-card__cta" data-pt="Página do Little Trader e documentação →" data-en="Little Trader page and documentation →">Página do Little Trader e documentação →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- Hauzck                                                          -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section class="pd pd--alt" id="hauzck">
+    <div class="container">
+      <div class="pd__head">
+        <div>
+          <span class="pd__status" data-pt="Uso pessoal · coleta desligada por padrão" data-en="Personal use · collection off by default">Uso pessoal · coleta desligada por padrão</span>
+          <div class="pd__name-row">
+            <h2 class="pd__name">Hauzck</h2>
+            <span class="say">
+              <button class="say__btn" type="button" data-say-pt="ráuzéqui" data-say-en="howz-eck" aria-label="Ouvir pronúncia / Listen">▶</button>
+              <span class="say__label" data-pt="Pronuncia-se 'RÁUZ-équi'" data-en="Pronounced 'HOWZ-eck'">Pronuncia-se 'RÁUZ-équi'</span>
+            </span>
+          </div>
+          <p class="pd__hook"
+             data-pt="O apartamento bom some em dois dias. O preço que caiu, ninguém te avisa. E o 'aceita pet' estava escondido na foto 14."
+             data-en="The good apartment is gone in two days. Nobody tells you when the price drops. And 'pets allowed' was hidden in photo 14.">O apartamento bom some em dois dias. O preço que caiu, ninguém te avisa. E o 'aceita pet' estava escondido na foto 14.</p>
+        </div>
+        <div>
+          <p class="pd__lead"
+             data-pt="Hauzck acompanha anúncios de apartamentos em Curitiba e no Paraná, aluguel e compra pelo Minha Casa Minha Vida. Guarda cada mudança de preço, calcula o custo total e pontua cada imóvel com um checklist de sete itens."
+             data-en="Hauzck follows apartment listings in Curitiba and Paraná, rentals and Minha Casa Minha Vida purchases. It keeps every price change, computes the total cost and scores each property against a seven-item checklist.">Hauzck acompanha anúncios de apartamentos em Curitiba e no Paraná, aluguel e compra pelo Minha Casa Minha Vida. Guarda cada mudança de preço, calcula o custo total e pontua cada imóvel com um checklist de sete itens.</p>
+          <p class="pd__lead"
+             data-pt="Nasceu da nossa própria busca por apartamento, com orçamento de aluguel e teto do MCMV definidos no código."
+             data-en="It was born from our own apartment hunt, with the rent budget and the MCMV cap written into the code.">Nasceu da nossa própria busca por apartamento, com orçamento de aluguel e teto do MCMV definidos no código.</p>
+        </div>
+      </div>
+
+      <div class="pd__cols">
+        <div class="pd-col pd-col--without">
+          <h3 data-pt="Sem isso, o que acontece" data-en="Without it, what happens">Sem isso, o que acontece</h3>
+          <ul>
+            <li data-pt="Abrir cinco portais todo dia e não lembrar se aquele anúncio já estava lá ontem." data-en="Opening five portals every day and not remembering whether that listing was there yesterday.">Abrir cinco portais todo dia e não lembrar se aquele anúncio já estava lá ontem.</li>
+            <li data-pt="Pagar o 'preço de anúncio' sem saber que ele já caiu duas vezes." data-en="Paying the 'listed price' without knowing it has already dropped twice.">Pagar o 'preço de anúncio' sem saber que ele já caiu duas vezes.</li>
+            <li data-pt="Descobrir condomínio e IPTU só na visita, quando o total estoura o orçamento." data-en="Finding out the condo fee and property tax at the visit, when the total blows the budget.">Descobrir condomínio e IPTU só na visita, quando o total estoura o orçamento.</li>
+            <li data-pt="Um imóvel que saiu do ar e voltou com outro título, contado como novidade." data-en="A listing that went offline and came back under a new title, counted as new.">Um imóvel que saiu do ar e voltou com outro título, contado como novidade.</li>
+          </ul>
+        </div>
+        <div class="pd-col pd-col--common">
+          <h3 data-pt="Problemas comuns que vemos" data-en="Common problems we see">Problemas comuns que vemos</h3>
+          <ul>
+            <li data-pt="Fotos lindas, texto vago: 'aceita pet' que na verdade é 'consultar'." data-en="Beautiful photos, vague text: 'pets allowed' that is actually 'ask'.">Fotos lindas, texto vago: 'aceita pet' que na verdade é 'consultar'.</li>
+            <li data-pt="Coordenadas aproximadas apresentadas como endereço exato." data-en="Approximate coordinates presented as an exact address.">Coordenadas aproximadas apresentadas como endereço exato.</li>
+            <li data-pt="Ferramentas que raspam portais de forma agressiva e são bloqueadas na semana seguinte." data-en="Tools that scrape portals aggressively and get blocked the next week.">Ferramentas que raspam portais de forma agressiva e são bloqueadas na semana seguinte.</li>
+            <li data-pt="Notas de 'bairro bom' sem dizer de onde a nota veio." data-en="'Good neighbourhood' scores with no source for the score.">Notas de 'bairro bom' sem dizer de onde a nota veio.</li>
+          </ul>
+        </div>
+        <div class="pd-col pd-col--avoid">
+          <h3 data-pt="O que você evita usando" data-en="What you avoid by using it">O que você evita usando</h3>
+          <ul>
+            <li data-pt="Histórico de preço só-acréscimo: o chip de queda, a lista de alterações e o imóvel que reapareceu." data-en="Append-only price history: the price-drop chip, the change list and the listing that came back.">Histórico de preço só-acréscimo: o chip de queda, a lista de alterações e o imóvel que reapareceu.</li>
+            <li data-pt="Custo total na cara: aluguel + condomínio + IPTU, com '?' quando a fonte não informou." data-en="Total cost up front: rent + condo + tax, with a '?' when the source did not say.">Custo total na cara: aluguel + condomínio + IPTU, com '?' quando a fonte não informou.</li>
+            <li data-pt="Pins sólidos para coordenadas do portal; anéis para centroides de bairro. O mapa diz qual é qual." data-en="Solid pins for portal coordinates; rings for neighbourhood centroids. The map says which is which.">Pins sólidos para coordenadas do portal; anéis para centroides de bairro. O mapa diz qual é qual.</li>
+            <li data-pt="Coleta educada: user-agent honesto, atrasos por host, e nenhum captcha resolvido, por princípio." data-en="Polite collection: honest user-agent, per-host delays, and no captcha solving, on principle.">Coleta educada: user-agent honesto, atrasos por host, e nenhum captcha resolvido, por princípio.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pd__shots">
+        <figure class="shot">
+          <img src="img/products/hauzck-board.png" alt="Hauzck: quadro de negócios de Curitiba" loading="lazy">
+          <figcaption data-pt="O quadro: aluguel e MCMV lado a lado, score, checklist N/7, custo mensal com condomínio e IPTU, filtros por bairro, pet, shortlist e queda de preço." data-en="The board: rentals and MCMV side by side, score, N/7 checklist, monthly cost with condo and tax, filters by neighbourhood, pet, shortlist and price drop.">O quadro: aluguel e MCMV lado a lado, score, checklist N/7, custo mensal com condomínio e IPTU, filtros por bairro, pet, shortlist e queda de preço.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/products/hauzck-map.jpg" alt="Hauzck: mapa de Curitiba com os imóveis" loading="lazy">
+          <figcaption data-pt="O mapa (Leaflet + OpenStreetMap): anel é centroide de bairro, pin sólido é coordenada do portal, opacidade é o score. A legenda diz isso em voz alta." data-en="The map (Leaflet + OpenStreetMap): a ring is a neighbourhood centroid, a solid pin a portal coordinate, opacity is the score. The legend says so out loud.">O mapa (Leaflet + OpenStreetMap): anel é centroide de bairro, pin sólido é coordenada do portal, opacidade é o score. A legenda diz isso em voz alta.</figcaption>
+        </figure>
+      </div>
+
+      <div class="pd__facts">
+        <div>
+          <h3 data-pt="O que já faz hoje" data-en="What it does today">O que já faz hoje</h3>
+          <ul class="pd__features">
+            <li data-pt="Adaptadores: Chaves na Mão (principal), QuintoAndar (primeira página), Imovelweb (experimental), Facebook Marketplace (via navegador) e listas genéricas de imobiliárias." data-en="Adapters: Chaves na Mão (primary), QuintoAndar (first page), Imovelweb (experimental), Facebook Marketplace (via a browser) and generic agency lists.">Adaptadores: Chaves na Mão (principal), QuintoAndar (primeira página), Imovelweb (experimental), Facebook Marketplace (via navegador) e listas genéricas de imobiliárias.</li>
+            <li data-pt="34 perfis de busca em Curitiba, Maringá, Londrina e Cascavel; agendador desligado por padrão." data-en="34 search profiles across Curitiba, Maringá, Londrina and Cascavel; scheduler off by default.">34 perfis de busca em Curitiba, Maringá, Londrina e Cascavel; agendador desligado por padrão.</li>
+            <li data-pt="Score de negócio + checklist 7/7: preço, pet, lava-louças, máquina de lavar, estado, mobília, vista. Selo MCMV." data-en="Deal score + 7/7 checklist: price, pet, dishwasher, washer, condition, furniture, view. MCMV badge.">Score de negócio + checklist 7/7: preço, pet, lava-louças, máquina de lavar, estado, mobília, vista. Selo MCMV.</li>
+            <li data-pt="Política de pet classificada por LLM local (Ollama): sim, não, condicional, vago ou não mencionado." data-en="Pet policy classified by a local LLM (Ollama): yes, no, conditional, vague or not mentioned.">Política de pet classificada por LLM local (Ollama): sim, não, condicional, vago ou não mencionado.</li>
+            <li data-pt="Passagem de visão nas fotos que só preenche o que o texto deixou em aberto; nunca sobrescreve o que o texto disse." data-en="A photo vision pass that only fills what the text left open; it never overwrites what the text said.">Passagem de visão nas fotos que só preenche o que o texto deixou em aberto; nunca sobrescreve o que o texto disse.</li>
+            <li data-pt="Nota de localização por bairro a partir do OpenStreetMap (parques, academias, mercados, restaurantes); segurança e qualidade de vida marcadas como estimativas." data-en="Neighbourhood location score from OpenStreetMap counts (parks, gyms, groceries, restaurants); safety and quality of life labelled as estimates.">Nota de localização por bairro a partir do OpenStreetMap (parques, academias, mercados, restaurantes); segurança e qualidade de vida marcadas como estimativas.</li>
+            <li data-pt="Ficha do imóvel: custos, histórico de preço, alterações, localização, galeria, comentários e shortlists por dono." data-en="Property sheet: costs, price history, changes, location, gallery, comments and owner-scoped shortlists.">Ficha do imóvel: custos, histórico de preço, alterações, localização, galeria, comentários e shortlists por dono.</li>
+            <li data-pt="Alertas no Telegram opt-in, deduplicados e limitados a 10 por minuto; inertes por padrão." data-en="Opt-in Telegram alerts, deduplicated and capped at 10 per minute; inert by default.">Alertas no Telegram opt-in, deduplicados e limitados a 10 por minuto; inertes por padrão.</li>
+            <li data-pt="Atualizações ao vivo por WebSocket; fotos e snapshots arquivados localmente; histórico de crawls." data-en="Live updates over WebSocket; photos and snapshots archived locally; crawl history.">Atualizações ao vivo por WebSocket; fotos e snapshots arquivados localmente; histórico de crawls.</li>
+            <li data-pt="Perfis admin e viewer; o driver de navegador é opt-in." data-en="Admin and viewer roles; the browser driver is opt-in.">Perfis admin e viewer; o driver de navegador é opt-in.</li>
+          </ul>
+        </div>
+        <div class="pd__notyet">
+          <h3 data-pt="Ainda não" data-en="Not yet">Ainda não</h3>
+          <p data-pt="Paginação do QuintoAndar pela API, fontes do Paraguai (registradas, sem adaptador) e o Imovelweb ainda experimental." data-en="QuintoAndar pagination through its API, the Paraguay sources (catalogued, no adapter yet) and Imovelweb still experimental.">Paginação do QuintoAndar pela API, fontes do Paraguai (registradas, sem adaptador) e o Imovelweb ainda experimental.</p>
+          <p class="pd__honest" data-pt="As capturas usam os sete imóveis de exemplo do ambiente de desenvolvimento, por isso aparecem 'SEM FOTO'. Com coleta ligada, as fotos vêm do portal e ficam arquivadas." data-en="The screenshots use the seven sample listings of the development environment, hence 'SEM FOTO'. With collection on, photos come from the portal and are archived.">As capturas usam os sete imóveis de exemplo do ambiente de desenvolvimento, por isso aparecem 'SEM FOTO'. Com coleta ligada, as fotos vêm do portal e ficam arquivadas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- Flyzck                                                          -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section class="pd" id="flyzck">
+    <div class="container">
+      <div class="pd__head">
+        <div>
+          <span class="pd__status" data-pt="Pesquisa de uma rota · Curitiba → Assunção" data-en="One-route research · Curitiba → Asunción">Pesquisa de uma rota · Curitiba → Assunção</span>
+          <div class="pd__name-row">
+            <h2 class="pd__name">Flyzck</h2>
+            <span class="say">
+              <button class="say__btn" type="button" data-say-pt="fláizéqui" data-say-en="flies-eck" aria-label="Ouvir pronúncia / Listen">▶</button>
+              <span class="say__label" data-pt="Pronuncia-se 'FLÁIZ-équi'" data-en="Pronounced 'FLYZ-eck'">Pronuncia-se 'FLÁIZ-équi'</span>
+            </span>
+          </div>
+          <p class="pd__hook"
+             data-pt="O 'a partir de R$ 752' do anúncio não tem data, não tem bagagem e não tem volta. Comparar isso com a tarifa Flex é comparar duas coisas diferentes."
+             data-en="The ad's 'from R$ 752' has no date, no bag and no return. Comparing it with the Flex fare is comparing two different things.">O 'a partir de R$ 752' do anúncio não tem data, não tem bagagem e não tem volta. Comparar isso com a tarifa Flex é comparar duas coisas diferentes.</p>
+        </div>
+        <div>
+          <p class="pd__lead"
+             data-pt="Flyzck guarda observações de preço de avião, ônibus e hospedagem entre Curitiba e Assunção, cada uma com fonte, horário e condições, e só compara o que é comparável."
+             data-en="Flyzck keeps price observations for flights, buses and lodging between Curitiba and Asunción, each with its source, time and terms, and only compares what is comparable.">Flyzck guarda observações de preço de avião, ônibus e hospedagem entre Curitiba e Assunção, cada uma com fonte, horário e condições, e só compara o que é comparável.</p>
+          <p class="pd__lead"
+             data-pt="É uma ferramenta de pesquisa, não de compra. Anúncios são referências; horário, escalas e bagagem só entram na comparação quando a fonte informou."
+             data-en="It is a research tool, not a booking tool. Ads are references; times, stops and baggage only enter the comparison when the source stated them.">É uma ferramenta de pesquisa, não de compra. Anúncios são referências; horário, escalas e bagagem só entram na comparação quando a fonte informou.</p>
+        </div>
+      </div>
+
+      <div class="pd__cols">
+        <div class="pd-col pd-col--without">
+          <h3 data-pt="Sem isso, o que acontece" data-en="Without it, what happens">Sem isso, o que acontece</h3>
+          <ul>
+            <li data-pt="Lembrar de cabeça que 'semana passada estava mais barato' e não ter como provar." data-en="Remembering 'it was cheaper last week' and having no way to prove it.">Lembrar de cabeça que 'semana passada estava mais barato' e não ter como provar.</li>
+            <li data-pt="Somar uma passagem Light com uma Flex e chamar de 'variação de preço'." data-en="Adding a Light fare to a Flex fare and calling it a 'price change'.">Somar uma passagem Light com uma Flex e chamar de 'variação de preço'.</li>
+            <li data-pt="Dezenas de abas abertas, nenhuma com a hora em que o preço foi visto." data-en="Dozens of open tabs, none with the time the price was seen.">Dezenas de abas abertas, nenhuma com a hora em que o preço foi visto.</li>
+            <li data-pt="Um agregador que inventa 'duração' quando a fonte não informou." data-en="An aggregator that invents a 'duration' when the source never said.">Um agregador que inventa 'duração' quando a fonte não informou.</li>
+          </ul>
+        </div>
+        <div class="pd-col pd-col--common">
+          <h3 data-pt="Problemas comuns que vemos" data-en="Common problems we see">Problemas comuns que vemos</h3>
+          <ul>
+            <li data-pt="Importar a mesma pesquisa duas vezes e contar o preço em dobro." data-en="Importing the same research twice and counting the price twice.">Importar a mesma pesquisa duas vezes e contar o preço em dobro.</li>
+            <li data-pt="Comparar ônibus com avião no mesmo 'menor preço'." data-en="Comparing a bus with a flight under the same 'lowest price'.">Comparar ônibus com avião no mesmo 'menor preço'.</li>
+            <li data-pt="Hotel por noite misturado com aluguel por mês." data-en="Hotel per night mixed with rent per month.">Hotel por noite misturado com aluguel por mês.</li>
+            <li data-pt="Perder a URL de onde o número saiu." data-en="Losing the URL the number came from.">Perder a URL de onde o número saiu.</li>
+          </ul>
+        </div>
+        <div class="pd-col pd-col--avoid">
+          <h3 data-pt="O que você evita usando" data-en="What you avoid by using it">O que você evita usando</h3>
+          <ul>
+            <li data-pt="Cada observação é imutável: fonte, horário, preço em centavos e moeda. Termo não informado fica 'não informado'." data-en="Every observation is immutable: source, time, price in cents and currency. A term the source did not state stays 'not informed'.">Cada observação é imutável: fonte, horário, preço em centavos e moeda. Termo não informado fica 'não informado'.</li>
+            <li data-pt="Chave por digest de conteúdo: reimportar um lote nunca duplica." data-en="Keyed by content digest: re-importing a batch never duplicates.">Chave por digest de conteúdo: reimportar um lote nunca duplica.</li>
+            <li data-pt="Variação só dentro do mesmo histórico: mesmo provedor, modo, condições de tarifa e moeda." data-en="Deltas only within the same history: same provider, mode, fare terms and currency.">Variação só dentro do mesmo histórico: mesmo provedor, modo, condições de tarifa e moeda.</li>
+            <li data-pt="Menor preço atual por modo e por base (por viagem, por noite, por mês), usando só a observação mais recente de cada histórico." data-en="Lowest current price per mode and per basis (per trip, per night, per month), from the newest observation in each history only.">Menor preço atual por modo e por base (por viagem, por noite, por mês), usando só a observação mais recente de cada histórico.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pd__shots">
+        <figure class="shot">
+          <img src="img/products/flyzck-board.png" alt="Flyzck: tabela de observações de preço Curitiba → Assunção" loading="lazy">
+          <figcaption data-pt="O histórico: coleta, tipo, ida/volta, total, trechos, duração, bagagem/reembolso, variação e a fonte com link. 'Não informado' é um valor, não um erro." data-en="The history: collection time, kind, out/return, total, legs, duration, baggage/refund, delta and the source with a link. 'Not informed' is a value, not an error.">O histórico: coleta, tipo, ida/volta, total, trechos, duração, bagagem/reembolso, variação e a fonte com link. 'Não informado' é um valor, não um erro.</figcaption>
+        </figure>
+        <div class="pd__notyet">
+          <h3 data-pt="Ainda não" data-en="Not yet">Ainda não</h3>
+          <p data-pt="Reserva, pagamento, conversão de moeda, alertas e agregadores que exigem navegador renderizado." data-en="Booking, payment, currency conversion, alerts and aggregators that need a rendered browser.">Reserva, pagamento, conversão de moeda, alertas e agregadores que exigem navegador renderizado.</p>
+          <p class="pd__honest" data-pt="A captura mostra o lote de pesquisa de 25/10/2026 carregado num banco em memória: 32 observações reais, com as lacunas que as fontes deixaram." data-en="The screenshot shows the 2026-10-25 research batch loaded into an in-memory database: 32 real observations, with the gaps the sources left.">A captura mostra o lote de pesquisa de 25/10/2026 carregado num banco em memória: 32 observações reais, com as lacunas que as fontes deixaram.</p>
+        </div>
+      </div>
+
+      <div class="pd__facts">
+        <div>
+          <h3 data-pt="O que já faz hoje" data-en="What it does today">O que já faz hoje</h3>
+          <ul class="pd__features">
+            <li data-pt="Adaptadores JSON-LD conservadores para páginas públicas: GOL, CheckMyBus, Busbud, momondo. Página sem oferta estruturada vira 'incompleta', nunca um preço inventado." data-en="Conservative JSON-LD adapters for public pages: GOL, CheckMyBus, Busbud, momondo. A page with no structured offer becomes 'incomplete', never a made-up price.">Adaptadores JSON-LD conservadores para páginas públicas: GOL, CheckMyBus, Busbud, momondo. Página sem oferta estruturada vira 'incompleta', nunca um preço inventado.</li>
+            <li data-pt="Lotes de pesquisa comprometidos no repositório: 32 observações de GOL, momondo, CheckMyBus, Kayak, Decolar e Queropassagem." data-en="Research batches committed to the repository: 32 observations from GOL, momondo, CheckMyBus, Kayak, Decolar and Queropassagem.">Lotes de pesquisa comprometidos no repositório: 32 observações de GOL, momondo, CheckMyBus, Kayak, Decolar e Queropassagem.</li>
+            <li data-pt="Duração, paradas e conexões derivadas dos trechos; noites e preço por noite derivados de check-in e check-out." data-en="Duration, stops and layovers derived from the legs; nights and price per night derived from check-in and check-out.">Duração, paradas e conexões derivadas dos trechos; noites e preço por noite derivados de check-in e check-out.</li>
+            <li data-pt="Formulário 'Registrar preço encontrado' que exige o link da fonte." data-en="A 'Register a price you found' form that requires the source link.">Formulário 'Registrar preço encontrado' que exige o link da fonte.</li>
+            <li data-pt="Filtro por modo (avião, ônibus, hospedagem) e botões para atualizar o histórico, coletar fontes públicas e carregar os lotes de pesquisa." data-en="Mode filter (flight, bus, lodging) and buttons to refresh the history, collect public sources and load the research batches.">Filtro por modo (avião, ônibus, hospedagem) e botões para atualizar o histórico, coletar fontes públicas e carregar os lotes de pesquisa.</li>
+            <li data-pt="Coleta periódica opt-in; sem configurar, o servidor só responde pedidos." data-en="Periodic collection is opt-in; unconfigured, the server only answers requests.">Coleta periódica opt-in; sem configurar, o servidor só responde pedidos.</li>
+            <li data-pt="Cada usuário vê as coletas do sistema e as próprias, nunca as de outro." data-en="Each user sees the system collections plus their own, never another user's.">Cada usuário vê as coletas do sistema e as próprias, nunca as de outro.</li>
+            <li data-pt="User-agent honesto: 'Flyzck/0.2 (personal travel research; public pages)'." data-en="Honest user-agent: 'Flyzck/0.2 (personal travel research; public pages)'.">User-agent honesto: 'Flyzck/0.2 (personal travel research; public pages)'.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- Finzck                                                          -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section class="pd pd--alt" id="finzck">
+    <div class="container">
+      <div class="pd__head">
+        <div>
+          <span class="pd__status" data-pt="Contabilidade pessoal · sem conexão bancária" data-en="Personal bookkeeping · no bank connection">Contabilidade pessoal · sem conexão bancária</span>
+          <div class="pd__name-row">
+            <h2 class="pd__name">Finzck</h2>
+            <span class="say">
+              <button class="say__btn" type="button" data-say-pt="fínzéqui" data-say-en="fins-eck" aria-label="Ouvir pronúncia / Listen">▶</button>
+              <span class="say__label" data-pt="Pronuncia-se 'FÍNZ-équi'" data-en="Pronounced 'FINZ-eck'">Pronuncia-se 'FÍNZ-équi'</span>
+            </span>
+          </div>
+          <p class="pd__hook"
+             data-pt="O extrato diz uma coisa, a planilha diz outra, e a diferença de R$ 37 vai ser 'ajustada' até sumir. Ela não sumiu."
+             data-en="The statement says one thing, the spreadsheet says another, and the R$ 37 difference gets 'adjusted' until it disappears. It did not disappear.">O extrato diz uma coisa, a planilha diz outra, e a diferença de R$ 37 vai ser 'ajustada' até sumir. Ela não sumiu.</p>
+        </div>
+        <div>
+          <p class="pd__lead"
+             data-pt="Finzck é um livro-razão pessoal de partidas dobradas: contas por moeda, diário imutável, importação de extratos com prévia, orçamento, cenários de caixa e posições de investimento declaradas à mão."
+             data-en="Finzck is a personal double-entry ledger: accounts per currency, an immutable journal, statement import with preview, budgets, cash scenarios and hand-declared investment positions.">Finzck é um livro-razão pessoal de partidas dobradas: contas por moeda, diário imutável, importação de extratos com prévia, orçamento, cenários de caixa e posições de investimento declaradas à mão.</p>
+          <p class="pd__lead"
+             data-pt="Usa o mesmo ledger de partidas dobradas que o Little Trader usará para fills e contratos."
+             data-en="It runs on the same double-entry ledger Little Trader will use for fills and contracts.">Usa o mesmo ledger de partidas dobradas que o Little Trader usará para fills e contratos.</p>
+        </div>
+      </div>
+
+      <div class="pd__cols">
+        <div class="pd-col pd-col--without">
+          <h3 data-pt="Sem isso, o que acontece" data-en="Without it, what happens">Sem isso, o que acontece</h3>
+          <ul>
+            <li data-pt="Uma planilha onde apagar uma linha apaga a história." data-en="A spreadsheet where deleting a row deletes the history.">Uma planilha onde apagar uma linha apaga a história.</li>
+            <li data-pt="Somar reais com dólares numa célula e chamar de patrimônio." data-en="Adding reais to dollars in one cell and calling it net worth.">Somar reais com dólares numa célula e chamar de patrimônio.</li>
+            <li data-pt="Importar o OFX de novo e ver o salário cair duas vezes." data-en="Importing the OFX again and watching the salary land twice.">Importar o OFX de novo e ver o salário cair duas vezes.</li>
+            <li data-pt="Uma projeção de 20 anos com 'rendimento esperado' que ninguém sabe de onde veio." data-en="A 20-year projection with an 'expected return' nobody can source.">Uma projeção de 20 anos com 'rendimento esperado' que ninguém sabe de onde veio.</li>
+          </ul>
+        </div>
+        <div class="pd-col pd-col--common">
+          <h3 data-pt="Problemas comuns que vemos" data-en="Common problems we see">Problemas comuns que vemos</h3>
+          <ul>
+            <li data-pt="Lançamento de ajuste para fechar a conciliação na marra." data-en="An adjustment entry to force the reconciliation closed.">Lançamento de ajuste para fechar a conciliação na marra.</li>
+            <li data-pt="Senha do banco guardada num app de terceiros." data-en="Bank password stored in a third-party app.">Senha do banco guardada num app de terceiros.</li>
+            <li data-pt="Cotação 'ao vivo' que na verdade é a de ontem." data-en="A 'live' quote that is actually yesterday's.">Cotação 'ao vivo' que na verdade é a de ontem.</li>
+            <li data-pt="Arquivo OFX com entidades XML que o parser engole sem olhar." data-en="An OFX file with XML entities the parser swallows without looking.">Arquivo OFX com entidades XML que o parser engole sem olhar.</li>
+          </ul>
+        </div>
+        <div class="pd-col pd-col--avoid">
+          <h3 data-pt="O que você evita usando" data-en="What you avoid by using it">O que você evita usando</h3>
+          <ul>
+            <li data-pt="Diário imutável que fecha exatamente em cada moeda; o estorno preserva o original e só acontece uma vez." data-en="An immutable journal that balances exactly in each currency; a reversal keeps the original and happens once.">Diário imutável que fecha exatamente em cada moeda; o estorno preserva o original e só acontece uma vez.</li>
+            <li data-pt="Importação em duas fases, prévia e confirmação, idempotente: repetir nunca duplica." data-en="Two-phase import, preview then confirm, idempotent: repeating never duplicates.">Importação em duas fases, prévia e confirmação, idempotente: repetir nunca duplica.</li>
+            <li data-pt="Conciliação registra o saldo do banco contra o do livro e mostra a diferença. Nunca força um ajuste." data-en="Reconciliation records the bank balance against the book balance and shows the difference. It never forces an adjustment.">Conciliação registra o saldo do banco contra o do livro e mostra a diferença. Nunca força um ajuste.</li>
+            <li data-pt="Nenhuma credencial bancária, nenhum Open Finance: só o que você importa e declara." data-en="No bank credentials, no Open Finance: only what you import and declare.">Nenhuma credencial bancária, nenhum Open Finance: só o que você importa e declara.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pd__shots">
+        <figure class="shot">
+          <img src="img/products/finzck-sections.png" alt="Finzck: contas, extratos e orçamento" loading="lazy">
+          <figcaption data-pt="Contas por moeda, lançamentos e estornos, balancete; extratos CSV/OFX com prévia antes de confirmar; orçamento mensal. Cada área diz o que não faz." data-en="Accounts per currency, postings and reversals, trial balance; CSV/OFX statements with a preview before confirming; monthly budget. Each area says what it does not do.">Contas por moeda, lançamentos e estornos, balancete; extratos CSV/OFX com prévia antes de confirmar; orçamento mensal. Cada área diz o que não faz.</figcaption>
+        </figure>
+        <div class="pd__notyet">
+          <h3 data-pt="Ainda não" data-en="Not yet">Ainda não</h3>
+          <p data-pt="Open Finance, importação de PDF, fechamento de período, cálculo de impostos e dividendos automáticos." data-en="Open Finance, PDF import, period closing, tax calculation and automatic dividends.">Open Finance, importação de PDF, fechamento de período, cálculo de impostos e dividendos automáticos.</p>
+          <p class="pd__honest" data-pt="A captura vem de um banco em memória recém-criado com três contas, por isso as áreas estão quase vazias. É a interface mais crua dos cinco: funcional, sem polimento." data-en="The screenshot comes from a freshly created in-memory database with three accounts, so the areas are nearly empty. It is the rawest interface of the five: functional, unpolished.">A captura vem de um banco em memória recém-criado com três contas, por isso as áreas estão quase vazias. É a interface mais crua dos cinco: funcional, sem polimento.</p>
+        </div>
+      </div>
+
+      <div class="pd__facts">
+        <div>
+          <h3 data-pt="O que já faz hoje" data-en="What it does today">O que já faz hoje</h3>
+          <ul class="pd__features">
+            <li data-pt="Plano de contas por usuário (Ativo, Passivo, Patrimônio, Receita, Despesa), cada conta em uma moeda." data-en="Per-user chart of accounts (assets, liabilities, equity, revenue, expenses), each account in one currency.">Plano de contas por usuário (Ativo, Passivo, Patrimônio, Receita, Despesa), cada conta em uma moeda.</li>
+            <li data-pt="Valores decimais exatos com até 8 casas; referências idempotentes; nenhuma soma inventada entre moedas." data-en="Exact decimals with up to 8 places; idempotent references; no invented cross-currency sum.">Valores decimais exatos com até 8 casas; referências idempotentes; nenhuma soma inventada entre moedas.</li>
+            <li data-pt="Balancete, balanço e resultado separados por moeda." data-en="Trial balance, balance sheet and income statement separated by currency.">Balancete, balanço e resultado separados por moeda.</li>
+            <li data-pt="CSV e OFX (1.x SGML e 2.x XML); declarações DTD/ENTITY recusadas; o arquivo bruto nunca é guardado." data-en="CSV and OFX (1.x SGML and 2.x XML); DTD/ENTITY declarations refused; the raw file is never stored.">CSV e OFX (1.x SGML e 2.x XML); declarações DTD/ENTITY recusadas; o arquivo bruto nunca é guardado.</li>
+            <li data-pt="Orçamento mensal por conta de despesa: orçado, realizado e disponível." data-en="Monthly budget per expense account: budgeted, actual and available.">Orçamento mensal por conta de despesa: orçado, realizado e disponível.</li>
+            <li data-pt="Cenários de caixa nominal até 600 meses, rotulados como sem retorno, inflação ou imposto." data-en="Nominal cash scenarios up to 600 months, labelled as excluding returns, inflation and taxes.">Cenários de caixa nominal até 600 meses, rotulados como sem retorno, inflação ou imposto.</li>
+            <li data-pt="Posições datadas em moedas, títulos e ações, com observações de preço manuais, cada uma com data e origem." data-en="Dated positions in currencies, bonds and stocks, plus manual price observations, each with its own date and source.">Posições datadas em moedas, títulos e ações, com observações de preço manuais, cada uma com data e origem.</li>
+            <li data-pt="PTAX de fechamento do Banco Central sob demanda; dia sem boletim é reportado e nada é registrado." data-en="Banco Central closing PTAX on demand; a day with no bulletin is reported and nothing is recorded.">PTAX de fechamento do Banco Central sob demanda; dia sem boletim é reportado e nada é registrado.</li>
+            <li data-pt="Uma única superfície de operações permitidas; nada vindo do cliente vira código; o dono vem só da sessão." data-en="One allowlisted operation surface; nothing from the client is resolved as code; the owner comes only from the session.">Uma única superfície de operações permitidas; nada vindo do cliente vira código; o dono vem só da sessão.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- Relozck                                                         -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section class="pd" id="relozck">
+    <div class="container">
+      <div class="pd__head">
+        <div>
+          <span class="pd__status" data-pt="No ar · acesso por convite" data-en="Live · access by invitation">No ar · acesso por convite</span>
+          <div class="pd__name-row">
+            <h2 class="pd__name">Relozck</h2>
+            <span class="say">
+              <button class="say__btn" type="button" data-say-pt="relózéqui" data-say-en="reh-loze-eck" aria-label="Ouvir pronúncia / Listen">▶</button>
+              <span class="say__label" data-pt="Pronuncia-se 're-LÓZ-équi'" data-en="Pronounced 'reh-LOZ-eck'">Pronuncia-se 're-LÓZ-équi'</span>
+            </span>
+          </div>
+          <p class="pd__hook"
+             data-pt="Ninguém te conta que a certidão precisa de apostila, que a apostila precisa da certidão nova, e que o cartório fecha às 16h. Você descobre na fila."
+             data-en="Nobody tells you the certificate needs an apostille, the apostille needs the fresh certificate, and the notary closes at 4 pm. You find out in the queue.">Ninguém te conta que a certidão precisa de apostila, que a apostila precisa da certidão nova, e que o cartório fecha às 16h. Você descobre na fila.</p>
+        </div>
+        <div>
+          <p class="pd__lead"
+             data-pt="Relozck transforma a mudança do Brasil para o Paraguai num mapa: cada etapa, o que ela pede, o que destrava e onde bifurca, com fonte, data de leitura e grau de confiança em cada uma."
+             data-en="Relozck turns the move from Brazil to Paraguay into a map: every step, what it needs, what it unlocks and where it forks, with a source, read date and confidence grade on each.">Relozck transforma a mudança do Brasil para o Paraguai num mapa: cada etapa, o que ela pede, o que destrava e onde bifurca, com fonte, data de leitura e grau de confiança em cada uma.</p>
+          <p class="pd__lead"
+             data-pt="Gratuito e por convite: um consultor de mudança cria a conta de cada cliente e acompanha o progresso. Não é assessoria jurídica, e a página diz isso em toda tela."
+             data-en="Free and by invitation: a relocation consultant creates each client's account and follows their progress. It is not legal advice, and the page says so on every screen.">Gratuito e por convite: um consultor de mudança cria a conta de cada cliente e acompanha o progresso. Não é assessoria jurídica, e a página diz isso em toda tela.</p>
+        </div>
+      </div>
+
+      <div class="pd__cols">
+        <div class="pd-col pd-col--without">
+          <h3 data-pt="Sem isso, o que acontece" data-en="Without it, what happens">Sem isso, o que acontece</h3>
+          <ul>
+            <li data-pt="Um PDF de 2021 que diz que a regra é X; a regra mudou em 2024." data-en="A 2021 PDF that says the rule is X; the rule changed in 2024.">Um PDF de 2021 que diz que a regra é X; a regra mudou em 2024.</li>
+            <li data-pt="Grupo de WhatsApp com 40 opiniões e nenhuma fonte." data-en="A WhatsApp group with 40 opinions and no source.">Grupo de WhatsApp com 40 opiniões e nenhuma fonte.</li>
+            <li data-pt="Fazer a etapa 7 antes da 3 e repetir a 3, a 5 e a 7." data-en="Doing step 7 before step 3 and redoing 3, 5 and 7.">Fazer a etapa 7 antes da 3 e repetir a 3, a 5 e a 7.</li>
+            <li data-pt="O consultor que sabe, mas cada cliente começa a conversa do zero." data-en="The consultant who knows, but every client starts the conversation from zero.">O consultor que sabe, mas cada cliente começa a conversa do zero.</li>
+          </ul>
+        </div>
+        <div class="pd-col pd-col--common">
+          <h3 data-pt="Problemas comuns que vemos" data-en="Common problems we see">Problemas comuns que vemos</h3>
+          <ul>
+            <li data-pt="Planilhas de checklist que não sabem que 'levo animal' adiciona três etapas." data-en="Checklist spreadsheets that do not know 'bringing a pet' adds three steps.">Planilhas de checklist que não sabem que 'levo animal' adiciona três etapas.</li>
+            <li data-pt="Sites de 'assessoria' que vendem certeza onde a fonte oficial não existe." data-en="'Advisory' sites selling certainty where no official source exists.">Sites de 'assessoria' que vendem certeza onde a fonte oficial não existe.</li>
+            <li data-pt="Cadastro aberto, dados do cliente no navegador, ninguém sabe quem acessou." data-en="Open sign-up, client data in the browser, nobody knows who accessed what.">Cadastro aberto, dados do cliente no navegador, ninguém sabe quem acessou.</li>
+            <li data-pt="Prazos somados como se tudo fosse em sequência, ou como se tudo fosse em paralelo." data-en="Deadlines added up as if everything were sequential, or as if everything were parallel.">Prazos somados como se tudo fosse em sequência, ou como se tudo fosse em paralelo.</li>
+          </ul>
+        </div>
+        <div class="pd-col pd-col--avoid">
+          <h3 data-pt="O que você evita usando" data-en="What you avoid by using it">O que você evita usando</h3>
+          <ul>
+            <li data-pt="A base é dado, não prosa: 11 perguntas, 43 etapas; cada etapa com órgão, documentos, dias estimados, fontes e grau: fonte oficial, secundária ou a verificar." data-en="The knowledge base is data, not prose: 11 questions, 43 steps; each with authority, documents, estimated days, sources and a grade: official, secondary or to verify.">A base é dado, não prosa: 11 perguntas, 43 etapas; cada etapa com órgão, documentos, dias estimados, fontes e grau: fonte oficial, secundária ou a verificar.</li>
+            <li data-pt="O grafo é puro e roda no navegador e no servidor: a mesma linha do tempo nos dois lados." data-en="The graph is pure and runs in the browser and on the server: the same timeline on both sides.">O grafo é puro e roda no navegador e no servidor: a mesma linha do tempo nos dois lados.</li>
+            <li data-pt="Bifurcações: o que cada pergunta ainda em aberto acrescentaria ao caminho, antes de responder." data-en="Forks: what each unanswered question would add to the path, before you answer it.">Bifurcações: o que cada pergunta ainda em aberto acrescentaria ao caminho, antes de responder.</li>
+            <li data-pt="Por convite, sem cadastro aberto; o servidor é a única cópia; o consultor convida e revoga." data-en="By invitation, no open sign-up; the server is the only copy; the consultant invites and revokes.">Por convite, sem cadastro aberto; o servidor é a única cópia; o consultor convida e revoga.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pd__shots">
+        <figure class="shot">
+          <img src="img/products/relozck-profile.png" alt="Relozck: perfil, linha do tempo e olhar adiante" loading="lazy">
+          <figcaption data-pt="Perfil em pílulas, a fase 'No Brasil, antes de partir' e o painel 'Olhar adiante': etapas certas, etapas que dependem de respostas, o que pode começar agora e os dias restantes." data-en="Profile as pills, the 'In Brazil, before leaving' phase and the 'Looking ahead' panel: certain steps, steps that depend on answers, what can start now and the days remaining.">Perfil em pílulas, a fase 'No Brasil, antes de partir' e o painel 'Olhar adiante': etapas certas, etapas que dependem de respostas, o que pode começar agora e os dias restantes.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/products/relozck-client.png" alt="Relozck: caminho recalculado após responder quatro perguntas" loading="lazy">
+          <figcaption data-pt="Quatro respostas depois: o mapa recalcula, as etapas 'dependem de' viram 'podem começar', e os prazos mudam de 33–232 para 157–617 dias. Nada foi escondido." data-en="Four answers later: the map recomputes, 'depends on' steps become 'can start', and the range moves from 33–232 to 157–617 days. Nothing was hidden.">Quatro respostas depois: o mapa recalcula, as etapas 'dependem de' viram 'podem começar', e os prazos mudam de 33–232 para 157–617 dias. Nada foi escondido.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/products/relozck-consultant.png" alt="Relozck: painel do consultor com clientes e mapa do caminho" loading="lazy">
+          <figcaption data-pt="O lado do consultor: convidar com senha provisória, ver cada cliente, revogar quando quiser, e o mapa do caminho com linhas cheias (espera) e tracejadas (só se a resposta for assim)." data-en="The consultant's side: invite with a provisional password, see each client, revoke at will, and the path map with solid edges (waits for) and dashed edges (only if answered this way).">O lado do consultor: convidar com senha provisória, ver cada cliente, revogar quando quiser, e o mapa do caminho com linhas cheias (espera) e tracejadas (só se a resposta for assim).</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/products/relozck-login.png" alt="Relozck: porta de entrada por convite" loading="lazy">
+          <figcaption data-pt="A porta: 'Gratuito e por convite… não há cadastro aberto', e o aviso de que não é assessoria jurídica, antes mesmo de entrar." data-en="The door: 'Free and by invitation… no open sign-up', and the not-legal-advice notice before you even get in.">A porta: 'Gratuito e por convite… não há cadastro aberto', e o aviso de que não é assessoria jurídica, antes mesmo de entrar.</figcaption>
+        </figure>
+      </div>
+
+      <div class="pd__facts">
+        <div>
+          <h3 data-pt="O que já faz hoje" data-en="What it does today">O que já faz hoje</h3>
+          <ul class="pd__features">
+            <li data-pt="Mapa do caminho (React Flow + dagre): linha cheia é pré-requisito, tracejada é 'só se a resposta for assim'; clicar leva ao nó." data-en="Path map (React Flow + dagre): a solid edge is a prerequisite, a dashed one is 'only if answered this way'; clicking focuses the node.">Mapa do caminho (React Flow + dagre): linha cheia é pré-requisito, tracejada é 'só se a resposta for assim'; clicar leva ao nó.</li>
+            <li data-pt="Questionário em pílulas com 'Recomeçar do zero'; respostas validadas contra a base no servidor." data-en="Pill questionnaire with 'Start over'; answers validated against the knowledge base on the server.">Questionário em pílulas com 'Recomeçar do zero'; respostas validadas contra a base no servidor.</li>
+            <li data-pt="Linha do tempo em cinco fases: no Brasil antes de partir, chegada e primeiros dias, residência e identidade, vida prática, consolidação." data-en="Timeline in five phases: in Brazil before leaving, arrival and first days, residence and identity, practical life, consolidation.">Linha do tempo em cinco fases: no Brasil antes de partir, chegada e primeiros dias, residência e identidade, vida prática, consolidação.</li>
+            <li data-pt="Status por etapa (a fazer, em andamento, feito) e etiquetas 'aguarda', 'depende de', 'pode começar'." data-en="Per-step status (to do, in progress, done) and the tags 'waits for', 'depends on', 'can start'.">Status por etapa (a fazer, em andamento, feito) e etiquetas 'aguarda', 'depende de', 'pode começar'.</li>
+            <li data-pt="Cada etapa traz objetivo, documentos (apostila, tradução), órgão, dias estimados, custo em prosa e fontes com data de leitura." data-en="Each step carries an objective, documents (apostille, translation), authority, estimated days, cost in prose and sources with a read date.">Cada etapa traz objetivo, documentos (apostila, tradução), órgão, dias estimados, custo em prosa e fontes com data de leitura.</li>
+            <li data-pt="Validação da base: etapa sem fonte, sem grau, com id desconhecido ou em ciclo é recusada." data-en="Knowledge-base validation: a step with no source, no grade, an unknown id or a cycle is rejected.">Validação da base: etapa sem fonte, sem grau, com id desconhecido ou em ciclo é recusada.</li>
+            <li data-pt="Painel do consultor: convidar com senha provisória, ver o progresso de cada cliente, revogar e reativar." data-en="Consultant panel: invite with a provisional password, see each client's progress, revoke and restore.">Painel do consultor: convidar com senha provisória, ver o progresso de cada cliente, revogar e reativar.</li>
+            <li data-pt="Sem localStorage: o servidor é a única cópia; o dono vem só da sessão." data-en="No localStorage: the server is the only copy; the owner comes only from the session.">Sem localStorage: o servidor é a única cópia; o dono vem só da sessão.</li>
+            <li data-pt="No ar desde 31/10/2026 num servidor próprio, em dois processos JVM atrás de um Caddy." data-en="Live since 2026-10-31 on our own server, as two JVM processes behind Caddy.">No ar desde 31/10/2026 num servidor próprio, em dois processos JVM atrás de um Caddy.</li>
+          </ul>
+        </div>
+        <div class="pd__notyet">
+          <h3 data-pt="Ainda não" data-en="Not yet">Ainda não</h3>
+          <p data-pt="Auditoria de todos os itens 'a verificar', checklists de documentos com PDF, uma camada de explicação por LLM (o grafo decide, o modelo só explica) e outros corredores além de Brasil → Paraguai." data-en="An audit of every 'to verify' item, document checklists with PDF export, an LLM explanation layer (the graph decides, the model only explains) and corridors beyond Brazil → Paraguay.">Auditoria de todos os itens 'a verificar', checklists de documentos com PDF, uma camada de explicação por LLM (o grafo decide, o modelo só explica) e outros corredores além de Brasil → Paraguai.</p>
+          <p class="pd__honest" data-pt="Hoje a base tem 13 etapas com fonte oficial, 13 com fonte secundária e 17 a verificar. O número fica na página de propósito: é o que separa um mapa de uma promessa." data-en="Today the base holds 13 steps with an official source, 13 with a secondary source and 17 to verify. The number stays on the page on purpose: it is what separates a map from a promise.">Hoje a base tem 13 etapas com fonte oficial, 13 com fonte secundária e 17 a verificar. O número fica na página de propósito: é o que separa um mapa de uma promessa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- Shared platform                                                 -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section class="platform" id="platform">
+    <div class="container">
+      <div class="section-tag" data-pt="Plataforma comum" data-en="Shared platform">Plataforma comum</div>
+      <h2 class="section-title" data-pt="Uma espinha, cinco entregáveis" data-en="One spine, five deployables">Uma espinha, cinco entregáveis</h2>
+      <p class="pd__lead" style="max-width:760px;margin-bottom:40px;"
+         data-pt="Os cinco produtos vivem no mesmo workspace Polylith e se montam a partir dos mesmos tijolos. O que um aprende sobre segurança, coleta ou lifecycle, os outros herdam sem copiar código. É o que torna barato lançar o sexto."
+         data-en="The five products live in the same Polylith workspace and are assembled from the same bricks. What one learns about security, collection or lifecycle, the others inherit without copying code. It is what makes the sixth one cheap to launch.">Os cinco produtos vivem no mesmo workspace Polylith e se montam a partir dos mesmos tijolos. O que um aprende sobre segurança, coleta ou lifecycle, os outros herdam sem copiar código. É o que torna barato lançar o sexto.</p>
+      <div class="platform__grid">
+        <div class="value-card">
+          <div class="value-card__icon">🧱</div>
+          <h3>Polylith</h3>
+          <p data-pt="Um workspace, cinco projetos entregáveis. Tijolos só se falam por interfaces; a fronteira é verificada no 'bb check'." data-en="One workspace, five deployable projects. Bricks talk only through interfaces; the boundary is checked by 'bb check'.">Um workspace, cinco projetos entregáveis. Tijolos só se falam por interfaces; a fronteira é verificada no 'bb check'.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card__icon">🔐</div>
+          <h3 data-pt="Identidade" data-en="Identity">Identidade</h3>
+          <p data-pt="bcrypt, JWT só em cookie httpOnly SameSite=Strict, RBAC por capacidade que nega por padrão, revogação de conta." data-en="bcrypt, JWT only in an httpOnly SameSite=Strict cookie, capability RBAC that denies by default, account revocation.">bcrypt, JWT só em cookie httpOnly SameSite=Strict, RBAC por capacidade que nega por padrão, revogação de conta.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card__icon">🕸️</div>
+          <h3>EQL · Pathom 3</h3>
+          <p data-pt="Leituras autenticadas na mesma origem, transporte Transit, checagem de origem no POST e corpo limitado a 1 MiB." data-en="Authenticated same-origin reads, Transit transport, origin check on POST and a 1 MiB body cap.">Leituras autenticadas na mesma origem, transporte Transit, checagem de origem no POST e corpo limitado a 1 MiB.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card__icon">🗄️</div>
+          <h3>Datomic + DuckDB</h3>
+          <p data-pt="Um banco lógico Datomic por produto, com histórico completo. Para o trader, um lago frio em Parquet lido pelo DuckDB, catalogado no Datomic." data-en="One logical Datomic database per product, with full history. For the trader, a cold Parquet lake read by DuckDB and catalogued in Datomic.">Um banco lógico Datomic por produto, com histórico completo. Para o trader, um lago frio em Parquet lido pelo DuckDB, catalogado no Datomic.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card__icon">🐢</div>
+          <h3 data-pt="Coleta educada" data-en="Polite collection">Coleta educada</h3>
+          <p data-pt="Atrasos por host com jitter, penalidade adaptativa em 429/5xx, limite de concorrência e user-agent honesto que nunca gira." data-en="Per-host jittered delays, adaptive 429/5xx penalties, a concurrency cap and an honest user-agent that never rotates.">Atrasos por host com jitter, penalidade adaptativa em 429/5xx, limite de concorrência e user-agent honesto que nunca gira.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card__icon">🧠</div>
+          <h3 data-pt="LLM local" data-en="Local LLM">LLM local</h3>
+          <p data-pt="Ollama na própria máquina. Erro volta como dado; sem alcance, o recurso se desliga. Nenhum dado seu sai para um provedor." data-en="Ollama on your own machine. Errors come back as data; unreachable, the feature switches itself off. None of your data leaves for a provider.">Ollama na própria máquina. Erro volta como dado; sem alcance, o recurso se desliga. Nenhum dado seu sai para um provedor.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card__icon">📒</div>
+          <h3 data-pt="Ledger compartilhado" data-en="Shared ledger">Ledger compartilhado</h3>
+          <p data-pt="Partidas dobradas com plano de contas hierárquico, regras de lançamento para fills, contratos, opções, fundos e faturas; balanço, resultado e posições." data-en="Double entry with a hierarchical chart of accounts, posting rules for fills, contracts, options, funds and invoices; balance sheet, income statement and positions.">Partidas dobradas com plano de contas hierárquico, regras de lançamento para fills, contratos, opções, fundos e faturas; balanço, resultado e posições.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card__icon">🔌</div>
+          <h3>nREPL · MCP</h3>
+          <p data-pt="O sistema rodando hospeda um nREPL; um manifesto MCP somente leitura descreve recursos sem expor segredos. O REPL é o canal de operação." data-en="The running system hosts an nREPL; a read-only MCP manifest describes resources without exposing secrets. The REPL is the operations channel.">O sistema rodando hospeda um nREPL; um manifesto MCP somente leitura descreve recursos sem expor segredos. O REPL é o canal de operação.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-card__icon">☸️</div>
+          <h3 data-pt="Entrega" data-en="Delivery">Entrega</h3>
+          <p data-pt="Compose para o loop local de um produto; manifests Kubernetes para rodar os cinco lado a lado; um único JAR por produto quando é um servidor só." data-en="Compose for the local loop of one product; Kubernetes manifests to run all five side by side; a single JAR per product when it is one server.">Compose para o loop local de um produto; manifests Kubernetes para rodar os cinco lado a lado; um único JAR por produto quando é um servidor só.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container contact__inner">
+      <div class="section-tag" data-pt="Contato" data-en="Contact">Contato</div>
+      <h2 class="section-title" data-pt="Reconheceu um desses problemas?" data-en="Recognised one of these problems?">Reconheceu um desses problemas?</h2>
+      <p class="contact__desc" data-pt="Os produtos são nossos e estão em uso. Se um deles resolve algo seu, ou se quer um sexto com a mesma espinha, escreva." data-en="The products are ours and in use. If one of them solves something of yours, or you want a sixth one on the same spine, write to us.">Os produtos são nossos e estão em uso. Se um deles resolve algo seu, ou se quer um sexto com a mesma espinha, escreva.</p>
+      <div class="contact__grid">
+        <a href="mailto:contato@4coders.com.br" class="contact-card">
+          <div class="contact-card__icon">✉️</div>
+          <span>contato@4coders.com.br</span>
+        </a>
+        <a href="https://github.com/4coders-com-br" class="contact-card" target="_blank" rel="noopener">
+          <div class="contact-card__icon">💻</div>
+          <span>github.com/4coders-com-br</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo">
+          <span class="logo-4">4</span><span class="logo-coders">coders</span>
+        </a>
+        <p data-pt="Engenharia de Software." data-en="Software engineering.">Engenharia de Software.</p>
+      </div>
+      <div class="footer__links">
+        <a href="index.html#about" data-pt="Sobre" data-en="About">Sobre</a>
+        <a href="index.html#stack" data-pt="Stack" data-en="Stack">Stack</a>
+        <a href="products.html" data-pt="Produtos" data-en="Products">Produtos</a>
+        <a href="trader.html" data-pt="Little Trader" data-en="Little Trader">Little Trader</a>
+        <a href="index.html#contact" data-pt="Contato" data-en="Contact">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <figure class="lightbox" id="lightbox" role="dialog" aria-label="Captura ampliada">
+    <img src="" alt="">
+    <figcaption></figcaption>
+  </figure>
+
+  <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>
