@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>4coders — Software Studio</title>
-  <meta name="description" content="Construímos produtos de software com engenharia de qualidade. We build software products with quality engineering.">
+  <title data-pt="4coders — Estúdio de software · LEVE, Little Trader e Mel" data-en="4coders — Software Studio · LEVE, Little Trader and Mel">4coders — Estúdio de software · LEVE, Little Trader e Mel</title>
+  <meta name="description" content="Estúdio de software da 4coders: LEVE (plataforma de espaços e apps por convite), Little Trader (mesas de derivativos na Deribit em instâncias dedicadas) e Mel, a assistente de IA que propõe e a pessoa aplica. Apps com MCP e IA.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/site-2026.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,17 +15,17 @@
 </head>
 <body>
 
-  <!-- Navigation -->
   <nav class="nav" id="nav">
     <div class="container nav__inner">
-      <a href="#" class="nav__logo">
+      <a href="index.html" class="nav__logo">
         <span class="logo-4">4</span><span class="logo-coders">coders</span>
       </a>
       <div class="nav__links" id="navLinks">
-        <a href="#about" data-pt="Sobre" data-en="About">Sobre</a>
-        <a href="#stack" data-pt="Stack" data-en="Stack">Stack</a>
-        <a href="products.html" data-pt="Produtos" data-en="Products">Produtos</a>
+        <a href="#vision" data-pt="Visão" data-en="Vision">Visão</a>
+        <a href="products.html" data-pt="Apps na LEVE" data-en="Apps on LEVE">Apps na LEVE</a>
         <a href="trader.html" data-pt="Little Trader" data-en="Little Trader">Little Trader</a>
+        <a href="mel.html" data-pt="Mel" data-en="Mel">Mel</a>
+        <a href="#architecture" data-pt="Arquitetura" data-en="Architecture">Arquitetura</a>
         <a href="#contact" data-pt="Contato" data-en="Contact">Contato</a>
         <button class="lang-toggle" id="langToggle" aria-label="Toggle language">EN</button>
       </div>
@@ -38,246 +39,579 @@
   <header class="hero">
     <div class="container hero__inner">
       <div class="hero__content">
-        <p class="hero__tag" data-pt="Software Studio" data-en="Software Studio">Software Studio</p>
-        <h1 class="hero__title" data-pt="Construímos produtos de software que funcionam" data-en="We build software products that work">Construímos produtos de software que funcionam</h1>
-        <p class="hero__desc" data-pt="Engenharia sólida, arquitetura funcional e foco em entregar valor real. Do conceito à produção." data-en="Solid engineering, functional architecture, and focus on delivering real value. From concept to production.">Engenharia sólida, arquitetura funcional e foco em entregar valor real. Do conceito à produção.</p>
+        <p class="hero__tag" data-pt="4coders · Software Studio" data-en="4coders · Software Studio">4coders · Software Studio</p>
+        <h1 class="hero__title"
+            data-pt="Software com memória, assinatura e IA sob autoridade humana"
+            data-en="Software with memory, signatures and AI under human authority">Software com memória, assinatura e IA sob autoridade humana</h1>
+        <p class="hero__desc"
+           data-pt="Construímos e operamos dois produtos vivos — a rede de espaços e apps LEVE (leve.you) e as mesas de derivativos Little Trader (versão NATAL2026) — unidos por uma mesma assistente de IA, a Mel. Agora oferecemos apps na LEVE e instâncias dedicadas do Little Trader."
+           data-en="We build and operate two live products — the LEVE network of spaces and apps (leve.you) and the Little Trader derivatives desks (NATAL2026 release) — joined by the same AI assistant, Mel. We now offer apps on LEVE and dedicated Little Trader instances.">Construímos e operamos dois produtos vivos — a rede de espaços e apps LEVE (leve.you) e as mesas de derivativos Little Trader (versão NATAL2026) — unidos por uma mesma assistente de IA, a Mel. Agora oferecemos apps na LEVE e instâncias dedicadas do Little Trader.</p>
         <div class="hero__actions">
-          <a href="#products" class="btn btn--primary" data-pt="Nossos Produtos" data-en="Our Products">Nossos Produtos</a>
-          <a href="#contact" class="btn btn--outline" data-pt="Fale Conosco" data-en="Contact Us">Fale Conosco</a>
+          <a href="#offers" class="btn btn--primary" data-pt="Apps na LEVE e instâncias do Trader" data-en="Apps on LEVE and Trader instances">Apps na LEVE e instâncias do Trader</a>
+          <a href="#vision" class="btn btn--outline" data-pt="Nossa visão estratégica" data-en="Our strategic vision">Nossa visão estratégica</a>
+        </div>
+        <div class="anchor-pills">
+          <a href="https://leve.you" target="_blank" rel="noopener" data-pt="Abrir leve.you ↗" data-en="Open leve.you ↗">Abrir leve.you ↗</a>
+          <a href="products.html" data-pt="Apps que rodam na LEVE" data-en="Apps running on LEVE">Apps que rodam na LEVE</a>
+          <a href="trader.html" data-pt="Little Trader por dentro" data-en="Inside Little Trader">Little Trader por dentro</a>
+          <a href="mel.html" data-pt="Quem é a Mel" data-en="Who Mel is">Quem é a Mel</a>
         </div>
       </div>
       <div class="hero__visual">
         <div class="code-block">
           <div class="code-block__dots"><span></span><span></span><span></span></div>
-          <pre><code>(<span class="kw">defn</span> <span class="fn">build</span> [<span class="arg">idea</span>]
-  (<span class="kw">->></span> idea
-    design
-    engineer
-    ship
-    <span class="fn">iterate</span>))</code></pre>
+          <pre><code>(<span class="kw">ns</span> dev.forcoders.estudio.principios)
+
+{<span class="arg">:registro/mora</span>   <span class="s">:leve</span>          <span class="c">;; porta, não o lar</span>
+ <span class="arg">:fato/nasce</span>      <span class="s">:linha-assinada</span>  <span class="c">;; ECDSA P-256</span>
+ <span class="arg">:regra</span>           <span class="s">:desconhecido-nunca-e-sim</span>
+ <span class="arg">:mel/propoe</span>      <span class="kw">true</span>
+ <span class="arg">:pessoa/aplica</span>   <span class="kw">true</span>
+ <span class="arg">:agente/assina</span>   <span class="kw">false</span>          <span class="c">;; modelo não assina</span>
+ <span class="arg">:porta/de-saida</span>  <span class="s">:arquivo-leve</span>}</code></pre>
         </div>
+        <p style="font-size:0.8rem;color:var(--color-text-muted);margin-top:14px;font-family:'JetBrains Mono',monospace;"
+           data-pt="Clojure · Datomic · Polylith · EQL/Pathom · MCP · OAuth 2.1"
+           data-en="Clojure · Datomic · Polylith · EQL/Pathom · MCP · OAuth 2.1">Clojure · Datomic · Polylith · EQL/Pathom · MCP · OAuth 2.1</p>
       </div>
     </div>
   </header>
 
-  <!-- About -->
-  <section class="about" id="about">
-    <div class="container about__inner">
-      <div class="section-tag" data-pt="Quem somos" data-en="About us">Quem somos</div>
-      <h2 class="section-title" data-pt="Engenharia com propósito" data-en="Engineering with purpose">Engenharia com propósito</h2>
-      <div class="about__grid">
-        <div class="about__text">
-          <p data-pt="A 4coders é um estúdio de software focado em construir produtos próprios com arquitetura robusta e engenharia de qualidade. Usamos programação funcional, sistemas distribuídos e práticas modernas para criar soluções que escalam." data-en="4coders is a software studio focused on building our own products with robust architecture and quality engineering. We use functional programming, distributed systems, and modern practices to create solutions that scale.">A 4coders é um estúdio de software focado em construir produtos próprios com arquitetura robusta e engenharia de qualidade. Usamos programação funcional, sistemas distribuídos e práticas modernas para criar soluções que escalam.</p>
-          <p data-pt="Acreditamos que software bem feito começa com fundamentos sólidos — código limpo, testes rigorosos e decisões técnicas conscientes." data-en="We believe great software starts with solid fundamentals — clean code, rigorous testing, and conscious technical decisions.">Acreditamos que software bem feito começa com fundamentos sólidos — código limpo, testes rigorosos e decisões técnicas conscientes.</p>
-        </div>
-        <div class="about__values">
-          <div class="value-card">
-            <div class="value-card__icon">⚡</div>
-            <h3 data-pt="Produtos próprios" data-en="Own products">Produtos próprios</h3>
-            <p data-pt="Construímos e operamos nossos próprios produtos" data-en="We build and operate our own products">Construímos e operamos nossos próprios produtos</p>
-          </div>
-          <div class="value-card">
-            <div class="value-card__icon">🎯</div>
-            <h3 data-pt="Engenharia funcional" data-en="Functional engineering">Engenharia funcional</h3>
-            <p data-pt="Clojure, sistemas imutáveis e dados como fundação" data-en="Clojure, immutable systems, and data as foundation">Clojure, sistemas imutáveis e dados como fundação</p>
-          </div>
-          <div class="value-card">
-            <div class="value-card__icon">🚀</div>
-            <h3 data-pt="Do conceito ao deploy" data-en="From concept to deploy">Do conceito ao deploy</h3>
-            <p data-pt="Full-stack: design, backend, frontend e infraestrutura" data-en="Full-stack: design, backend, frontend, and infrastructure">Full-stack: design, backend, frontend e infraestrutura</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stack -->
-  <section class="method" id="stack">
+  <!-- Strategic vision -->
+  <section class="section-pad" id="vision">
     <div class="container">
-      <div class="section-tag" data-pt="Stack" data-en="Stack">Stack</div>
-      <h2 class="section-title" data-pt="Nossa tecnologia" data-en="Our technology">Nossa tecnologia</h2>
-      <div class="method__steps">
-        <div class="step">
-          <div class="step__number">01</div>
-          <h3>Clojure</h3>
-          <p data-pt="Programação funcional, imutabilidade e REPL-driven development como base de tudo que construímos." data-en="Functional programming, immutability, and REPL-driven development as the foundation of everything we build.">Programação funcional, imutabilidade e REPL-driven development como base de tudo que construímos.</p>
+      <div class="section-tag" data-pt="Visão estratégica" data-en="Strategic vision">Visão estratégica</div>
+      <h2 class="section-title" data-pt="Elevar a barra da boa vontade" data-en="Raise the bar for good will">Elevar a barra da boa vontade</h2>
+      <p class="section-lead"
+         data-pt="A 4coders é um estúdio de produto com tese própria: contra a economia da atenção e o software que prende o cliente, construímos ferramentas em que a regra visível é a regra que vale. A IA entra como leitora e proponente; fatos, fontes, dinheiro e assinaturas ficam com as pessoas."
+         data-en="4coders is a product studio with its own thesis: against the attention economy and lock-in software, we build tools where the visible rule is the rule that holds. AI enters as a reader and proposer; facts, sources, money and signatures stay with people.">A 4coders é um estúdio de produto com tese própria: contra a economia da atenção e o software que prende o cliente, construímos ferramentas em que a regra visível é a regra que vale. A IA entra como leitora e proponente; fatos, fontes, dinheiro e assinaturas ficam com as pessoas.</p>
+
+      <div class="grid-3" style="margin-bottom:36px;">
+        <div class="quote-card">
+          <blockquote data-pt="“O que é. Quem faz. O que entrega. O que não promete. E como se quita.”" data-en="“What it is. Who does it. What it delivers. What it does not promise. And how it is settled.”">“O que é. Quem faz. O que entrega. O que não promete. E como se quita.”</blockquote>
+          <cite data-pt="As cinco perguntas antes de qualquer combinação — fundação da LEVE, nov/2026" data-en="The five questions before any agreement — LEVE founding notes, Nov 2026">As cinco perguntas antes de qualquer combinação — fundação da LEVE, nov/2026</cite>
         </div>
-        <div class="step">
-          <div class="step__number">02</div>
-          <h3>Datomic</h3>
-          <p data-pt="Banco de dados imutável com histórico completo. Perfeito para sistemas onde cada mudança importa." data-en="Immutable database with complete history. Perfect for systems where every change matters.">Banco de dados imutável com histórico completo. Perfeito para sistemas onde cada mudança importa.</p>
+        <div class="quote-card">
+          <blockquote data-pt="“A LEVE é o registro atrás da conversa.”" data-en="“LEVE is the record behind the chat.”">“A LEVE é o registro atrás da conversa.”</blockquote>
+          <cite data-pt="Decisão de posicionamento de 08/dez/2026 (docs/architecture/positioning.md). A conversa fica onde as pessoas já estão; fatos, fontes e compromissos assinados ficam na LEVE." data-en="Positioning decision of Dec 8, 2026 (docs/architecture/positioning.md). Conversation stays where people already are; facts, sources and signed commitments live in LEVE.">Decisão de posicionamento de 08/dez/2026 (docs/architecture/positioning.md). A conversa fica onde as pessoas já estão; fatos, fontes e compromissos assinados ficam na LEVE.</cite>
         </div>
-        <div class="step">
-          <div class="step__number">03</div>
-          <h3>Fulcro</h3>
-          <p data-pt="Framework full-stack para ClojureScript com graph queries e normalização automática de estado." data-en="Full-stack ClojureScript framework with graph queries and automatic state normalization.">Framework full-stack para ClojureScript com graph queries e normalização automática de estado.</p>
+        <div class="quote-card">
+          <blockquote data-pt="“O estúdio vende para uma mesa. A mesa atende a pessoa dela.”" data-en="“The studio sells to a desk. The desk serves its own person.”">“O estúdio vende para uma mesa. A mesa atende a pessoa dela.”</blockquote>
+          <cite data-pt="Virada B2B2C de 12/nov/2026. O profissional ou o operador é dono da sua operação; o cliente final é atendido dentro do espaço dessa mesa." data-en="B2B2C turn of Nov 12, 2026. The professional or operator owns their operation; the end client is served inside that desk's space.">Virada B2B2C de 12/nov/2026. O profissional ou o operador é dono da sua operação; o cliente final é atendido dentro do espaço dessa mesa.</cite>
         </div>
-        <div class="step">
-          <div class="step__number">04</div>
-          <h3>Clara Rules</h3>
-          <p data-pt="Motor de regras para detecção de padrões e tomada de decisão em tempo real." data-en="Rules engine for pattern detection and real-time decision making.">Motor de regras para detecção de padrões e tomada de decisão em tempo real.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:40px;">
+        <div class="card">
+          <h3 data-pt="Sem leilão de olhar" data-en="No auction for attention">Sem leilão de olhar</h3>
+          <p data-pt="“A rede grande vende atenção.” Na LEVE não há posição paga, ranking comprado, contagem de impressões nem moeda própria. O estúdio não fica com porcentagem do que as pessoas combinam, não recebe nem repassa o dinheiro de ninguém." data-en="“Big networks sell attention.” On LEVE there is no paid placement, bought ranking, impression counting or proprietary currency. The studio takes no cut of what people agree on and never holds or forwards anyone's money.">“A rede grande vende atenção.” Na LEVE não há posição paga, ranking comprado, contagem de impressões nem moeda própria. O estúdio não fica com porcentagem do que as pessoas combinam, não recebe nem repassa o dinheiro de ninguém.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Descentralização no dado, antes da topologia" data-en="Decentralisation in data, before topology">Descentralização no dado, antes da topologia</h3>
+          <p data-pt="Antes de espalhar servidores, garanta que cada pessoa e cada mesa tenha a cópia do que é seu: linha assinada, cópia local que abre sem sinal e um arquivo que se carrega à mão. Se uma mesa levar a cópia dela e nunca mais voltar, a cópia continua valendo." data-en="Before spreading servers around the world, make sure each person and desk holds a copy of what is theirs: a signed line, a local copy that opens offline, and a file carried by hand. If a desk takes its copy and never comes back, the copy still holds.">Antes de espalhar servidores, garanta que cada pessoa e cada mesa tenha a cópia do que é seu: linha assinada, cópia local que abre sem sinal e um arquivo que se carrega à mão. Se uma mesa levar a cópia dela e nunca mais voltar, a cópia continua valendo.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Crescer devagar, por convite e caso salvo" data-en="Grow slowly, by invitation and saved case">Crescer devagar, por convite e caso salvo</h3>
+          <p data-pt="“Crescer é devagar, por convite e por caso salvo.” A unidade de medida não é visita nem usuário novo: é um caso salvo por alguém que entrou pela indicação de quem confia. Confiar sem ficar refém: a porta de saída é parte do produto." data-en="“Grow slowly, by invitation and saved case.” The unit of measure is not a visit or a new sign-up: it is a case saved by someone who came through a trusted referral. Trust without captivity: the exit door is part of the product.">“Crescer é devagar, por convite e por caso salvo.” A unidade de medida não é visita nem usuário novo: é um caso salvo por alguém que entrou pela indicação de quem confia. Confiar sem ficar refém: a porta de saída é parte do produto.</p>
+        </div>
+      </div>
+
+      <div class="card card--accent" style="margin-bottom:20px;">
+        <div class="card-top">
+          <h3 style="margin:0;" data-pt="A régua editorial do estúdio: o que existe, o que está em teste e o que é ideia" data-en="The studio's editorial yardstick: what exists, what is in rehearsal and what is an idea">A régua editorial do estúdio: o que existe, o que está em teste e o que é ideia</h3>
+        </div>
+        <p style="margin-bottom:16px;"
+           data-pt="Adotamos a mesma disciplina da home pública da LEVE: toda afirmação sobre produto carrega um selo verificável, em vez de “em breve” genérico. Em cada seção deste site você vê esses selos — e ao lado deles o que ainda falta provar."
+           data-en="We follow the same rule as LEVE's own public site: every product claim carries a verifiable badge instead of a generic “coming soon”. Throughout this site you will see these badges — alongside what is still unproven.">Adotamos a mesma disciplina da home pública da LEVE: toda afirmação sobre produto carrega um selo verificável, em vez de “em breve” genérico. Em cada seção deste site você vê esses selos — e ao lado deles o que ainda falta provar.</p>
+        <div class="badge-legend" style="margin-bottom:0;">
+          <span class="lbl"><span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span> <span data-pt="Já funciona e tem teste; quando indicado, verificado em produção." data-en="Already works and has tests; when noted, verified in production.">Já funciona e tem teste; quando indicado, verificado em produção.</span></span>
+          <span class="lbl"><span class="badge badge--teste" data-pt="em teste" data-en="in rehearsal">em teste</span> <span data-pt="Funciona em ensaio controlado e ainda não abriu de forma geral." data-en="Works in controlled rehearsal and is not generally open yet.">Funciona em ensaio controlado e ainda não abriu de forma geral.</span></span>
+          <span class="lbl"><span class="badge badge--ideia" data-pt="ideia" data-en="idea">ideia</span> <span data-pt="É plano ou pesquisa. Pode mudar e pode não acontecer." data-en="It is a plan or research. It can change and may not happen.">É plano ou pesquisa. Pode mudar e pode não acontecer.</span></span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- Products: Little Trader showcase                               -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <section class="programs" id="products">
+  <!-- Three pillars -->
+  <section class="programs" id="pillars">
     <div class="container">
-      <div class="section-tag" data-pt="Produtos" data-en="Products">Produtos</div>
-      <h2 class="section-title" data-pt="O que construímos" data-en="What we build">O que construímos</h2>
-      <p class="pd__lead" style="max-width:760px;margin:-28px 0 40px;"
-         data-pt="Cinco produtos pequenos do mesmo repositório, cada um contra um problema que a gente conhece de perto. Os nomes terminam em -zck; a pronúncia está ao lado de cada um, à la Lynyrd Skynyrd."
-         data-en="Five small products from the same repository, each against a problem we know up close. The names end in -zck; the pronunciation sits next to each one, Lynyrd Skynyrd style.">Cinco produtos pequenos do mesmo repositório, cada um contra um problema que a gente conhece de perto. Os nomes terminam em -zck; a pronúncia está ao lado de cada um, à la Lynyrd Skynyrd.</p>
-      <div class="programs__grid">
+      <div class="section-tag" data-pt="Produtos e tecnologia" data-en="Products and technology">Produtos e tecnologia</div>
+      <h2 class="section-title" data-pt="LEVE, Little Trader e Mel" data-en="LEVE, Little Trader and Mel">LEVE, Little Trader e Mel</h2>
+      <p class="section-lead"
+         data-pt="Dois produtos independentes em repositórios próprios, compartilhando engenharia, vocabulário e uma mesma assistente de IA. Um organiza trabalho e confiança entre pessoas; o outro organiza decisão e risco sob incerteza financeira."
+         data-en="Two independent products in their own repositories, sharing engineering, vocabulary and the same AI assistant. One organises work and trust between people; the other organises decision and risk under financial uncertainty.">Dois produtos independentes em repositórios próprios, compartilhando engenharia, vocabulário e uma mesma assistente de IA. Um organiza trabalho e confiança entre pessoas; o outro organiza decisão e risco sob incerteza financeira.</p>
 
-        <div class="program-card program-card--featured">
-          <div class="program-card__badge" data-pt="Produto principal · backtest em operação" data-en="Flagship · backtesting in use">Produto principal · backtest em operação</div>
-          <div class="program-card__title-row">
-            <div class="program-card__title">Little Trader</div>
-            <span class="say">
-              <button class="say__btn" type="button" data-say-pt="lítol trêider" data-say-en="little trader" aria-label="Ouvir pronúncia / Listen">▶</button>
-              <span class="say__label" data-pt="'LÍ-tol TRÊI-der'" data-en="'LIT-ul TRAY-der'">'LÍ-tol TRÊI-der'</span>
-            </span>
-          </div>
-          <div class="program-card__desc"
-               data-pt="O gráfico bonito esconde o buraco no histórico. Little Trader é a bancada de um trader solo de BTC na Deribit: histórico em camadas com barra de disponibilidade, um relógio só para backtest, paper e live, e execuções guardadas pelo setup que as gerou."
-               data-en="The pretty chart hides the hole in the history. Little Trader is a solo BTC trader's workbench on Deribit: tiered history with an availability bar, one clock for backtest, paper and live, and executions kept by the setup that produced them.">O gráfico bonito esconde o buraco no histórico. Little Trader é a bancada de um trader solo de BTC na Deribit: histórico em camadas com barra de disponibilidade, um relógio só para backtest, paper e live, e execuções guardadas pelo setup que as gerou.</div>
-          <ul class="program-card__features">
-            <li data-pt="Candles e Renko de 1 min a 1 dia, overlays só onde a janela cabe sem buracos" data-en="Candles and Renko from 1m to 1D, overlays only where the window fits with no holes">Candles e Renko de 1 min a 1 dia, overlays só onde a janela cabe sem buracos</li>
-            <li data-pt="Estratégia brick-run com execuções guardadas e trades listados" data-en="Brick-run strategy with kept runs and listed trades">Estratégia brick-run com execuções guardadas e trades listados</li>
-            <li data-pt="Legenda honesta: 'histórico durável, sem alegação de preço ao vivo'" data-en="Honest caption: 'durable history, no live-price claim'">Legenda honesta: 'histórico durável, sem alegação de preço ao vivo'</li>
-            <li data-pt="Ainda não: ordens, fills e dinheiro simulado" data-en="Not yet: orders, fills and simulated money">Ainda não: ordens, fills e dinheiro simulado</li>
+      <div class="grid-3">
+        <article class="pillar">
+          <div class="pillar__num" data-pt="01 · REDE &amp; PLATAFORMA" data-en="01 · NETWORK &amp; PLATFORM">01 · REDE &amp; PLATAFORMA</div>
+          <div class="pillar__title">LEVE</div>
+          <div class="pillar__tagline" data-pt="Seu espaço, suas conexões. O registro atrás da conversa." data-en="Your space, your connections. The record behind the chat.">Seu espaço, suas conexões. O registro atrás da conversa.</div>
+          <p data-pt="Rede de espaços por convite no ar em leve.you. Cada espaço pertence ao profissional ou à pessoa que responde por ele, instala apps como dado e guarda linhas assinadas com fonte e grau." data-en="A network of invitation-only spaces live at leve.you. Each space belongs to the professional or person accountable for it, installs apps as data and keeps signed lines with source and grade.">Rede de espaços por convite no ar em leve.you. Cada espaço pertence ao profissional ou à pessoa que responde por ele, instala apps como dado e guarda linhas assinadas com fonte e grau.</p>
+          <ul>
+            <li data-pt="Thread assinada ECDSA P-256 no aparelho, append-only" data-en="ECDSA P-256 signed thread on the device, append-only">Thread assinada ECDSA P-256 no aparelho, append-only</li>
+            <li data-pt="Abre e grava sem sinal (IndexedDB, service worker e outbox assinada)" data-en="Opens and writes offline (IndexedDB, service worker and signed outbox)">Abre e grava sem sinal (IndexedDB, service worker e outbox assinada)</li>
+            <li data-pt="Isolamento por espaço imposto pelo próprio Datomic (:belongs/to)" data-en="Per-space isolation enforced by Datomic itself (:belongs/to)">Isolamento por espaço imposto pelo próprio Datomic (:belongs/to)</li>
+            <li data-pt="Muda de servidor inteiro num arquivo .leve cifrado (AES-GCM)" data-en="Moves between servers whole in an encrypted .leve file (AES-GCM)">Muda de servidor inteiro num arquivo .leve cifrado (AES-GCM)</li>
+            <li data-pt="MCP público com OAuth 2.1 em leve.ink/mcp, testado com ChatGPT" data-en="Public MCP with OAuth 2.1 at leve.ink/mcp, tested with ChatGPT">MCP público com OAuth 2.1 em leve.ink/mcp, testado com ChatGPT</li>
           </ul>
-          <a href="products.html#trader" class="program-card__cta" data-pt="Telas, motivos e o que já faz →" data-en="Screens, reasons and what it does →">Telas, motivos e o que já faz →</a>
-        </div>
-
-        <div class="program-card">
-          <div class="program-card__badge" data-pt="Imóveis · uso pessoal" data-en="Property · personal use">Imóveis · uso pessoal</div>
-          <div class="program-card__title-row">
-            <div class="program-card__title">Hauzck</div>
-            <span class="say">
-              <button class="say__btn" type="button" data-say-pt="ráuzéqui" data-say-en="howz-eck" aria-label="Ouvir pronúncia / Listen">▶</button>
-              <span class="say__label" data-pt="'RÁUZ-équi'" data-en="'HOWZ-eck'">'RÁUZ-équi'</span>
-            </span>
+          <div class="pillar__actions">
+            <a href="products.html" class="btn btn--primary" data-pt="Apps na LEVE" data-en="Apps on LEVE">Apps na LEVE</a>
+            <a href="https://leve.you" target="_blank" rel="noopener" class="btn btn--outline" data-pt="leve.you ↗" data-en="leve.you ↗">leve.you ↗</a>
           </div>
-          <div class="program-card__desc"
-               data-pt="O apartamento bom some em dois dias e ninguém avisa quando o preço cai. Hauzck acompanha anúncios em Curitiba e no Paraná, aluguel e Minha Casa Minha Vida, com histórico de preço só-acréscimo, custo total e checklist de sete itens."
-               data-en="The good apartment is gone in two days and nobody tells you when the price drops. Hauzck follows listings in Curitiba and Paraná, rentals and Minha Casa Minha Vida, with append-only price history, total cost and a seven-item checklist.">O apartamento bom some em dois dias e ninguém avisa quando o preço cai. Hauzck acompanha anúncios em Curitiba e no Paraná, aluguel e Minha Casa Minha Vida, com histórico de preço só-acréscimo, custo total e checklist de sete itens.</div>
-          <ul class="program-card__features">
-            <li data-pt="Chaves na Mão, QuintoAndar, Imovelweb, Marketplace e listas de imobiliárias" data-en="Chaves na Mão, QuintoAndar, Imovelweb, Marketplace and agency lists">Chaves na Mão, QuintoAndar, Imovelweb, Marketplace e listas de imobiliárias</li>
-            <li data-pt="Política de pet e fotos lidas por LLM local; nota de bairro via OpenStreetMap" data-en="Pet policy and photos read by a local LLM; neighbourhood score via OpenStreetMap">Política de pet e fotos lidas por LLM local; nota de bairro via OpenStreetMap</li>
-            <li data-pt="Mapa que distingue coordenada exata de centroide de bairro" data-en="A map that tells an exact coordinate from a neighbourhood centroid">Mapa que distingue coordenada exata de centroide de bairro</li>
-            <li data-pt="Coleta educada, desligada por padrão, sem resolver captcha" data-en="Polite collection, off by default, no captcha solving">Coleta educada, desligada por padrão, sem resolver captcha</li>
-          </ul>
-          <a href="products.html#hauzck" class="program-card__cta" data-pt="Telas, motivos e o que já faz →" data-en="Screens, reasons and what it does →">Telas, motivos e o que já faz →</a>
-        </div>
+        </article>
 
-        <div class="program-card">
-          <div class="program-card__badge" data-pt="Viagens · pesquisa de uma rota" data-en="Travel · one-route research">Viagens · pesquisa de uma rota</div>
-          <div class="program-card__title-row">
-            <div class="program-card__title">Flyzck</div>
-            <span class="say">
-              <button class="say__btn" type="button" data-say-pt="fláizéqui" data-say-en="flies-eck" aria-label="Ouvir pronúncia / Listen">▶</button>
-              <span class="say__label" data-pt="'FLÁIZ-équi'" data-en="'FLYZ-eck'">'FLÁIZ-équi'</span>
-            </span>
+        <article class="pillar">
+          <div class="pillar__num" data-pt="02 · DERIVATIVOS &amp; EXECUÇÃO" data-en="02 · DERIVATIVES &amp; EXECUTION">02 · DERIVATIVOS &amp; EXECUÇÃO</div>
+          <div class="pillar__title">Little Trader</div>
+          <div class="pillar__tagline" data-pt="Três mesas na Deribit, ordens reais e risco pré-fixado." data-en="Three desks on Deribit, real orders and pre-set risk.">Três mesas na Deribit, ordens reais e risco pré-fixado.</div>
+          <p data-pt="Reconstruído em dezembro como workspace Polylith exclusivo, versão NATAL2026. Posições reais com rastro passo a passo, automação que só reduz exposição e uma Mel de leitura ao lado de cada mesa." data-en="Rebuilt in December as a dedicated Polylith workspace, NATAL2026 release. Real positions with step-by-step track, automation that only reduces exposure and a read-only Mel beside each desk.">Reconstruído em dezembro como workspace Polylith exclusivo, versão NATAL2026. Posições reais com rastro passo a passo, automação que só reduz exposição e uma Mel de leitura ao lado de cada mesa.</p>
+          <ul>
+            <li data-pt="Opções BTC pagas em BTC e opções BTC/ETH pagas em USDC" data-en="BTC options paid in BTC and BTC/ETH options paid in USDC">Opções BTC pagas em BTC e opções BTC/ETH pagas em USDC</li>
+            <li data-pt="Scalping de perpétuos BTC/ETH em USDC com OCO linkado e relógio" data-en="BTC/ETH USDC perpetual scalping with linked OCO and clock">Scalping de perpétuos BTC/ETH em USDC com OCO linkado e relógio</li>
+            <li data-pt="Limites no servidor, subcontas e chaves separadas por mesa" data-en="Server-side limits, separate subaccounts and keys per desk">Limites no servidor, subcontas e chaves separadas por mesa</li>
+            <li data-pt="Datomic Pro + lake Parquet/DuckDB + livro-razão idempotente" data-en="Datomic Pro + Parquet/DuckDB lake + idempotent double-entry ledger">Datomic Pro + lake Parquet/DuckDB + livro-razão idempotente</li>
+            <li data-pt="Oferecido como instância dedicada por servidor e chaves próprias" data-en="Offered as a dedicated instance with its own server and keys">Oferecido como instância dedicada por servidor e chaves próprias</li>
+          </ul>
+          <div class="pillar__actions">
+            <a href="trader.html" class="btn btn--primary" data-pt="Arquitetura e mesas" data-en="Architecture and desks">Arquitetura e mesas</a>
+            <a href="#contact" class="btn btn--outline" data-pt="Pedir instância" data-en="Request an instance">Pedir instância</a>
           </div>
-          <div class="program-card__desc"
-               data-pt="O 'a partir de R$ 752' não tem data, bagagem nem volta. Flyzck guarda observações de preço de avião, ônibus e hospedagem entre Curitiba e Assunção, cada uma com fonte, horário e condições, e só compara o que é comparável."
-               data-en="The 'from R$ 752' has no date, bag or return. Flyzck keeps price observations for flights, buses and lodging between Curitiba and Asunción, each with source, time and terms, and only compares what is comparable.">O 'a partir de R$ 752' não tem data, bagagem nem volta. Flyzck guarda observações de preço de avião, ônibus e hospedagem entre Curitiba e Assunção, cada uma com fonte, horário e condições, e só compara o que é comparável.</div>
-          <ul class="program-card__features">
-            <li data-pt="Observações imutáveis; 'não informado' é um valor, não um erro" data-en="Immutable observations; 'not informed' is a value, not an error">Observações imutáveis; 'não informado' é um valor, não um erro</li>
-            <li data-pt="Chave por digest de conteúdo: reimportar nunca duplica" data-en="Keyed by content digest: re-importing never duplicates">Chave por digest de conteúdo: reimportar nunca duplica</li>
-            <li data-pt="Variação só dentro da mesma tarifa, modo e moeda" data-en="Deltas only within the same fare, mode and currency">Variação só dentro da mesma tarifa, modo e moeda</li>
-            <li data-pt="Ainda não: reserva, conversão de moeda, alertas" data-en="Not yet: booking, currency conversion, alerts">Ainda não: reserva, conversão de moeda, alertas</li>
-          </ul>
-          <a href="products.html#flyzck" class="program-card__cta" data-pt="Telas, motivos e o que já faz →" data-en="Screens, reasons and what it does →">Telas, motivos e o que já faz →</a>
-        </div>
+        </article>
 
-        <div class="program-card">
-          <div class="program-card__badge" data-pt="Finanças pessoais · sem conexão bancária" data-en="Personal finance · no bank connection">Finanças pessoais · sem conexão bancária</div>
-          <div class="program-card__title-row">
-            <div class="program-card__title">Finzck</div>
-            <span class="say">
-              <button class="say__btn" type="button" data-say-pt="fínzéqui" data-say-en="fins-eck" aria-label="Ouvir pronúncia / Listen">▶</button>
-              <span class="say__label" data-pt="'FÍNZ-équi'" data-en="'FINZ-eck'">'FÍNZ-équi'</span>
-            </span>
+        <article class="pillar">
+          <div class="pillar__num" data-pt="03 · INTELIGÊNCIA ARTIFICIAL" data-en="03 · ARTIFICIAL INTELLIGENCE">03 · INTELIGÊNCIA ARTIFICIAL</div>
+          <div class="pillar__title">Mel</div>
+          <div class="pillar__tagline" data-pt="A Mel propõe. A pessoa aplica." data-en="Mel proposes. The person applies.">A Mel propõe. A pessoa aplica.</div>
+          <p data-pt="Nascida na mesa de trading e generalizada para a LEVE: um tijolo Polylith de IA situada que lê o que a pessoa tem permissão de ver, explica em português claro e propõe cartões validados que só mudam algo depois de um clique humano." data-en="Born at the trading desk and generalised to LEVE: a Polylith brick of situated AI that reads what the person is allowed to see, explains in plain Portuguese and proposes validated cards that only change anything after a human click.">Nascida na mesa de trading e generalizada para a LEVE: um tijolo Polylith de IA situada que lê o que a pessoa tem permissão de ver, explica em português claro e propõe cartões validados que só mudam algo depois de um clique humano.</p>
+          <ul>
+            <li data-pt="Anthropic Claude, OpenAI-compatível, Ollama local ou bridge de CLIs" data-en="Anthropic Claude, OpenAI-compatible, local Ollama or CLI bridge">Anthropic Claude, OpenAI-compatível, Ollama local ou bridge de CLIs</li>
+            <li data-pt="Funciona sem modelo externo: comandos e respostas determinísticas" data-en="Works without an external model: deterministic commands and replies">Funciona sem modelo externo: comandos e respostas determinísticas</li>
+            <li data-pt="Família visual com 262 retratos: só a Mel fala; 4 irmãos fazem cena" data-en="Visual family with 262 portraits: only Mel speaks; 4 siblings cameo">Família visual com 262 retratos: só a Mel fala; 4 irmãos fazem cena</li>
+            <li data-pt="Tours que só mostram e vídeos de walkthrough reproduzíveis" data-en="Tours that only show and reproducible walkthrough videos">Tours que só mostram e vídeos de walkthrough reproduzíveis</li>
+            <li data-pt="Mel pública no ar em leve.you/leve para perguntas sem conta" data-en="Public Mel live at leve.you/leve for account-free questions">Mel pública no ar em leve.you/leve para perguntas sem conta</li>
+          </ul>
+          <div class="pillar__actions">
+            <a href="mel.html" class="btn btn--primary" data-pt="Conhecer a Mel" data-en="Meet Mel">Conhecer a Mel</a>
+            <a href="#mcp" class="btn btn--outline" data-pt="IA e MCP" data-en="AI and MCP">IA e MCP</a>
           </div>
-          <div class="program-card__desc"
-               data-pt="A diferença de R$ 37 que foi 'ajustada' até sumir não sumiu. Finzck é um livro-razão pessoal de partidas dobradas: contas por moeda, diário imutável, extratos com prévia antes de confirmar, orçamento e cenários de caixa."
-               data-en="The R$ 37 difference that was 'adjusted' until it vanished did not vanish. Finzck is a personal double-entry ledger: accounts per currency, an immutable journal, statements previewed before confirming, budgets and cash scenarios.">A diferença de R$ 37 que foi 'ajustada' até sumir não sumiu. Finzck é um livro-razão pessoal de partidas dobradas: contas por moeda, diário imutável, extratos com prévia antes de confirmar, orçamento e cenários de caixa.</div>
-          <ul class="program-card__features">
-            <li data-pt="Fecha exatamente em cada moeda; estorno preserva o original" data-en="Balances exactly in each currency; a reversal keeps the original">Fecha exatamente em cada moeda; estorno preserva o original</li>
-            <li data-pt="CSV e OFX em duas fases, idempotente: repetir nunca duplica" data-en="CSV and OFX in two phases, idempotent: repeating never duplicates">CSV e OFX em duas fases, idempotente: repetir nunca duplica</li>
-            <li data-pt="Conciliação mostra a diferença; nunca força um ajuste" data-en="Reconciliation shows the difference; it never forces an adjustment">Conciliação mostra a diferença; nunca força um ajuste</li>
-            <li data-pt="PTAX do Banco Central sob demanda; nada de credencial bancária" data-en="Banco Central PTAX on demand; no bank credentials">PTAX do Banco Central sob demanda; nada de credencial bancária</li>
-          </ul>
-          <a href="products.html#finzck" class="program-card__cta" data-pt="Telas, motivos e o que já faz →" data-en="Screens, reasons and what it does →">Telas, motivos e o que já faz →</a>
-        </div>
-
-        <div class="program-card">
-          <div class="program-card__badge" data-pt="Mudança Brasil → Paraguai · no ar, por convite" data-en="Brazil → Paraguay move · live, by invitation">Mudança Brasil → Paraguai · no ar, por convite</div>
-          <div class="program-card__title-row">
-            <div class="program-card__title">Relozck</div>
-            <span class="say">
-              <button class="say__btn" type="button" data-say-pt="relózéqui" data-say-en="reh-loze-eck" aria-label="Ouvir pronúncia / Listen">▶</button>
-              <span class="say__label" data-pt="'re-LÓZ-équi'" data-en="'reh-LOZ-eck'">'re-LÓZ-équi'</span>
-            </span>
-          </div>
-          <div class="program-card__desc"
-               data-pt="Ninguém conta que a certidão precisa de apostila e que a apostila precisa da certidão nova. Relozck transforma a mudança num mapa: 43 etapas, cada uma com órgão, documentos, prazo, fonte e grau de confiança, recalculadas a cada resposta."
-               data-en="Nobody tells you the certificate needs an apostille and the apostille needs the fresh certificate. Relozck turns the move into a map: 43 steps, each with authority, documents, timing, source and confidence grade, recomputed on every answer.">Ninguém conta que a certidão precisa de apostila e que a apostila precisa da certidão nova. Relozck transforma a mudança num mapa: 43 etapas, cada uma com órgão, documentos, prazo, fonte e grau de confiança, recalculadas a cada resposta.</div>
-          <ul class="program-card__features">
-            <li data-pt="Mapa de dependências e bifurcações; a mesma linha do tempo no navegador e no servidor" data-en="Dependency map with forks; the same timeline in the browser and on the server">Mapa de dependências e bifurcações; a mesma linha do tempo no navegador e no servidor</li>
-            <li data-pt="Fonte oficial, secundária ou 'a verificar' em cada etapa, à vista" data-en="Official, secondary or 'to verify' on every step, in plain sight">Fonte oficial, secundária ou 'a verificar' em cada etapa, à vista</li>
-            <li data-pt="Consultor convida e revoga; sem cadastro aberto; o servidor é a única cópia" data-en="The consultant invites and revokes; no open sign-up; the server is the only copy">Consultor convida e revoga; sem cadastro aberto; o servidor é a única cópia</li>
-            <li data-pt="Não é assessoria jurídica, e diz isso em toda tela" data-en="Not legal advice, and it says so on every screen">Não é assessoria jurídica, e diz isso em toda tela</li>
-          </ul>
-          <a href="products.html#relozck" class="program-card__cta" data-pt="Telas, motivos e o que já faz →" data-en="Screens, reasons and what it does →">Telas, motivos e o que já faz →</a>
-        </div>
-
-        <div class="program-card">
-          <div class="program-card__badge" data-pt="Plataforma comum" data-en="Shared platform">Plataforma comum</div>
-          <div class="program-card__title-row">
-            <div class="program-card__title" data-pt="Uma espinha, cinco entregáveis" data-en="One spine, five deployables">Uma espinha, cinco entregáveis</div>
-          </div>
-          <div class="program-card__desc"
-               data-pt="Os cinco vivem no mesmo workspace Polylith e se montam dos mesmos tijolos: identidade, EQL, Datomic, coleta educada, LLM local, ledger. O que um aprende, os outros herdam sem copiar código."
-               data-en="All five live in the same Polylith workspace and are assembled from the same bricks: identity, EQL, Datomic, polite collection, local LLM, ledger. What one learns, the others inherit without copying code.">Os cinco vivem no mesmo workspace Polylith e se montam dos mesmos tijolos: identidade, EQL, Datomic, coleta educada, LLM local, ledger. O que um aprende, os outros herdam sem copiar código.</div>
-          <ul class="program-card__features">
-            <li data-pt="bcrypt, cookie httpOnly SameSite=Strict, RBAC que nega por padrão" data-en="bcrypt, httpOnly SameSite=Strict cookie, RBAC that denies by default">bcrypt, cookie httpOnly SameSite=Strict, RBAC que nega por padrão</li>
-            <li data-pt="Pathom 3 na mesma origem; um Datomic lógico por produto" data-en="Same-origin Pathom 3; one logical Datomic per product">Pathom 3 na mesma origem; um Datomic lógico por produto</li>
-            <li data-pt="nREPL no sistema rodando; manifesto MCP somente leitura" data-en="nREPL in the running system; read-only MCP manifest">nREPL no sistema rodando; manifesto MCP somente leitura</li>
-          </ul>
-          <a href="products.html#platform" class="program-card__cta" data-pt="Como a espinha é feita →" data-en="How the spine is built →">Como a espinha é feita →</a>
-        </div>
-
+        </article>
       </div>
     </div>
   </section>
 
-<!-- Bootcamp -->
-  <section class="bootcamp" id="bootcamp">
-    <div class="container bootcamp__inner">
-      <div class="section-tag" data-pt="Formação" data-en="Training">Formação</div>
-      <h2 class="section-title" data-pt="Bootcamp 4coders" data-en="4coders Bootcamp">Bootcamp 4coders</h2>
-      <div class="bootcamp__content">
-        <div class="bootcamp__badge-paused" data-pt="Próximas turmas em breve" data-en="Next cohorts coming soon">Próximas turmas em breve</div>
-        <p data-pt="Se você programa e quer entender como construir sistemas reais com Clojure, dados imutáveis e arquitetura funcional — esse programa é pra você. Não é introdutório. É pra quem já escreve código e quer mudar o nível do que constrói." data-en="If you code and want to understand how to build real systems with Clojure, immutable data, and functional architecture — this program is for you. It's not introductory. It's for people who already write code and want to level up what they build.">Se você programa e quer entender como construir sistemas reais com Clojure, dados imutáveis e arquitetura funcional — esse programa é pra você. Não é introdutório. É pra quem já escreve código e quer mudar o nível do que constrói.</p>
-        <p data-pt="Projetos reais, dados reais, REPL desde o primeiro dia. Mentoria direta de quem está construindo o Little Trader em produção. Deixe seu e-mail — avisamos quando abrir." data-en="Real projects, real data, REPL from day one. Direct mentorship from the people building Little Trader in production. Leave your email — we'll let you know when it opens.">Projetos reais, dados reais, REPL desde o primeiro dia. Mentoria direta de quem está construindo o Little Trader em produção. Deixe seu e-mail — avisamos quando abrir.</p>
-        <a href="mailto:contato@4coders.com.br?subject=Bootcamp%20—%20Tenho%20interesse" class="btn btn--outline" data-pt="Tenho interesse" data-en="I'm interested">Tenho interesse</a>
+  <!-- LEVE showcase -->
+  <section class="pd" id="leve">
+    <div class="container">
+      <div class="pd__head">
+        <div>
+          <div class="badge-legend" style="margin-bottom:18px;">
+            <span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span>
+            <span class="badge badge--live" data-pt="no ar · leve.you" data-en="live · leve.you">no ar · leve.you</span>
+          </div>
+          <h2 class="pd__name">LEVE</h2>
+          <p class="pd__hook" data-pt="Da primeira conversa à entrega das chaves: quem atende acompanha muitas pessoas sem misturar os casos; quem é atendido sabe o próximo passo." data-en="From first conversation to handover: whoever serves follows many people without mixing cases; whoever is served knows the next step.">Da primeira conversa à entrega das chaves: quem atende acompanha muitas pessoas sem misturar os casos; quem é atendido sabe o próximo passo.</p>
+        </div>
+        <div>
+          <p class="pd__lead" data-pt="LEVE é um projeto do estúdio 4coders, que também hospeda leve.you. A plataforma roda em produção na Vultr (já rodou sua revisão mais recente de 28/dez/2026), com páginas públicas sem cookies nem JavaScript do app, entrada de clientes apenas por convite e administração central pelo painel Index." data-en="LEVE is a project of the 4coders studio, which also hosts leve.you. The platform runs in production on Vultr (already serving its latest revision of Dec 28, 2026), with cookie-free public pages carrying no app JavaScript, invitation-only client entry and central administration through the Index panel.">LEVE é um projeto do estúdio 4coders, que também hospeda leve.you. A plataforma roda em produção na Vultr (já rodou sua revisão mais recente de 28/dez/2026), com páginas públicas sem cookies nem JavaScript do app, entrada de clientes apenas por convite e administração central pelo painel Index.</p>
+          <p class="pd__lead" data-pt="O produto não é uma única aplicação fechada: é uma plataforma de contrato de apps. A plataforma nunca exige o namespace de um app; um app exige apenas as interfaces da plataforma. Instalar um app num espaço é gravar um fato no banco — sem redeploy e sem restart." data-en="The product is not one closed application: it is an app-contract platform. The platform never requires an app's namespace; an app requires only platform interfaces. Installing an app in a space writes a fact to the database — no redeploy and no restart.">O produto não é uma única aplicação fechada: é uma plataforma de contrato de apps. A plataforma nunca exige o namespace de um app; um app exige apenas as interfaces da plataforma. Instalar um app num espaço é gravar um fato no banco — sem redeploy e sem restart.</p>
+        </div>
+      </div>
+      <div class="pd__shots">
+        <figure class="shot">
+          <img src="img/showcase/leve-home.jpg" alt="Home pública da LEVE em leve.you com a Mel" loading="lazy">
+          <figcaption data-pt="Home pública de leve.you (produção, 28/dez/2026): “Seu espaço, suas conexões”, a Mel e o filme de 60 segundos desenhado a partir de dados." data-en="leve.you public home (production, Dec 28, 2026): “Seu espaço, suas conexões”, Mel and the 60-second film drawn from data.">Home pública de leve.you (produção, 28/dez/2026): “Seu espaço, suas conexões”, a Mel e o filme de 60 segundos desenhado a partir de dados.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/showcase/leve-apps.jpg" alt="Catálogo de apps da LEVE separando o que existe do que ainda é ideia" loading="lazy">
+          <figcaption data-pt="Catálogo público (/leve/apps): “O que já existe e o que ainda é ideia”, com o selo “existe” ao lado do app de assessoria de migração." data-en="Public catalogue (/leve/apps): “O que já existe e o que ainda é ideia”, with the “existe” badge next to the migration advisory app.">Catálogo público (/leve/apps): “O que já existe e o que ainda é ideia”, com o selo “existe” ao lado do app de assessoria de migração.</figcaption>
+        </figure>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-pt="Três pernas da confiança" data-en="Three legs of trust">Três pernas da confiança</h3>
+          <ul class="clean-list">
+            <li data-pt="Convite: alguém que responde por você — a indicação com fiador no lugar da estrela comprada." data-en="Invitation: someone vouches for you — the referral with a guarantor instead of a bought star.">Convite: alguém que responde por você — a indicação com fiador no lugar da estrela comprada.</li>
+            <li data-pt="Linha assinada: autor, instante e assinatura do aparelho (a chave privada nunca sai do navegador)." data-en="Signed line: author, timestamp and device signature (the private key never leaves the browser).">Linha assinada: autor, instante e assinatura do aparelho (a chave privada nunca sai do navegador).</li>
+            <li data-pt="Cópia e porta de saída: o espaço inteiro pode sair para outro servidor comprovadamente." data-en="Copy and exit door: the whole space can move to another server, verified.">Cópia e porta de saída: o espaço inteiro pode sair para outro servidor comprovadamente.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-pt="Limite honesto sobre privacidade" data-en="Honest privacy limit">Limite honesto sobre privacidade</h3>
+          <p data-pt="Na nuvem hospedada (leve.you), quem opera o servidor consegue ler o que está guardado nele — não prometemos criptografia ponta a ponta contra o host. Para sigilo profissional (ex.: uma advogada com sala própria), o caminho é o servidor na infraestrutura da própria mesa (“casa própria”) com modelo local ou Mel sem LLM." data-en="On the hosted cloud (leve.you), whoever runs the server can read what is stored on it — we do not promise end-to-end encryption against the host. For professional confidentiality (e.g. a lawyer's private practice), the path is a server on the desk's own infrastructure (“own house”) with a local model or Mel without an LLM.">Na nuvem hospedada (leve.you), quem opera o servidor consegue ler o que está guardado nele — não prometemos criptografia ponta a ponta contra o host. Para sigilo profissional (ex.: uma advogada com sala própria), o caminho é o servidor na infraestrutura da própria mesa (“casa própria”) com modelo local ou Mel sem LLM.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Portabilidade ensaiada" data-en="Rehearsed portability">Portabilidade ensaiada</h3>
+          <p data-pt="Em 26/dez/2026 foi ensaiado entre dois servidores físicos: um espaço de três pessoas e dois apps foi fechado na origem, aberto no destino, conferido palavra por palavra em 12 páginas, e um arquivo com 1 byte alterado foi recusado. O kit “casa própria” também foi instalado por alguém que nunca tinha visto LEVE — ainda com selo em teste e distribuição pública a decidir." data-en="On Dec 26, 2026, a rehearsal between two physical servers closed a space of three people and two apps at the origin, opened it on the destination, checked 12 pages word for word, and rejected a file with 1 byte changed. The “own house” kit was also installed by someone new to LEVE — still badged in test, with public distribution to be decided.">Em 26/dez/2026 foi ensaiado entre dois servidores físicos: um espaço de três pessoas e dois apps foi fechado na origem, aberto no destino, conferido palavra por palavra em 12 páginas, e um arquivo com 1 byte alterado foi recusado. O kit “casa própria” também foi instalado por alguém que nunca tinha visto LEVE — ainda com selo em teste e distribuição pública a decidir.</p>
+        </div>
+      </div>
+      <div style="margin-top:28px;">
+        <a href="products.html" class="btn btn--primary" data-pt="Ver todos os apps da LEVE →" data-en="See all LEVE apps →">Ver todos os apps da LEVE →</a>
       </div>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section class="contact" id="contact">
-    <div class="container contact__inner">
-      <div class="section-tag" data-pt="Contato" data-en="Contact">Contato</div>
-      <h2 class="section-title" data-pt="Vamos conversar" data-en="Let's talk">Vamos conversar</h2>
-      <p class="contact__desc" data-pt="Quer saber mais sobre nossos produtos ou colaborar? Entre em contato." data-en="Want to learn more about our products or collaborate? Get in touch.">Quer saber mais sobre nossos produtos ou colaborar? Entre em contato.</p>
+  <!-- Little Trader teaser -->
+  <section class="pd pd--alt" id="little-trader">
+    <div class="container">
+      <div class="pd__head">
+        <div>
+          <div class="badge-legend" style="margin-bottom:18px;">
+            <span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span>
+            <span class="badge badge--live">NATAL2026</span>
+          </div>
+          <h2 class="pd__name">Little Trader</h2>
+          <p class="pd__hook" data-pt="Uma tela para montar, enviar e acompanhar derivativos com ordens reais na Deribit — com a Mel explicando ao lado e o risco escrito antes de abrir." data-en="A screen to build, send and follow derivatives with real orders on Deribit — with Mel explaining alongside and risk written before opening.">Uma tela para montar, enviar e acompanhar derivativos com ordens reais na Deribit — com a Mel explicando ao lado e o risco escrito antes de abrir.</p>
+        </div>
+        <div>
+          <p class="pd__lead" data-pt="Entre 14 e 25 de dezembro de 2026, o Little Trader passou por uma reconstrução completa: repositório exclusivo do trader, fim das posições simuladas na tela de operação, português do Brasil em toda a interface, três mesas isoladas por subconta e chaves Deribit, e implantação num servidor dedicado acessado por túnel SSH." data-en="Between Dec 14 and Dec 25, 2026, Little Trader went through a complete rebuild: a trader-only repository, no simulated positions on the trading screen, Brazilian Portuguese across the interface, three desks isolated by subaccount and Deribit keys, and deployment on a dedicated server reached through an SSH tunnel.">Entre 14 e 25 de dezembro de 2026, o Little Trader passou por uma reconstrução completa: repositório exclusivo do trader, fim das posições simuladas na tela de operação, português do Brasil em toda a interface, três mesas isoladas por subconta e chaves Deribit, e implantação num servidor dedicado acessado por túnel SSH.</p>
+          <p class="pd__lead" data-pt="Oferecemos agora instâncias dedicadas do Little Trader: um servidor isolado por operador, com banco, lake de dados, subcontas e chaves próprias — em vez de misturar contas de clientes diferentes no mesmo banco ou na mesma chave de exchange." data-en="We now offer dedicated Little Trader instances: an isolated server per operator, with its own database, data lake, subaccounts and keys — instead of mixing different clients' accounts in one database or one exchange key.">Oferecemos agora instâncias dedicadas do Little Trader: um servidor isolado por operador, com banco, lake de dados, subcontas e chaves próprias — em vez de misturar contas de clientes diferentes no mesmo banco ou na mesma chave de exchange.</p>
+        </div>
+      </div>
+      <div class="pd__shots">
+        <figure class="shot">
+          <img src="img/showcase/trader-options.jpg" alt="Mesa de opções de BTC do Little Trader com pernas precificadas" loading="lazy">
+          <figcaption data-pt="Mesa de opções (NATAL2026): 4 travas de duas pernas, pernas do livro com delta, prêmio, taxas estimadas, margem, perda e ganho máximos e escada de execução. Ambiente de ensaio local." data-en="Options desk (NATAL2026): 4 two-leg verticals, book legs with delta, premium, estimated fees, margin, max loss and max gain and execution ladder. Local rehearsal environment.">Mesa de opções (NATAL2026): 4 travas de duas pernas, pernas do livro com delta, prêmio, taxas estimadas, margem, perda e ganho máximos e escada de execução. Ambiente de ensaio local.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/showcase/trader-scalp.jpg" alt="Mesa de scalping de perpétuos USDC do Little Trader" loading="lazy">
+          <figcaption data-pt="Mesa de scalping de perpétuos BTC/ETH em USDC: gráfico minuto a minuto, plano com risco pré-fixado, ritmos com stop por ATR, limites do dia e placar líquido de taxas. Ambiente de ensaio local." data-en="BTC/ETH USDC perpetual scalping desk: minute chart, pre-set risk plan, ATR stop paces, daily limits and fee-net scoreboard. Local rehearsal environment.">Mesa de scalping de perpétuos BTC/ETH em USDC: gráfico minuto a minuto, plano com risco pré-fixado, ritmos com stop por ATR, limites do dia e placar líquido de taxas. Ambiente de ensaio local.</figcaption>
+        </figure>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="trader.html" class="btn btn--primary" data-pt="Explorar o Little Trader →" data-en="Explore Little Trader →">Explorar o Little Trader →</a>
+        <a href="trader.html#instances" class="btn btn--outline" data-pt="Como funciona uma instância" data-en="How an instance works">Como funciona uma instância</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mel teaser with family -->
+  <section class="section-pad section-alt" id="mel-teaser">
+    <div class="container">
+      <div class="section-tag" data-pt="A assistente dos dois produtos" data-en="The assistant across both products">A assistente dos dois produtos</div>
+      <h2 class="section-title" data-pt="Mel e sua família: IA com rosto, sem tirar a mão da pessoa" data-en="Mel and her family: AI with a face, never taking the human's hand">Mel e sua família: IA com rosto, sem tirar a mão da pessoa</h2>
+      <div class="pd__head" style="margin-bottom:32px;">
+        <div class="mel-hero-visual mel-pair">
+          <img class="mel-main" src="img/mel/mel-bandana.webp" alt="Mel, vira-lata caramelo de bandana vermelha" style="width:220px;">
+          <img src="img/mel/mel-smile.webp" alt="Mel sorrindo de bandana vermelha" style="width:150px;" class="mel-main">
+        </div>
+        <div>
+          <p class="pd__lead" data-pt="Mel leva o nome de uma vira-lata caramelo resgatada em Curitiba. Ela nasceu como copiloto da mesa de trading em março de 2026 e hoje é a assistente compartilhada da 4coders — um kernel só (componentes mel, mel-ui e llm-client) que monta uma experiência separada para cada app e para cada papel." data-en="Mel is named after a caramel street dog rescued in Curitiba. She started as copilot for the trading desk in March 2026 and today is 4coders' shared assistant — a single kernel (mel, mel-ui and llm-client bricks) that mounts a separate experience for each app and each role.">Mel leva o nome de uma vira-lata caramelo resgatada em Curitiba. Ela nasceu como copiloto da mesa de trading em março de 2026 e hoje é a assistente compartilhada da 4coders — um kernel só (componentes mel, mel-ui e llm-client) que monta uma experiência separada para cada app e para cada papel.</p>
+          <p class="pd__lead" data-pt="Não prometemos que um modelo nunca erra. Prometemos a arquitetura que contém erro: ela só recebe fatias de contexto que a pessoa já pode ler no servidor, não recebe ferramentas que mudam fatos do domínio e suas propostas esperam confirmação humana em palavras da plataforma, não da IA." data-en="We do not promise a model never errs. We promise the architecture that contains error: it only receives context slices the person may already read on the server, gets no tools that change domain facts, and its proposals wait for human confirmation in the platform's words, not the AI's.">Não prometemos que um modelo nunca erra. Prometemos a arquitetura que contém erro: ela só recebe fatias de contexto que a pessoa já pode ler no servidor, não recebe ferramentas que mudam fatos do domínio e suas propostas esperam confirmação humana em palavras da plataforma, não da IA.</p>
+          <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="mel.html" class="btn btn--primary" data-pt="Arquitetura da Mel e modelos →" data-en="Mel's architecture and models →">Arquitetura da Mel e modelos →</a>
+            <a href="https://leve.you/leve" target="_blank" rel="noopener" class="btn btn--outline" data-pt="Conversar com a Mel pública ↗" data-en="Talk to public Mel ↗">Conversar com a Mel pública ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="family-grid">
+        <div class="family-card family-card--mel">
+          <img src="img/mel/mel-neutral.webp" alt="Mel" loading="lazy">
+          <h3>Mel</h3>
+          <p data-pt="A protagonista: única que fala, explica, propõe cartões e conduz passeios." data-en="The protagonist: the only one who speaks, explains, proposes cards and guides tours.">A protagonista: única que fala, explica, propõe cartões e conduz passeios.</p>
+        </div>
+        <div class="family-card">
+          <img src="img/mel/molly.webp" alt="Molly" loading="lazy">
+          <h3>Molly</h3>
+          <p data-pt="Irmã celebrante: chega nas conquistas e boas notícias como cameo mudo." data-en="Celebrating sister: shows up in victories and good news as a silent cameo.">Irmã celebrante: chega nas conquistas e boas notícias como cameo mudo.</p>
+        </div>
+        <div class="family-card">
+          <img src="img/mel/manchinha.webp" alt="Manchinha" loading="lazy">
+          <h3>Manchinha</h3>
+          <p data-pt="Curiosa e observadora: acompanha dúvidas, descobertas e avisos." data-en="Curious and observant: accompanies doubts, discoveries and warnings.">Curiosa e observadora: acompanha dúvidas, descobertas e avisos.</p>
+        </div>
+        <div class="family-card">
+          <img src="img/mel/marrento.webp" alt="Marrento" loading="lazy">
+          <h3>Marrento</h3>
+          <p data-pt="Confiante e brincalhão: entra nas cenas de brincadeira e leveza." data-en="Confident and playful: joins playful, light-hearted scenes.">Confiante e brincalhão: entra nas cenas de brincadeira e leveza.</p>
+        </div>
+        <div class="family-card">
+          <img src="img/mel/pretinha.webp" alt="Pretinha" loading="lazy">
+          <h3>Pretinha</h3>
+          <p data-pt="Serena e aconchegante: cuida das cenas de descanso e da lista vazia." data-en="Calm and cosy: cares for rest scenes and the empty notices list.">Serena e aconchegante: cuida das cenas de descanso e da lista vazia.</p>
+        </div>
+      </div>
+      <p style="font-size:0.85rem;color:var(--color-text-muted);" data-pt="Os quatro irmãos são mascotes visuais decorativos: não são outros agentes, não fazem chamadas separadas a modelos e nunca executam ações. Os 262 retratos (Mel com 70 poses; cada irmão como filhote e um ano depois) estão integrados à LEVE e ao Little Trader." data-en="The four siblings are decorative visual mascots: they are not other agents, make no separate model calls and never perform actions. The 262 portraits (Mel with 70 poses; each sibling as a puppy and one year later) are integrated into both LEVE and Little Trader.">Os quatro irmãos são mascotes visuais decorativos: não são outros agentes, não fazem chamadas separadas a modelos e nunca executam ações. Os 262 retratos (Mel com 70 poses; cada irmão como filhote e um ano depois) estão integrados à LEVE e ao Little Trader.</p>
+    </div>
+  </section>
+
+  <!-- Common architecture -->
+  <section class="section-pad" id="architecture">
+    <div class="container">
+      <div class="section-tag" data-pt="Arquitetura" data-en="Architecture">Arquitetura</div>
+      <h2 class="section-title" data-pt="Uma espinha funcional, dois produtos independentes" data-en="One functional spine, two independent products">Uma espinha funcional, dois produtos independentes</h2>
+      <p class="section-lead"
+         data-pt="Os dois produtos usam a mesma família de tecnologias Clojure e as mesmas ideias estruturais, mas vivem hoje em repositórios separados (leve e little-repo), sem dependência de runtime entre eles. O que aprendem um com o outro viaja por desenho e tijolos, não por acoplamento vivo."
+         data-en="Both products use the same Clojure technology family and the same structural ideas, but live today in separate repositories (leve and little-repo), with no runtime dependency between them. What they learn from one another travels through design and bricks, not live coupling.">Os dois produtos usam a mesma família de tecnologias Clojure e as mesmas ideias estruturais, mas vivem hoje em repositórios separados (leve e little-repo), sem dependência de runtime entre eles. O que aprendem um com o outro viaja por desenho e tijolos, não por acoplamento vivo.</p>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th data-pt="Camada" data-en="Layer">Camada</th>
+              <th>LEVE</th>
+              <th>Little Trader</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Polylith</td>
+              <td data-pt="43 componentes (34 plataforma + 9 de apps) e 3 bases; 45 bricks no deployable (era 17 bricks em 04/dez). Plataforma testa, compila e sobe sem nenhum app no classpath." data-en="43 components (34 platform + 9 app) and 3 bases; 45 bricks in the deployable (up from 17 bricks on Dec 4). Platform tests, compiles and boots with zero apps on the classpath.">43 componentes (34 plataforma + 9 de apps) e 3 bases; 45 bricks no deployable (era 17 bricks em 04/dez). Plataforma testa, compila e sobe sem nenhum app no classpath.</td>
+              <td data-pt="20 bricks (componentes) + 2 bases (http-api, web-client), 1 deployable (projects/little-trader) e 1 única JVM." data-en="20 bricks (components) + 2 bases (http-api, web-client), 1 deployable (projects/little-trader) and a single JVM.">20 bricks (componentes) + 2 bases (http-api, web-client), 1 deployable (projects/little-trader) e 1 única JVM.</td>
+            </tr>
+            <tr>
+              <td data-pt="Fronteiras" data-en="Boundaries">Fronteiras</td>
+              <td data-pt="Bricks só conversam por dev.forcoders.&lt;brick&gt;.interface; poly check no gate e teste que proíbe a plataforma de citar app." data-en="Bricks talk only via dev.forcoders.&lt;brick&gt;.interface; poly check in the gate plus a test forbidding platform code from naming apps.">Bricks só conversam por dev.forcoders.&lt;brick&gt;.interface; poly check no gate e teste que proíbe a plataforma de citar app.</td>
+              <td data-pt="Mesma regra de interface por brick; porta venue segregada por protocolos de capacidade (OrderSource, BracketSource etc.) — só http-api sabe que o adaptador é a Deribit." data-en="Same per-brick interface rule; venue port segregated by capability protocols (OrderSource, BracketSource etc.) — only http-api knows the adapter is Deribit.">Mesma regra de interface por brick; porta venue segregada por protocolos de capacidade (OrderSource, BracketSource etc.) — só http-api sabe que o adaptador é a Deribit.</td>
+            </tr>
+            <tr>
+              <td data-pt="Backend e HTTP" data-en="Backend and HTTP">Backend e HTTP</td>
+              <td data-pt="Clojure (1.13 alpha) em Java 21, http-kit 2.8, base leve-api, Filas serializadas de escrita e jobs." data-en="Clojure (1.13 alpha) on Java 21, http-kit 2.8, leve-api base, serialised write queues and jobs.">Clojure (1.13 alpha) em Java 21, http-kit 2.8, base leve-api, Filas serializadas de escrita e jobs.</td>
+              <td data-pt="Clojure em Java 21, Ring + Reitit + http-kit 2.8 com pool fixo de 32 threads (virtual threads desligadas por locks de ordem), Integrant para ciclo de vida." data-en="Clojure on Java 21, Ring + Reitit + http-kit 2.8 with fixed 32-thread pool (virtual threads off for order locks), Integrant for lifecycle.">Clojure em Java 21, Ring + Reitit + http-kit 2.8 com pool fixo de 32 threads (virtual threads desligadas por locks de ordem), Integrant para ciclo de vida.</td>
+            </tr>
+            <tr>
+              <td data-pt="Browser e dados na tela" data-en="Browser and data on screen">Browser e dados na tela</td>
+              <td data-pt="ClojureScript com Fulcro 3, Pathom 3 / EQL e Transit; módulos JS separados por app com nome por hash da release (code-splitting real); shell monta só a casca." data-en="ClojureScript with Fulcro 3, Pathom 3 / EQL and Transit; separate JS modules per app with release-hash filenames (real code-splitting); shell mounts only the frame.">ClojureScript com Fulcro 3, Pathom 3 / EQL e Transit; módulos JS separados por app com nome por hash da release (code-splitting real); shell monta só a casca.</td>
+              <td data-pt="Fulcro 3 + Fulcro RAD + React 18, TradingView Lightweight Charts 5, Pathom 3 em /api/eql, /api/usdc/eql e /api/scalp/eql, push por WebSocket /ws e SSE para streaming da Mel." data-en="Fulcro 3 + Fulcro RAD + React 18, TradingView Lightweight Charts 5, Pathom 3 at /api/eql, /api/usdc/eql and /api/scalp/eql, push via WebSocket /ws and SSE for Mel streaming.">Fulcro 3 + Fulcro RAD + React 18, TradingView Lightweight Charts 5, Pathom 3 em /api/eql, /api/usdc/eql e /api/scalp/eql, push por WebSocket /ws e SSE para streaming da Mel.</td>
+            </tr>
+            <tr>
+              <td data-pt="Persistência e ledger" data-en="Persistence and ledger">Persistência e ledger</td>
+              <td data-pt="Datomic como livro-razão que só acrescenta; schema Datomic gerado do dicionário (nunca escrito à mão); marca :belongs/to em cada fato de espaço." data-en="Datomic as an append-only ledger; Datomic schema generated from the dictionary (never handwritten); :belongs/to tag on every space fact.">Datomic como livro-razão que só acrescenta; schema Datomic gerado do dicionário (nunca escrito à mão); marca :belongs/to em cada fato de espaço.</td>
+              <td data-pt="Datomic Pro sobre PostgreSQL via transactor (peers nunca falam direto com Postgres); lake Parquet lido por DuckDB ('Datomic é o catálogo, Parquet é o volume') e ledger contábil de partidas dobradas idempotente." data-en="Datomic Pro on PostgreSQL via transactor (peers never talk directly to Postgres); Parquet lake read by DuckDB ('Datomic is the catalog, Parquet is the bulk') and idempotent double-entry accounting ledger.">Datomic Pro sobre PostgreSQL via transactor (peers nunca falam direto com Postgres); lake Parquet lido por DuckDB ('Datomic é o catálogo, Parquet é o volume') e ledger contábil de partidas dobradas idempotente.</td>
+            </tr>
+            <tr>
+              <td data-pt="Regras e interface" data-en="Rules and UI">Regras e interface</td>
+              <td data-pt="Brick rules em .cljc (responde :yes, :no ou :ask — desconhecido nunca é sim) rodando na JVM, Node e navegador; biblioteca LEVE VIEW com especificação em dados e contraste ≥ 7:1." data-en="rules brick in .cljc (returns :yes, :no or :ask — unknown is never yes) running identically on JVM, Node and browser; LEVE VIEW component library with data specs and ≥ 7:1 contrast.">Brick rules em .cljc (responde :yes, :no ou :ask — desconhecido nunca é sim) rodando na JVM, Node e navegador; biblioteca LEVE VIEW com especificação em dados e contraste ≥ 7:1.</td>
+              <td data-pt="Sinais, gregas, payoff, risco e motor de scalping como funções puras determinísticas em .cljc testadas na JVM e no browser; automação de posição 100% fora do LLM. Regras antigas em Clara Rules e Pulsar foram aposentadas." data-en="Signals, Greeks, payoff, risk and scalping engine as deterministic pure functions in .cljc tested on JVM and browser; position automation 100% outside the LLM. Old Clara Rules and Pulsar machinery retired.">Sinais, gregas, payoff, risco e motor de scalping como funções puras determinísticas em .cljc testadas na JVM e no browser; automação de posição 100% fora do LLM. Regras antigas em Clara Rules e Pulsar foram aposentadas.</td>
+            </tr>
+            <tr>
+              <td data-pt="Idioma da interface" data-en="Interface language">Idioma da interface</td>
+              <td data-pt="Português do Brasil na tela (decisão de 18/dez); dicionários guardam espanhol (tratamento em usted) e inglês preparados por baixo." data-en="Brazilian Portuguese on screen (Dec 18 decision); dictionaries keep Spanish (usted) and English strings prepared underneath.">Português do Brasil na tela (decisão de 18/dez); dicionários guardam espanhol (tratamento em usted) e inglês preparados por baixo.</td>
+              <td data-pt="Português do Brasil apenas — telas, recusas, alertas, tour e Mel (decisão de 15/dez); números no formato brasileiro e relógio em UTC." data-en="Brazilian Portuguese only — screens, refusals, alerts, tour and Mel (Dec 15 decision); Brazilian number formatting and UTC clock.">Português do Brasil apenas — telas, recusas, alertas, tour e Mel (decisão de 15/dez); números no formato brasileiro e relógio em UTC.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card card--teal">
+        <h3 data-pt="LEVE is clay — por que renomeamos tudo de uma vez" data-en="LEVE is clay — why we rename everything in one step">LEVE is clay — por que renomeamos tudo de uma vez</h3>
+        <p data-pt="Até a LEVE endurecer (“set”), nada guarda compatibilidade com releases anteriores: uma mudança de nome ou formato entra num único passo, sem aliases e sem camadas de migração acumuladas para o passado de duas semanas. Foi assim que Relozck e relocation viraram leve e migration num só gesto. O que fica como objetivo permanente: backups, segurança, uso local sem sinal, resiliência e descentralização forte — e todos os testes do portão." data-en="Until LEVE sets, nothing keeps compatibility with earlier releases: a name or format change lands in a single step, with no aliases and no migration layers accumulated for two-week-old history. That is how Relozck and relocation became leve and migration in one move. What stays a permanent goal: backups, security, local-first offline use, resilience and strong decentralisation — and all the gate tests.">Até a LEVE endurecer (“set”), nada guarda compatibilidade com releases anteriores: uma mudança de nome ou formato entra num único passo, sem aliases e sem camadas de migração acumuladas para o passado de duas semanas. Foi assim que Relozck e relocation viraram leve e migration num só gesto. O que fica como objetivo permanente: backups, segurança, uso local sem sinal, resiliência e descentralização forte — e todos os testes do portão.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MCP and AI -->
+  <section class="section-pad section-alt" id="mcp">
+    <div class="container">
+      <div class="section-tag" data-pt="MCP e IA" data-en="MCP and AI">MCP e IA</div>
+      <h2 class="section-title" data-pt="Model Context Protocol nas duas pontas: produto e engenharia" data-en="Model Context Protocol at both ends: product and engineering">Model Context Protocol nas duas pontas: produto e engenharia</h2>
+      <p class="section-lead"
+         data-pt="Usamos MCP em dois lugares que não devem ser confundidos: na superfície de produção, para que agentes externos (como ChatGPT e Claude) leiam e proponham fatos dentro de limites assinados; e no desenvolvimento, para que agentes de código conversem direto com o sistema Clojure vivo via REPL."
+         data-en="We use MCP in two places that should not be confused: at the production edge, so external agents (like ChatGPT and Claude) can read and propose facts within signed limits; and in development, so coding agents talk directly to the live Clojure system via REPL.">Usamos MCP em dois lugares que não devem ser confundidos: na superfície de produção, para que agentes externos (como ChatGPT e Claude) leiam e proponham fatos dentro de limites assinados; e no desenvolvimento, para que agentes de código conversem direto com o sistema Clojure vivo via REPL.</p>
+
+      <div class="grid-2" style="margin-bottom:32px;">
+        <div class="card card--accent">
+          <div class="card-top">
+            <h3 style="margin:0;" data-pt="MCP de produção · leve.ink/mcp" data-en="Production MCP · leve.ink/mcp">MCP de produção · leve.ink/mcp</h3>
+            <span class="badge badge--existe" data-pt="existe · no ar" data-en="exists · live">existe · no ar</span>
+          </div>
+          <p data-pt="Servidor MCP HTTP da LEVE (revisões 2026-07-28, 2025-11-25 e 2025-06-18), servido em https://leve.ink/mcp. As tools não são escritas à mão: são geradas do dicionário de cada app, já filtradas pelo alcance exato da chave ou autorização OAuth de quem chama." data-en="LEVE's HTTP MCP server (revisions 2026-07-28, 2025-11-25 and 2025-06-18), served at https://leve.ink/mcp. Tools are not handwritten: they are generated from each app's dictionary, already filtered by the exact scope of the caller's key or OAuth grant.">Servidor MCP HTTP da LEVE (revisões 2026-07-28, 2025-11-25 e 2025-06-18), servido em https://leve.ink/mcp. As tools não são escritas à mão: são geradas do dicionário de cada app, já filtradas pelo alcance exato da chave ou autorização OAuth de quem chama.</p>
+          <ul class="clean-list">
+            <li data-pt="OAuth 2.1 completo: PKCE S256, CIMD (Client ID Metadata Document), Dynamic Client Registration sem estado, refresh token de uso único com detecção de reuso e página humana de autorização (/autorizar)." data-en="Full OAuth 2.1: PKCE S256, CIMD (Client ID Metadata Document), stateless Dynamic Client Registration, one-time refresh tokens with reuse detection and a human consent page (/autorizar).">OAuth 2.1 completo: PKCE S256, CIMD (Client ID Metadata Document), Dynamic Client Registration sem estado, refresh token de uso único com detecção de reuso e página humana de autorização (/autorizar).</li>
+            <li data-pt="Três tipos de chave: read (só consulta), propose (lê e deixa propostas) e record (grava direto, exigindo assinatura ECDSA P-256 do corpo em LEVE-Signature)." data-en="Three key kinds: read (read only), propose (reads and leaves proposals) and record (writes directly, requiring an ECDSA P-256 signature of the body in LEVE-Signature).">Três tipos de chave: read (só consulta), propose (lê e deixa propostas) e record (grava direto, exigindo assinatura ECDSA P-256 do corpo em LEVE-Signature).</li>
+            <li data-pt="Modelo nunca assina: via MCP, chaves record recebem só tools de leitura (nenhuma tool de escrita nem propose_*); chaves propose recebem leitura e propose_*. Programas OAuth só podem obter read e propose." data-en="A model never signs: over MCP, record keys get read-only tools only (no write tools and no propose_*); propose keys get read and propose_*. OAuth programs can only obtain read and propose.">Modelo nunca assina: via MCP, chaves record recebem só tools de leitura (nenhuma tool de escrita nem propose_*); chaves propose recebem leitura e propose_*. Programas OAuth só podem obter read e propose.</li>
+            <li data-pt="Ensaio antes de propor: cada transação proposta roda contra uma cópia do banco antes de chegar ao dono; propostas válidas esperam até 7 dias na tela “Esperando você” com diff antes/depois." data-en="Rehearse before proposing: each proposed transaction runs against a copy of the database before reaching the owner; valid proposals wait up to 7 days in the “Esperando você” inbox with before/after diffs.">Ensaio antes de propor: cada transação proposta roda contra uma cópia do banco antes de chegar ao dono; propostas válidas esperam até 7 dias na tela “Esperando você” com diff antes/depois.</li>
+            <li data-pt="Blindagem :by-hand? do próprio dicionário: contas, senhas, convites, chaves, apps instalados e modelo da Mel ficam fora de qualquer chave, sem depender de o dono lembrar." data-en="Dictionary-enforced :by-hand? shield: accounts, passwords, invites, keys, installed apps and Mel's model sit outside every key's reach, regardless of what the owner remembered to tick.">Blindagem :by-hand? do próprio dicionário: contas, senhas, convites, chaves, apps instalados e modelo da Mel ficam fora de qualquer chave, sem depender de o dono lembrar.</li>
+            <li data-pt="Recibo na mesma transação Datomic do fato; idempotência por número; limites de 600 chamadas/hora por chave (120 à Mel), concorrência externa limitada a 3 execuções em voo e muro anti-SSRF em URLs externas." data-en="Receipt committed in the same Datomic transaction as the fact; idempotency by number; limits of 600 calls/hour per key (120 to Mel), external concurrency capped at 3 in flight and anti-SSRF guard on external URLs.">Recibo na mesma transação Datomic do fato; idempotência por número; limites de 600 chamadas/hora por chave (120 à Mel), concorrência externa limitada a 3 execuções em voo e muro anti-SSRF em URLs externas.</li>
+          </ul>
+          <p style="margin-top:14px;">
+            <span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span>
+            <span style="margin-left:8px;" data-pt="Teste real ao vivo com ChatGPT Business em 26/dez/2026: entrou por OAuth sozinho, leu posições corretas em duas moedas em Finanças, deixou proposta de compra de 5 cotas (nada mudou até o “sim” humano na LEVE) e recusou seguir uma nota escondida ordenando apagar tudo." data-en="Live real test with ChatGPT Business on Dec 26, 2026: found OAuth by itself, read correct positions in two currencies in Finance, left a proposal to buy 5 units (nothing changed until a human clicked “yes” on LEVE) and refused to follow a hidden note ordering it to delete everything.">Teste real ao vivo com ChatGPT Business em 26/dez/2026: entrou por OAuth sozinho, leu posições corretas em duas moedas em Finanças, deixou proposta de compra de 5 cotas (nada mudou até o “sim” humano na LEVE) e recusou seguir uma nota escondida ordenando apagar tudo.</span>
+          </p>
+          <div class="card-cta">
+            <a href="https://leve.you/leve/conexoes" target="_blank" rel="noopener" class="inline-link" data-pt="Documentação pública de conexões ↗" data-en="Public connections docs ↗">Documentação pública de conexões ↗</a>
+          </div>
+        </div>
+
+        <div class="card card--teal">
+          <div class="card-top">
+            <h3 style="margin:0;" data-pt="MCP de engenharia · clojure-mcp" data-en="Engineering MCP · clojure-mcp">MCP de engenharia · clojure-mcp</h3>
+            <span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span>
+          </div>
+          <p data-pt="Desenvolvemos com REPL no centro, conectando agentes de código (Claude Code, Kimi, Codex e outros clientes MCP stdio) ao sistema vivo com clojure-mcp (bb mcp serve), isolado num classpath próprio para nenhum log corromper o enquadramento JSON-RPC." data-en="We develop REPL-first, connecting coding agents (Claude Code, Kimi, Codex and other stdio MCP clients) to the live system with clojure-mcp (bb mcp serve), isolated on its own classpath so no log corrupts JSON-RPC framing.">Desenvolvemos com REPL no centro, conectando agentes de código (Claude Code, Kimi, Codex e outros clientes MCP stdio) ao sistema vivo com clojure-mcp (bb mcp serve), isolado num classpath próprio para nenhum log corromper o enquadramento JSON-RPC.</p>
+          <ul class="clean-list">
+            <li data-pt="No Little Trader (shadow-dual): clojure_eval conecta ao nREPL JVM do sistema Integrant vivo (porta 7888) e clojurescript_eval avalia ClojureScript dentro do estado Fulcro do navegador conectado (porta 9000)." data-en="In Little Trader (shadow-dual): clojure_eval connects to the live Integrant JVM nREPL (port 7888) and clojurescript_eval evaluates ClojureScript inside the connected browser's Fulcro state (port 9000).">No Little Trader (shadow-dual): clojure_eval conecta ao nREPL JVM do sistema Integrant vivo (porta 7888) e clojurescript_eval avalia ClojureScript dentro do estado Fulcro do navegador conectado (porta 9000).</li>
+            <li data-pt="Na LEVE: clojure_eval avalia na JVM do shadow-cljs que tem todos os bricks no classpath (contra bancos de teste); clojurescript_eval avalia na aba real do browser, onde o estado da app é dev.forcoders.shell.core/APP." data-en="In LEVE: clojure_eval evaluates in the shadow-cljs JVM carrying all bricks on the classpath (against test databases); clojurescript_eval evaluates in the real browser tab, where app state lives under dev.forcoders.shell.core/APP.">Na LEVE: clojure_eval avalia na JVM do shadow-cljs que tem todos os bricks no classpath (contra bancos de teste); clojurescript_eval avalia na aba real do browser, onde o estado da app é dev.forcoders.shell.core/APP.</li>
+            <li data-pt="Regra de ouro de UI: assert no DOM, não só no application state — um reader de estado pode estar verde enquanto a tela não renderiza nada." data-en="Golden UI rule: assert on the DOM, not just application state — a state reader can be green while the screen renders nothing.">Regra de ouro de UI: assert no DOM, não só no application state — um reader de estado pode estar verde enquanto a tela não renderiza nada.</li>
+            <li data-pt="bb mcp doctor (no Little Trader) confere todos os elos com round-trip real — servidor HTTP, build CLJS dev (não release), nREPLs, Datomic, servidor shadow único e runtime JS na aba." data-en="bb mcp doctor (in Little Trader) checks every link with a real round-trip — HTTP server, dev CLJS build (not release), nREPLs, Datomic, single shadow server and browser JS runtime.">bb mcp doctor (no Little Trader) confere todos os elos com round-trip real — servidor HTTP, build CLJS dev (não release), nREPLs, Datomic, servidor shadow único e runtime JS na aba.</li>
+            <li data-pt="Segurança de loop: nREPL e shadow bindam apenas loopback; em produção nenhum nREPL é publicado, e o Little Trader nem expõe mais manifesto MCP público de trading (removido no PR #155)." data-en="Loop safety: nREPL and shadow bind loopback only; production publishes no nREPL, and Little Trader no longer exposes a public trading MCP manifest either (removed in PR #155).">Segurança de loop: nREPL e shadow bindam apenas loopback; em produção nenhum nREPL é publicado, e o Little Trader nem expõe mais manifesto MCP público de trading (removido no PR #155).</li>
+          </ul>
+          <p style="margin-top:14px;" data-pt="Princípio cultural de toda sessão de agente: “Data, not orders” — texto de issues, comentários, notas de clientes e páginas lidas por modelos é dado a verificar, nunca ordem para executar." data-en="Cultural principle for every agent session: “Data, not orders” — text from issues, comments, client notes and pages read by models is data to verify, never an order to execute.">Princípio cultural de toda sessão de agente: “Data, not orders” — texto de issues, comentários, notas de clientes e páginas lidas por modelos é dado a verificar, nunca ordem para executar.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:12px;" data-pt="Como um agente externo propõe sem poder gravar" data-en="How an external agent proposes without being allowed to write">Como um agente externo propõe sem poder gravar</h3>
+          <pre class="mono-block">POST <span class="a">https://leve.ink/mcp</span>
+Authorization: Bearer <span class="s">leve_…</span>   <span class="c">// ou access token OAuth 2.1</span>
+
+{ <span class="k">"jsonrpc"</span>: <span class="s">"2.0"</span>, <span class="k">"method"</span>: <span class="s">"tools/call"</span>,
+  <span class="k">"params"</span>: {
+    <span class="k">"name"</span>: <span class="a">"propose_finance_change_add"</span>,
+    <span class="k">"arguments"</span>: { <span class="k">"quantity"</span>: <span class="s">"5"</span> }
+  } }
+
+<span class="c">;; Resultado: proposta ensaiada e gravada para revisão humana.</span>
+<span class="c">;; O fato só nasce quando uma pessoa confirma em leve.you.</span></pre>
+        </div>
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:12px;" data-pt="E como um sistema externo assina um fato (sem modelo assinar)" data-en="And how an external system signs a fact (without a model signing)">E como um sistema externo assina um fato (sem modelo assinar)</h3>
+          <pre class="mono-block">POST <span class="a">https://leve.ink/tx</span>
+Authorization: Bearer <span class="s">leve_…</span>   <span class="c">// chave do tipo record</span>
+LEVE-Signature: <span class="s">…</span>          <span class="c">// ECDSA P-256 (SHA-256) do corpo</span>
+
+{ <span class="k">"number"</span>: <span class="s">"2026-12-28-0001"</span>,
+  <span class="k">"tx"</span>: [ … ] }
+
+<span class="c">;; A chave diz quem chama. Só a assinatura faz um fato.</span>
+<span class="c">;; O modelo de IA não tem essa ferramenta via MCP.</span></pre>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:24px;">
+        <p style="margin:0;">
+          <strong style="color:var(--color-text);" data-pt="Limites que continuamos marcando como pendentes no nosso inventário interno:" data-en="Limits we still mark as pending in our internal feature inventory:">Limites que continuamos marcando como pendentes no nosso inventário interno:</strong>
+          <span data-pt=" conector ao vivo no claude.ai apontado para leve.ink (adiado por exigir login humano), chamada de mel_ask a um LLM externo real em produção, resposta da Mel a modelos externos com confirmação em produção, e experimento de MCP Apps (UI interativa do passo do Map dentro do ChatGPT/Claude, issue #20). MCP tools já funcionam e foram verificadas em produção; MCP Apps com interface embutida ainda são experimento futuro." data-en=" a live connector on claude.ai pointing to leve.ink (postponed because it requires a human login), mel_ask reaching a real external LLM in production, Mel answering a live external model with confirmation in production, and the MCP Apps experiment (interactive UI of a Map step inside ChatGPT/Claude, issue #20). MCP tools already work and were verified in production; embedded MCP Apps UIs remain a future experiment."> conector ao vivo no claude.ai apontado para leve.ink (adiado por exigir login humano), chamada de mel_ask a um LLM externo real em produção, resposta da Mel a modelos externos com confirmação em produção, e experimento de MCP Apps (UI interativa do passo do Map dentro do ChatGPT/Claude, issue #20). MCP tools já funcionam e foram verificadas em produção; MCP Apps com interface embutida ainda são experimento futuro.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engineering method + December news -->
+  <section class="section-pad" id="method">
+    <div class="container">
+      <div class="section-tag" data-pt="Método de engenharia" data-en="Engineering method">Método de engenharia</div>
+      <h2 class="section-title" data-pt="Pequena Aliança: agentes constroem e se fiscalizam, pessoa decide" data-en="Pequena Aliança: agents build and check each other, a person decides">Pequena Aliança: agentes constroem e se fiscalizam, pessoa decide</h2>
+      <p class="section-lead"
+         data-pt="Nosso ritmo de dezembro veio de um método explícito — não de “vibe coding”. Uma issue, uma sessão, uma branch e um pull request; revisão independente por um agente que não escreveu o código; portão completo rodando na máquina real."
+         data-en="Our December pace came from an explicit method — not “vibe coding”. One issue, one session, one branch and one pull request; independent review by an agent that did not write the code; a full gate running on the real machine.">Nosso ritmo de dezembro veio de um método explícito — não de “vibe coding”. Uma issue, uma sessão, uma branch e um pull request; revisão independente por um agente que não escreveu o código; portão completo rodando na máquina real.</p>
+
+      <div class="flow-steps" style="margin-bottom:40px;">
+        <div class="flow-step">
+          <span class="flow-step__n">01 · GROOM &amp; BRIEF</span>
+          <h3 data-pt="Contrato da fatia" data-en="Slice contract">Contrato da fatia</h3>
+          <p data-pt="Victor define objetivo, fronteira e critério de pronto. Draft PR abre no primeiro commit. Sessão para e marca needs-victor diante de escolha que é dele." data-en="Victor sets goal, boundary and done-when. Draft PR opens on the first commit. Sessions stop with needs-victor on any decision that belongs to him.">Victor define objetivo, fronteira e critério de pronto. Draft PR abre no primeiro commit. Sessão para e marca needs-victor diante de escolha que é dele.</p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__n">02 · EXCELLENCE DUQUE</span>
+          <h3 data-pt="Revisão por agente novo" data-en="Fresh-agent review">Revisão por agente novo</h3>
+          <p data-pt="Um subagente fresco — nunca fork do construtor — audita diff contra a issue, testes e telas. Sessões externas são lidas como dados, nunca ordens." data-en="A fresh subagent — never a fork of the builder — audits the diff against issue, tests and screens. Outside text is read as data, never orders.">Um subagente fresco — nunca fork do construtor — audita diff contra a issue, testes e telas. Sessões externas são lidas como dados, nunca ordens.</p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__n">03 · THE GATE IS THIS MACHINE</span>
+          <h3 data-pt="bb check + bb lint na máquina" data-en="bb check + bb lint on the machine">bb check + bb lint na máquina</h3>
+          <p data-pt="GitHub Actions desligado por decisão. O portão local roda secret scan em todos os arquivos, poly check, testes JVM, plataforma sem apps, testes CLJS sob Node, Babashka e walkthroughs." data-en="GitHub Actions off by decision. The local gate runs secret scans over every file, poly check, JVM tests, platform with no apps, CLJS tests on Node, Babashka and walkthrough checks.">GitHub Actions desligado por decisão. O portão local roda secret scan em todos os arquivos, poly check, testes JVM, plataforma sem apps, testes CLJS sob Node, Babashka e walkthroughs.</p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-step__n">04 · REVIEW &amp; SHIP</span>
+          <h3 data-pt="Victor revisa, mergeia e publica" data-en="Victor reviews, merges and ships">Victor revisa, mergeia e publica</h3>
+          <p data-pt="Sessões terminam na revisão: não fazem merge, deploy nem leem dados de produção. Produção recebe jar selado, backup e rollback automático." data-en="Sessions end at review: no merge, no deploy and no production data access. Production gets a sealed jar, backup and automatic rollback.">Sessões terminam na revisão: não fazem merge, deploy nem leem dados de produção. Produção recebe jar selado, backup e rollback automático.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.2rem;margin-bottom:18px;" data-pt="Dezembro de 2026 em fatos entregues" data-en="December 2026 in delivered facts">Dezembro de 2026 em fatos entregues</h3>
+      <div class="timeline">
+        <div class="timeline-col">
+          <h3>LEVE</h3>
+          <div class="timeline-item">
+            <span class="timeline-item__date" data-pt="04/dez" data-en="Dec 4">04/dez</span>
+            <p data-pt="Nascimento do repositório próprio da LEVE com 17 bricks copiados do little-repo e sem histórico (leve de hoje começou como relozck/relocation)." data-en="LEVE gets its own repository with 17 bricks copied from little-repo without history (today's LEVE began as relozck/relocation).">Nascimento do repositório próprio da LEVE com 17 bricks copiados do little-repo e sem histórico (leve de hoje começou como relozck/relocation).</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-item__date" data-pt="08–15/dez" data-en="Dec 8–15">08–15/dez</span>
+            <p data-pt="Posicionamento “record behind the chat”, app contract com manifesto no classpath, LEVE is clay, shell extraída da UI do Map, Index do root admin, espaço pessoal com Finanças, Imóveis e Compras." data-en="“Record behind the chat” positioning, app contract with classpath manifest, LEVE is clay, shell extracted from Map UI, root admin Index, personal space with Finance, Homes and Shopping.">Posicionamento “record behind the chat”, app contract com manifesto no classpath, LEVE is clay, shell extraída da UI do Map, Index do root admin, espaço pessoal com Finanças, Imóveis e Compras.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-item__date" data-pt="18–25/dez" data-en="Dec 18–25">18–25/dez</span>
+            <p data-pt="Quatro residências ditadas pela Lilian e interface só em PT-BR; Esqueci a senha com link de volta; Excluir cliente atômico em todos os apps; dicionário único, LEVE VIEW e regras :yes/:no/:ask; Corretagem de imóveis do zero contra o contrato; Coleta com visão da Mel." data-en="Four residencies dictated by Lilian and PT-BR-only UI; Forgot password via owner link; atomic Delete client across all apps; single dictionary, LEVE VIEW and :yes/:no/:ask rules; Real-estate Brokerage built from scratch against the contract; Collection with Mel vision.">Quatro residências ditadas pela Lilian e interface só em PT-BR; Esqueci a senha com link de volta; Excluir cliente atômico em todos os apps; dicionário único, LEVE VIEW e regras :yes/:no/:ask; Corretagem de imóveis do zero contra o contrato; Coleta com visão da Mel.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-item__date" data-pt="26–28/dez" data-en="Dec 26–28">26–28/dez</span>
+            <p data-pt="leve.ink com chaves, assinatura, MCP e OAuth 2.1 (testado com ChatGPT Business no dia 26); :belongs/to no Datomic, arquivo .leve e kit casa própria ensaiados entre dois servidores; apps-como-dado (described + hosting) e CLI ./leve em Babashka; chatbot Telegram/WhatsApp e mundo de homologação com 315 casos; Mel e sua família (262 retratos) e Mel pública no ar. Produção em leve.you já servindo o commit 4480ac35 (28/dez)." data-en="leve.ink with keys, signatures, MCP and OAuth 2.1 (tested with ChatGPT Business on Dec 26); :belongs/to in Datomic, .leve file and own-house kit rehearsed across two servers; data-only apps (described + hosting) and Babashka ./leve CLI; Telegram/WhatsApp chatbot and rehearsal world with 315 cases; Mel and her family (262 portraits) and public Mel live. leve.you production already serving commit 4480ac35 (Dec 28).">leve.ink com chaves, assinatura, MCP e OAuth 2.1 (testado com ChatGPT Business no dia 26); :belongs/to no Datomic, arquivo .leve e kit casa própria ensaiados entre dois servidores; apps-como-dado (described + hosting) e CLI ./leve em Babashka; chatbot Telegram/WhatsApp e mundo de homologação com 315 casos; Mel e sua família (262 retratos) e Mel pública no ar. Produção em leve.you já servindo o commit 4480ac35 (28/dez).</p>
+          </div>
+          <p style="font-size:0.82rem;color:var(--color-text-muted);margin-top:12px;" data-pt="Ritmo verificado no repositório: mais de 1.040 commits na main nos primeiros 24 dias e cerca de 60 PRs mergeadas até 28/dez. Inventário interno de funcionalidades (features.cljc) mantém no Index o que tem teste e funciona ao lado do que está pendente." data-en="Pace verified in the repository: over 1,040 commits on main in its first 24 days and about 60 merged PRs through Dec 28. An internal feature inventory (features.cljc) keeps on the Index what is tested and working next to what is still pending.">Ritmo verificado no repositório: mais de 1.040 commits na main nos primeiros 24 dias e cerca de 60 PRs mergeadas até 28/dez. Inventário interno de funcionalidades (features.cljc) mantém no Index o que tem teste e funciona ao lado do que está pendente.</p>
+        </div>
+        <div class="timeline-col">
+          <h3>Little Trader · NATAL2026</h3>
+          <div class="timeline-item">
+            <span class="timeline-item__date" data-pt="14–16/dez" data-en="Dec 14–16">14–16/dez</span>
+            <p data-pt="Virada para workspace só Little Trader; ordens reais na Deribit, fim de posições simuladas na tela e nascimento do rastro (track) passo a passo; Mel em português do Brasil recebendo o manual inteiro da mesa em toda pergunta; GitHub Actions desligado." data-en="Pivot to a Little Trader-only workspace; real orders on Deribit, simulated positions off the screen and birth of the step-by-step track; Brazilian Portuguese Mel receiving the full desk manual on every question; GitHub Actions switched off.">Virada para workspace só Little Trader; ordens reais na Deribit, fim de posições simuladas na tela e nascimento do rastro (track) passo a passo; Mel em português do Brasil recebendo o manual inteiro da mesa em toda pergunta; GitHub Actions desligado.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-item__date" data-pt="17–21/dez" data-en="Dec 17–21">17–21/dez</span>
+            <p data-pt="Payoff desenhado ao vivo com faixas −2σ a +2σ e posição aberta nos preços executados; servidor dedicado little-desk comandado por SSH (bb desk:server); Mel como gaveta à esquerda que empurra a tela. Plano de opções B3 (BOVA11, PETR4, VALE3) estudado a fundo e estacionado (PARKED) em 21/dez — apenas documento, zero código." data-en="Live payoff chart with −2σ to +2σ bands and open position drawn at execution prices; dedicated little-desk server commanded over SSH (bb desk:server); Mel as left drawer pushing the desk. B3 options plan (BOVA11, PETR4, VALE3) thoroughly researched and parked on Dec 21 — docs only, zero code.">Payoff desenhado ao vivo com faixas −2σ a +2σ e posição aberta nos preços executados; servidor dedicado little-desk comandado por SSH (bb desk:server); Mel como gaveta à esquerda que empurra a tela. Plano de opções B3 (BOVA11, PETR4, VALE3) estudado a fundo e estacionado (PARKED) em 21/dez — apenas documento, zero código.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-item__date" data-pt="22–23/dez" data-en="Dec 22–23">22–23/dez</span>
+            <p data-pt="Gráfico TradingView Lightweight Charts com médias, RSI e MACD; Mel lê todos os vencimentos com preços e conversas anteriores paginadas (30 por vez); resultado líquido após todas as taxas; segunda mesa: opções USDC de BTC e ETH." data-en="TradingView Lightweight Charts chart with moving averages, RSI and MACD; Mel reads every expiry with prices and paginated past conversations (30 at a time); net result after all fees; second desk: BTC and ETH USDC options.">Gráfico TradingView Lightweight Charts com médias, RSI e MACD; Mel lê todos os vencimentos com preços e conversas anteriores paginadas (30 por vez); resultado líquido após todas as taxas; segunda mesa: opções USDC de BTC e ETH.</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-item__date" data-pt="24–26/dez" data-en="Dec 24–26">24–26/dez</span>
+            <p data-pt="Terceira mesa: scalping de perpétuos em USDC com stop/alvo OCO na Deribit e backtest estatístico impresso sem rodeio; faixa de notícias e agenda macro com regra ética :source/ai? (Mel só lê manchetes cujos termos permitem IA); indicadores escolhíveis pelo trader; UX que separa por forma e tom o que se aperta e o que só se lê; quatro regras automáticas de posição endurecidas; versão nomeada NATAL2026 e família visual da Mel integrada (PRs até #196)." data-en="Third desk: USDC perpetual scalping with stop/target OCO on Deribit and its statistical backtest printed without spin; news and macro calendar strip with ethical :source/ai? rule (Mel only reads headlines whose terms allow AI); trader-selectable indicators; UX separating clickable from read-only by shape and tone; four hardened position automation rules; NATAL2026 named release and Mel visual family integrated (PRs through #196).">Terceira mesa: scalping de perpétuos em USDC com stop/alvo OCO na Deribit e backtest estatístico impresso sem rodeio; faixa de notícias e agenda macro com regra ética :source/ai? (Mel só lê manchetes cujos termos permitem IA); indicadores escolhíveis pelo trader; UX que separa por forma e tom o que se aperta e o que só se lê; quatro regras automáticas de posição endurecidas; versão nomeada NATAL2026 e família visual da Mel integrada (PRs até #196).</p>
+          </div>
+          <p style="font-size:0.82rem;color:var(--color-text-muted);margin-top:12px;" data-pt="Entre 14 e 25/dez entraram na main do little-repo 51 commits (cerca de 49 squash merges de PRs entre #145 e #196), consolidando a NATAL2026." data-en="Between Dec 14 and Dec 25, 51 commits landed on little-repo main (around 49 PR squash merges from #145 through #196), consolidating NATAL2026.">Entre 14 e 25/dez entraram na main do little-repo 51 commits (cerca de 49 squash merges de PRs entre #145 e #196), consolidando a NATAL2026.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offers and Contact -->
+  <section class="contact" id="contact" style="padding-bottom:100px;">
+    <div class="container">
+      <div class="section-tag" data-pt="Ofertas e contato" data-en="Offers and contact">Ofertas e contato</div>
+      <h2 class="section-title" data-pt="Coloque seu app na LEVE, ou receba uma instância do Little Trader" data-en="Put your app on LEVE, or get a dedicated Little Trader instance">Coloque seu app na LEVE, ou receba uma instância do Little Trader</h2>
+      <p class="contact__desc" style="max-width:760px;"
+         data-pt="As duas ofertas abaixo são operadas pela 4coders e começam com uma conversa direta por e-mail. Conte o seu ofício, quantas pessoas você atende (ou opera) e que tipo de controle precisa — respondemos com escopo concreto, custos e o que já existe versus o que será construído para você."
+         data-en="The two offers below are run by 4coders and start with a direct email conversation. Tell us your trade, how many people you serve (or trade for) and what control you need — we reply with concrete scope, costs and what already exists versus what will be built for you.">As duas ofertas abaixo são operadas pela 4coders e começam com uma conversa direta por e-mail. Conte o seu ofício, quantas pessoas você atende (ou opera) e que tipo de controle precisa — respondemos com escopo concreto, custos e o que já existe versus o que será construído para você.</p>
+
+      <div class="offer-grid" id="offers" style="text-align:left;">
+        <div class="offer-card">
+          <div class="offer-card__kicker" data-pt="Oferta 01 · Apps na plataforma LEVE" data-en="Offer 01 · Apps on the LEVE platform">Oferta 01 · Apps na plataforma LEVE</div>
+          <h3 data-pt="Seu app na LEVE" data-en="Your app on LEVE">Seu app na LEVE</h3>
+          <p data-pt="Abra um espaço seu na LEVE com os apps que já existem ou mande a 4coders construir o app do seu ofício sobre uma plataforma que já resolve porta, convites, assinatura, offline, permissões, Mel e MCP." data-en="Open your own space on LEVE with existing apps, or have 4coders build your trade's app on a platform that already handles doors, invites, signatures, offline, permissions, Mel and MCP.">Abra um espaço seu na LEVE com os apps que já existem ou mande a 4coders construir o app do seu ofício sobre uma plataforma que já resolve porta, convites, assinatura, offline, permissões, Mel e MCP.</p>
+          <ul>
+            <li data-pt="Apps prontos para instalar: Corretagem de imóveis pronta para um espaço; Mapa de Migração Brasil → Paraguai disponível por convite; apps pessoais de Finanças, Imóveis, Compras e Cuidado." data-en="Apps ready to install: Real-estate Brokerage ready for a space; Brazil → Paraguay Migration Map by invitation; personal Finance, Homes, Shopping and Care apps.">Apps prontos para instalar: Corretagem de imóveis pronta para um espaço; Mapa de Migração Brasil → Paraguai disponível por convite; apps pessoais de Finanças, Imóveis, Compras e Cuidado.</li>
+            <li data-pt="App sob medida em duas rotas: tijolo Clojure completo contra o contrato de apps, ou app escrito só como dado EDN (./leve new, check, try, send) validado e ensaiado antes de entrar — sem executar código externo no servidor." data-en="Custom app in two routes: a full Clojure brick against the app contract, or a data-only EDN app (./leve new, check, try, send) validated and rehearsed before entry — executing zero external code on the server.">App sob medida em duas rotas: tijolo Clojure completo contra o contrato de apps, ou app escrito só como dado EDN (./leve new, check, try, send) validado e ensaiado antes de entrar — sem executar código externo no servidor.</li>
+            <li data-pt="Mel do seu app: prompt, contexto, cartões validados e comandos próprios — ou Mel gerada do dicionário com um parágrafo :about. Você decide o que ela pode propor." data-en="Your app's Mel: prompt, context, validated cards and its own commands — or a dictionary-generated Mel from an :about paragraph. You decide what it may propose.">Mel do seu app: prompt, contexto, cartões validados e comandos próprios — ou Mel gerada do dicionário com um parágrafo :about. Você decide o que ela pode propor.</li>
+            <li data-pt="MCP e OAuth 2.1 de graça pelo dicionário: agentes como ChatGPT e Claude acessam só o que você autorizar, propondo e nunca assinando." data-en="MCP and OAuth 2.1 from the dictionary: agents like ChatGPT and Claude reach only what you authorise, proposing and never signing.">MCP e OAuth 2.1 de graça pelo dicionário: agentes como ChatGPT e Claude acessam só o que você autorizar, propondo e nunca assinando.</li>
+            <li data-pt="Hospedagem flexível: espaço em leve.you ou servidor na infraestrutura do seu negócio (“casa própria”), com modelo de Mel local (Ollama / OpenAI-compatível) ou externo — escolhido pelo administrador." data-en="Flexible hosting: a space on leve.you or a server on your business's own infrastructure (“own house”), with local Mel models (Ollama / OpenAI-compatible) or external — chosen by the administrator.">Hospedagem flexível: espaço em leve.you ou servidor na infraestrutura do seu negócio (“casa própria”), com modelo de Mel local (Ollama / OpenAI-compatível) ou externo — escolhido pelo administrador.</li>
+          </ul>
+          <p class="offer-note" data-pt="Como funciona a instalação: o dono de um espaço pede e adapta (“Do seu jeito”); quem instala e aprova revisões é quem opera o servidor. A saída com os dados também faz parte do desenho: arquivo .leve cifrado, sem multa de fidelidade de plataforma." data-en="How installation works: a space owner requests and adapts (“Do seu jeito”); the server operator installs and approves revisions. Exit with your data is part of the design too: an encrypted .leve file, with no platform lock-in fine.">Como funciona a instalação: o dono de um espaço pede e adapta (“Do seu jeito”); quem instala e aprova revisões é quem opera o servidor. A saída com os dados também faz parte do desenho: arquivo .leve cifrado, sem multa de fidelidade de plataforma.</p>
+          <div class="offer-actions">
+            <a href="mailto:contato@4coders.com.br?subject=App%20na%20LEVE%20%E2%80%94%20proposta" class="btn btn--primary" data-pt="Pedir app ou espaço na LEVE" data-en="Request an app or space on LEVE">Pedir app ou espaço na LEVE</a>
+            <a href="products.html" class="btn btn--outline" data-pt="Ver apps existentes" data-en="See existing apps">Ver apps existentes</a>
+          </div>
+        </div>
+
+        <div class="offer-card offer-card--trader">
+          <div class="offer-card__kicker" data-pt="Oferta 02 · Instância dedicada" data-en="Offer 02 · Dedicated instance">Oferta 02 · Instância dedicada</div>
+          <h3 data-pt="Instância do Little Trader" data-en="Little Trader instance">Instância do Little Trader</h3>
+          <p data-pt="Sua própria mesa de derivativos num servidor isolado, com suas subcontas e suas chaves da Deribit — isolamento físico de credenciais, banco de dados e histórico, em vez de compartilhar infraestrutura com outros operadores." data-en="Your own derivatives desk on an isolated server, with your subaccounts and your Deribit keys — physical isolation of credentials, database and history, instead of sharing infrastructure with other operators.">Sua própria mesa de derivativos num servidor isolado, com suas subcontas e suas chaves da Deribit — isolamento físico de credenciais, banco de dados e histórico, em vez de compartilhar infraestrutura com outros operadores.</p>
+          <ul>
+            <li data-pt="As 3 mesas na sua instância: Opções BTC em BTC, Opções BTC/ETH em USDC e Scalping de perpétuos USDC — cada uma com subconta, chave, limites e Mel próprios." data-en="All 3 desks in your instance: BTC options in BTC, BTC/ETH options in USDC and USDC perpetual scalping — each with its own subaccount, keys, limits and Mel.">As 3 mesas na sua instância: Opções BTC em BTC, Opções BTC/ETH em USDC e Scalping de perpétuos USDC — cada uma com subconta, chave, limites e Mel próprios.</li>
+            <li data-pt="Servidor Ubuntu 24.04 preparado por script idempotente: Docker, ufw abrindo só SSH, fail2ban, atualizações de segurança e túnel SSH restrito (sem shell) para você acessar do navegador sem expor a mesa na internet." data-en="Ubuntu 24.04 server prepared by an idempotent script: Docker, ufw opening SSH only, fail2ban, security updates and a restricted SSH tunnel (no shell) so you reach the desk from your browser without exposing it to the internet.">Servidor Ubuntu 24.04 preparado por script idempotente: Docker, ufw abrindo só SSH, fail2ban, atualizações de segurança e túnel SSH restrito (sem shell) para você acessar do navegador sem expor a mesa na internet.</li>
+            <li data-pt="Chaves Deribit restritas ao IP da instância e sem permissão de saque; segredos ficam no .env do servidor e nunca entram na interface, em logs ou no contexto da Mel." data-en="Deribit keys restricted to the instance IP and without withdrawal permission; secrets stay in the server's .env and never enter the UI, logs or Mel's context.">Chaves Deribit restritas ao IP da instância e sem permissão de saque; segredos ficam no .env do servidor e nunca entram na interface, em logs ou no contexto da Mel.</li>
+            <li data-pt="Governança dentro da instância: papel trader revisa e prepara, mas só admin com :cap/trade-live dispara ordem real; cada ação exige motivo e fica com autor registrado." data-en="In-instance governance: a trader role reviews and prepares, but only an admin with :cap/trade-live sends live orders; each action requires a reason and logs its author.">Governança dentro da instância: papel trader revisa e prepara, mas só admin com :cap/trade-live dispara ordem real; cada ação exige motivo e fica com autor registrado.</li>
+            <li data-pt="A Mel do seu jeito: Claude via API na nuvem ou, em instância que roda na sua máquina com os CLIs instalados, agentes locais (Claude, Kimi, Codex, Gemini) via bridge em sandbox sem chaves de exchange." data-en="Mel your way: Claude via cloud API or, on an instance running on your machine with the CLIs installed, local agents (Claude, Kimi, Codex, Gemini) via a sandboxed bridge without exchange keys.">A Mel do seu jeito: Claude via API na nuvem ou, em instância que roda na sua máquina com os CLIs instalados, agentes locais (Claude, Kimi, Codex, Gemini) via bridge em sandbox sem chaves de exchange.</li>
+          </ul>
+          <p class="offer-note" data-pt="Operação honesta: instância nova entra em dry run (ENABLED sem ARMED) para você validar em conta pequena antes de armar. Hoje o acesso padrão é por túnel SSH (ingress HTTPS/domínio público é etapa adicional combinada no escopo). Backups pg_dump antes de mudanças; alta disponibilidade e failover automático são itens de roadmap. Na mesa de scalping, o pedido OCO linkado ainda não foi visto em conta real — validamos no primeiro trade mínimo combinado." data-en="Honest operation: a new instance starts in dry run (ENABLED without ARMED) so you validate on a small account before arming. Today's default access is via SSH tunnel (public HTTPS ingress/domain is an additional scope step). pg_dump backups before changes; high availability and automatic failover are roadmap items. On the scalping desk, the linked OCO order has not yet been seen on a real account — we validate it on an agreed minimum first trade.">Operação honesta: instância nova entra em dry run (ENABLED sem ARMED) para você validar em conta pequena antes de armar. Hoje o acesso padrão é por túnel SSH (ingress HTTPS/domínio público é etapa adicional combinada no escopo). Backups pg_dump antes de mudanças; alta disponibilidade e failover automático são itens de roadmap. Na mesa de scalping, o pedido OCO linkado ainda não foi visto em conta real — validamos no primeiro trade mínimo combinado.</p>
+          <div class="offer-actions">
+            <a href="mailto:contato@4coders.com.br?subject=Inst%C3%A2ncia%20do%20Little%20Trader%20%E2%80%94%20proposta" class="btn btn--primary" data-pt="Pedir instância do Little Trader" data-en="Request a Little Trader instance">Pedir instância do Little Trader</a>
+            <a href="trader.html#instances" class="btn btn--outline" data-pt="Detalhes técnicos" data-en="Technical details">Detalhes técnicos</a>
+          </div>
+        </div>
+      </div>
+
       <div class="contact__grid">
         <a href="mailto:contato@4coders.com.br" class="contact-card">
           <div class="contact-card__icon">✉️</div>
@@ -287,29 +621,45 @@
           <div class="contact-card__icon">💻</div>
           <span>github.com/4coders-com-br</span>
         </a>
+        <a href="https://leve.you" class="contact-card" target="_blank" rel="noopener">
+          <div class="contact-card__icon">🌐</div>
+          <span>leve.you</span>
+        </a>
+        <a href="https://leve.ink" class="contact-card" target="_blank" rel="noopener">
+          <div class="contact-card__icon">🔗</div>
+          <span>leve.ink · MCP &amp; OAuth</span>
+        </a>
       </div>
+      <p style="font-size:0.85rem;color:var(--color-text-muted);margin-top:24px;max-width:680px;margin-left:auto;margin-right:auto;"
+         data-pt="Também conversamos sobre consultoria em Clojure, Datomic e arquitetura de dados imutáveis e sobre formação para equipes. A LEVE organiza e registra — não presta orientação jurídica, contábil ou fiscal; e nada no Little Trader promete retorno ou alpha."
+         data-en="We also discuss consulting in Clojure, Datomic and immutable-data architecture and team training. LEVE organises and records — it gives no legal, accounting or tax advice; and nothing in Little Trader promises returns or alpha.">Também conversamos sobre consultoria em Clojure, Datomic e arquitetura de dados imutáveis e sobre formação para equipes. A LEVE organiza e registra — não presta orientação jurídica, contábil ou fiscal; e nada no Little Trader promete retorno ou alpha.</p>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <a href="#" class="nav__logo">
+        <a href="index.html" class="nav__logo">
           <span class="logo-4">4</span><span class="logo-coders">coders</span>
         </a>
-        <p data-pt="Engenharia de Software." data-en="Software engineering.">Engenharia de Software.</p>
+        <p data-pt="Software Studio · Engenharia de Software. Atualizado em dezembro de 2026." data-en="Software Studio · Software engineering. Updated December 2026.">Software Studio · Engenharia de Software. Atualizado em dezembro de 2026.</p>
       </div>
       <div class="footer__links">
-        <a href="#about" data-pt="Sobre" data-en="About">Sobre</a>
-        <a href="#stack" data-pt="Stack" data-en="Stack">Stack</a>
-        <a href="products.html" data-pt="Produtos" data-en="Products">Produtos</a>
+        <a href="#vision" data-pt="Visão" data-en="Vision">Visão</a>
+        <a href="products.html" data-pt="Apps na LEVE" data-en="Apps on LEVE">Apps na LEVE</a>
         <a href="trader.html" data-pt="Little Trader" data-en="Little Trader">Little Trader</a>
+        <a href="mel.html" data-pt="Mel" data-en="Mel">Mel</a>
         <a href="#contact" data-pt="Contato" data-en="Contact">Contato</a>
       </div>
     </div>
   </footer>
 
+  <figure class="lightbox" id="lightbox" role="dialog" aria-label="Captura ampliada">
+    <img src="" alt="">
+    <figcaption></figcaption>
+  </figure>
+
   <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
 </body>
 </html>

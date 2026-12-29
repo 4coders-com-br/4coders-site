@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-pt="Mel — A assistente de IA que propõe; a pessoa aplica | 4coders" data-en="Mel — The AI assistant that proposes; the person applies | 4coders">Mel — A assistente de IA que propõe; a pessoa aplica | 4coders</title>
+  <meta name="description" content="Mel é a assistente de IA compartilhada da 4coders, presente na LEVE e no Little Trader. Arquitetura de IA com cartões validados, provedores Anthropic, OpenAI-compatível, Ollama e CLIs locais, família visual com 262 retratos e conexão via MCP e OAuth 2.1.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/site-2026.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="logo-4">4</span><span class="logo-coders">coders</span>
+      </a>
+      <div class="nav__links" id="navLinks">
+        <a href="index.html#vision" data-pt="Visão" data-en="Vision">Visão</a>
+        <a href="products.html" data-pt="Apps na LEVE" data-en="Apps on LEVE">Apps na LEVE</a>
+        <a href="trader.html" data-pt="Little Trader" data-en="Little Trader">Little Trader</a>
+        <a href="mel.html" class="nav-link--active" data-pt="Mel" data-en="Mel">Mel</a>
+        <a href="index.html#architecture" data-pt="Arquitetura" data-en="Architecture">Arquitetura</a>
+        <a href="#contact" data-pt="Contato" data-en="Contact">Contato</a>
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">EN</button>
+      </div>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="hero__tag" data-pt="Mel · A IA da 4coders" data-en="Mel · 4coders' AI">Mel · A IA da 4coders</p>
+        <h1 class="hero__title"
+            data-pt="A Mel lê o que você pode ver, explica e propõe. Quem decide é você."
+            data-en="Mel reads what you may see, explains and proposes. You decide.">A Mel lê o que você pode ver, explica e propõe. Quem decide é você.</h1>
+        <p class="hero__desc"
+           data-pt="Mel é uma assistente situada, não um chatbot solto no mundo. Ela mora dentro da LEVE e dentro do Little Trader — e também responde na página pública de leve.you e via chaves e OAuth para agentes externos. O mesmo tijolo, personalidades e limites diferentes para cada ofício."
+           data-en="Mel is a situated assistant, not a chatbot let loose on the world. She lives inside LEVE and inside Little Trader — and also answers on leve.you's public page and via keys and OAuth for external agents. The same brick, different personas and boundaries for each trade.">Mel é uma assistente situada, não um chatbot solto no mundo. Ela mora dentro da LEVE e dentro do Little Trader — e também responde na página pública de leve.you e via chaves e OAuth para agentes externos. O mesmo tijolo, personalidades e limites diferentes para cada ofício.</p>
+        <div class="hero__actions">
+          <a href="https://leve.you/leve" target="_blank" rel="noopener" class="btn btn--primary" data-pt="Conversar com a Mel pública ↗" data-en="Talk to public Mel ↗">Conversar com a Mel pública ↗</a>
+          <a href="#arquitetura-mel" class="btn btn--outline" data-pt="Como ela é construída" data-en="How she is built">Como ela é construída</a>
+        </div>
+        <div class="anchor-pills">
+          <a href="#postura" data-pt="Postura" data-en="Posture">Postura</a>
+          <a href="#onde-trabalha" data-pt="Onde trabalha" data-en="Where she works">Onde trabalha</a>
+          <a href="#arquitetura-mel" data-pt="Arquitetura e modelos" data-en="Architecture and models">Arquitetura e modelos</a>
+          <a href="#familia" data-pt="Família visual" data-en="Visual family">Família visual</a>
+          <a href="#tours" data-pt="Tours e vídeos" data-en="Tours and videos">Tours e vídeos</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="mel-hero-visual">
+          <img class="mel-main" src="img/mel/mel-bandana.webp" alt="Mel, a vira-lata caramelo de bandana vermelha">
+          <div class="mel-siblings-row">
+            <figure><img src="img/mel/molly.webp" alt="Molly"><figcaption>Molly</figcaption></figure>
+            <figure><img src="img/mel/manchinha.webp" alt="Manchinha"><figcaption>Manchinha</figcaption></figure>
+            <figure><img src="img/mel/marrento.webp" alt="Marrento"><figcaption>Marrento</figcaption></figure>
+            <figure><img src="img/mel/pretinha.webp" alt="Pretinha"><figcaption>Pretinha</figcaption></figure>
+          </div>
+        </div>
+        <p style="font-size:0.8125rem;color:var(--color-text-muted);text-align:center;"
+           data-pt="Homenagem a uma cachorra real: Mel é uma vira-lata caramelo resgatada em Curitiba. Sua bandana vermelha e o detalhe da pata dianteira direita fazem parte da identidade." data-en="Named after a real dog: Mel is a caramel street dog rescued in Curitiba. Her red bandana and the detail of her front right paw are part of who she is.">Homenagem a uma cachorra real: Mel é uma vira-lata caramelo resgatada em Curitiba. Sua bandana vermelha e o detalhe da pata dianteira direita fazem parte da identidade.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Posture -->
+  <section class="section-pad" id="postura">
+    <div class="container">
+      <div class="section-tag" data-pt="Postura governante" data-en="Governing posture">Postura governante</div>
+      <h2 class="section-title" data-pt="A Mel propõe, a pessoa aplica" data-en="Mel proposes, the person applies">A Mel propõe, a pessoa aplica</h2>
+      <p class="section-lead"
+         data-pt="A própria regra do kernel está escrita no prompt de sistema: “Você apenas propõe; a pessoa aplica o cartão se quiser. Nunca afirme ter feito a ação.” Um turno da Mel grava apenas a própria conversa e sua linha de auditoria no banco — nunca escreve um fato de domínio."
+         data-en="The kernel rule itself is written into the system prompt: “You only propose; the person applies the card if they wish. Never claim to have performed the action.” A Mel turn writes only its own conversation and audit row to the database — never a domain fact.">A própria regra do kernel está escrita no prompt de sistema: “Você apenas propõe; a pessoa aplica o cartão se quiser. Nunca afirme ter feito a ação.” Um turno da Mel grava apenas a própria conversa e sua linha de auditoria no banco — nunca escreve um fato de domínio.</p>
+
+      <div class="grid-3" style="margin-bottom:32px;">
+        <div class="card card--teal">
+          <h3 data-pt="1. Cartões validados, conjunto fechado" data-en="1. Validated cards, closed set">1. Cartões validados, conjunto fechado</h3>
+          <p data-pt="Ela termina a resposta com cartões em formato estruturado. O servidor só aceita tipos declarados pelo app, com exatamente as chaves previstas, passando na função validadora do app — e re-checados contra o banco a cada leitura da conversa para um cartão velho não oferecer o que deixou de valer. Fora disso, vira texto simples." data-en="She ends a reply with structured cards. The server accepts only types declared by the app, with the exact expected keys, passing the app's validator — and re-checked against the database on every conversation read so a stale card never offers what no longer holds. Anything else becomes plain text.">Ela termina a resposta com cartões em formato estruturado. O servidor só aceita tipos declarados pelo app, com exatamente as chaves previstas, passando na função validadora do app — e re-checados contra o banco a cada leitura da conversa para um cartão velho não oferecer o que deixou de valer. Fora disso, vira texto simples.</p>
+        </div>
+        <div class="card card--accent">
+          <h3 data-pt="2. O clique roda a mutação da tela" data-en="2. The click runs the screen's mutation">2. O clique roda a mutação da tela</h3>
+          <p data-pt="Clicar num cartão executa a mesma mutation EQL do botão correspondente da interface, sob a sessão e os papéis de quem clicou — não um caminho privilegiado de IA. Na LEVE com Mel por dicionário, a proposta ainda mostra o valor antes e depois campo por campo nas palavras do dicionário." data-en="Clicking a card runs the exact same EQL mutation as the matching UI button, under the clicker's session and roles — never a privileged AI path. On dictionary-Mel in LEVE, the proposal also shows before/after field by field in the dictionary's words.">Clicar num cartão executa a mesma mutation EQL do botão correspondente da interface, sob a sessão e os papéis de quem clicou — não um caminho privilegiado de IA. Na LEVE com Mel por dicionário, a proposta ainda mostra o valor antes e depois campo por campo nas palavras do dicionário.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="3. Parede de construção, não de prompt" data-en="3. A wall of construction, not of prompt">3. Parede de construção, não de prompt</h3>
+          <p data-pt="O contexto que o modelo recebe é montado no servidor pelas leituras permitidas daquela sessão — nunca confiando num snapshot que o browser inventou. A Mel de uma cliente simplesmente não recebe o caso de outra cliente: não depende da “educação” do modelo para não vazar." data-en="The context sent to a model is assembled on the server from what that session is allowed to read — never trusting a browser-invented snapshot. One client's Mel simply never receives another client's case: it does not rely on model manners to avoid leaks.">O contexto que o modelo recebe é montado no servidor pelas leituras permitidas daquela sessão — nunca confiando num snapshot que o browser inventou. A Mel de uma cliente simplesmente não recebe o caso de outra cliente: não depende da “educação” do modelo para não vazar.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-pt="A exceção única — dita em voz alta" data-en="The single exception — stated out loud">A exceção única — dita em voz alta</h3>
+          <p data-pt="Existe exatamente uma coisa que a Mel grava sem um cartão de sim prévio na LEVE: na Coleta de anúncios da Corretagem, quando habilitada pela corretora, ela corrige campos de um anúncio recém-lido que estão marcados como dela (com texto e fotos), marca “Ajustado pela Mel”, guarda o valor anterior e oferece desfazer num toque. Se houver dúvida, ajuste humano prévio ou a preferência da corretora por “só sugerir”, ela deixa como sugestão. O anúncio só vira imóvel da carteira com aprovação do corretor. Essa exceção está escrita na página pública da LEVE e vigiada por testes para que nenhuma segunda nasça em silêncio." data-en="There is exactly one thing Mel writes without a prior yes card in LEVE: in Brokerage Collection, when enabled by the broker, she fixes fields on a freshly read listing that are marked as hers (using text and photos), labels them “Adjusted by Mel”, keeps the previous value and offers one-tap undo. On doubt, prior human edit or a broker's “suggest only” preference, she leaves it as a suggestion. A listing becomes a portfolio property only on broker approval. This exception is written on LEVE's public page and guarded by tests so no second one is born in silence.">Existe exatamente uma coisa que a Mel grava sem um cartão de sim prévio na LEVE: na Coleta de anúncios da Corretagem, quando habilitada pela corretora, ela corrige campos de um anúncio recém-lido que estão marcados como dela (com texto e fotos), marca “Ajustado pela Mel”, guarda o valor anterior e oferece desfazer num toque. Se houver dúvida, ajuste humano prévio ou a preferência da corretora por “só sugerir”, ela deixa como sugestão. O anúncio só vira imóvel da carteira com aprovação do corretor. Essa exceção está escrita na página pública da LEVE e vigiada por testes para que nenhuma segunda nasça em silêncio.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Nunca depende só de cérebro alugado" data-en="Never wholly reliant on a rented brain">Nunca depende só de cérebro alugado</h3>
+          <p data-pt="Mesmo com o provedor externo desligado, os botões prontos e comandos de barra respondem no servidor a partir dos mesmos dados da tela, com provider :local e model local — por exemplo /proximo (“O que eu faço agora?”), /resumo, /mostrar e, para a dona de espaço, /panorama (“visão da conta”), /esperando (“quem espera por mim, do mais antigo”) e /clientes. Se um provedor configurado perde a chave, a Mel recusa honestamente em vez de mandar seus dados em silêncio para outro fornecedor." data-en="Even with the external provider switched off, preset buttons and slash commands answer on the server from the same screen data, tagged provider :local and model local — e.g. /proximo (“What do I do next?”), /resumo, /mostrar and, for a space owner, /panorama (account overview), /esperando (who is waiting, longest first) and /clientes. If a configured provider loses its API key, Mel honestly declines rather than silently sending your data to another vendor.">Mesmo com o provedor externo desligado, os botões prontos e comandos de barra respondem no servidor a partir dos mesmos dados da tela, com provider :local e model local — por exemplo /proximo (“O que eu faço agora?”), /resumo, /mostrar e, para a dona de espaço, /panorama (“visão da conta”), /esperando (“quem espera por mim, do mais antigo”) e /clientes. Se um provedor configurado perde a chave, a Mel recusa honestamente em vez de mandar seus dados em silêncio para outro fornecedor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where Mel works -->
+  <section class="section-pad section-alt" id="onde-trabalha">
+    <div class="container">
+      <div class="section-tag" data-pt="Superfícies" data-en="Surfaces">Superfícies</div>
+      <h2 class="section-title" data-pt="Onde a Mel trabalha hoje — e onde ela não entra de propósito" data-en="Where Mel works today — and where she deliberately stays out">Onde a Mel trabalha hoje — e onde ela não entra de propósito</h2>
+      <p class="section-lead"
+         data-pt="Há um kernel só, mas cada app tem sua própria Mel na tela: prompt, fatias de contexto, tipos de cartão e comandos separados por app (:session/product) e por papel. Mudar de página para outro app guarda a conversa de um lado e abre a do outro — sem misturar memórias. Conversas moram no servidor de origem do espaço e não viajam para outro servidor quando o espaço se muda."
+         data-en="There is one kernel, yet each app has its own Mel on screen: prompt, context slices, card types and commands separated by app (:session/product) and by role. Switching pages to another app shelves one conversation and opens the other — memories never mix. Conversations live on the space's origin server and do not travel to another server when a space moves.">Há um kernel só, mas cada app tem sua própria Mel na tela: prompt, fatias de contexto, tipos de cartão e comandos separados por app (:session/product) e por papel. Mudar de página para outro app guarda a conversa de um lado e abre a do outro — sem misturar memórias. Conversas moram no servidor de origem do espaço e não viajam para outro servidor quando o espaço se muda.</p>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th data-pt="Lugar" data-en="Surface">Lugar</th>
+              <th data-pt="O que ela faz" data-en="What she does">O que ela faz</th>
+              <th data-pt="Estado" data-en="State">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-pt="Mapa de Migração — cliente" data-en="Migration Map — client">Mapa de Migração — cliente</td>
+              <td data-pt="Explica a etapa atual, documentos que faltam e perguntas do caminho com fontes; cartões :answer, :mark, :focus e :tour que agem no mapa da própria cliente. Não muda regras nem dá parecer jurídico." data-en="Explains current stage, missing documents and journey questions with sources; :answer, :mark, :focus and :tour cards acting on that client's own map. Changes no rules and gives no legal opinion.">Explica a etapa atual, documentos que faltam e perguntas do caminho com fontes; cartões :answer, :mark, :focus e :tour que agem no mapa da própria cliente. Não muda regras nem dá parecer jurídico.</td>
+              <td><span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span></td>
+            </tr>
+            <tr>
+              <td data-pt="Mapa de Migração — dona" data-en="Migration Map — owner">Mapa de Migração — dona</td>
+              <td data-pt="Panorama da carteira inteira da dona, quem espera resposta (e há quanto tempo), fichas e Mapa de referência dela, com orçamentos de tamanho de contexto e aviso explícito de quem ficou de fora (:left-out). Nenhum cartão dela altera diretamente o caso de uma cliente — agem no Map de referência." data-en="Overview of the owner's whole portfolio, who is waiting (and for how long), client files and her reference Map, with context character budgets and explicit notice of what was left out (:left-out). None of her cards directly alters a client's case — they act on the reference Map.">Panorama da carteira inteira da dona, quem espera resposta (e há quanto tempo), fichas e Mapa de referência dela, com orçamentos de tamanho de contexto e aviso explícito de quem ficou de fora (:left-out). Nenhum cartão dela altera diretamente o caso de uma cliente — agem no Map de referência.</td>
+              <td><span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span></td>
+            </tr>
+            <tr>
+              <td data-pt="Corretagem de imóveis" data-en="Real-estate Brokerage">Corretagem de imóveis</td>
+              <td data-pt="Mel do corretor e Mel do cliente com contextos separados; rascunhos de mensagem caem na caixa de texto para revisão, :pick preenche seleção com motivo. Na Coleta, lê texto e fotos de anúncios com visão." data-en="Broker Mel and client Mel with separate contexts; message drafts land in the text box for review, :pick pre-fills a selection form with reason. In Collection, reads listing text and photos with vision.">Mel do corretor e Mel do cliente com contextos separados; rascunhos de mensagem caem na caixa de texto para revisão, :pick preenche seleção com motivo. Na Coleta, lê texto e fotos de anúncios com visão.</td>
+              <td><span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span></td>
+            </tr>
+            <tr>
+              <td data-pt="Finanças (pessoal)" data-en="Finanças (personal)">Finanças (pessoal)</td>
+              <td data-pt="Mel gerada do dicionário a partir de :about (ink/assistant). Lê posições permitidas e propõe transações declaradas ensaiadas com diff antes/depois — proibida pelo próprio texto de recomendar comprar, vender ou guardar." data-en="Dictionary-generated Mel from :about (ink/assistant). Reads allowed positions and proposes rehearsed declared transactions with before/after diffs — forbidden by its own prompt text from recommending to buy, sell or hold.">Mel gerada do dicionário a partir de :about (ink/assistant). Lê posições permitidas e propõe transações declaradas ensaiadas com diff antes/depois — proibida pelo próprio texto de recomendar comprar, vender ou guardar.</td>
+              <td><span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span></td>
+            </tr>
+            <tr>
+              <td data-pt="Little Trader (3 mesas)" data-en="Little Trader (3 desks)">Little Trader (3 mesas)</td>
+              <td data-pt="Uma Mel por mesa (opções BTC, opções USDC e scalping têm runtimes, tools, conversas e cartões próprios). Lê chain, preços de até 400 dias, posições, book, track e agenda; sugere cartões que esperam clique humano." data-en="One Mel per desk (BTC options, USDC options and scalping have separate runtimes, tools, conversations and cards). Reads chain, prices up to 400 days, positions, book, track and calendar; suggests cards awaiting a human click.">Uma Mel por mesa (opções BTC, opções USDC e scalping têm runtimes, tools, conversas e cartões próprios). Lê chain, preços de até 400 dias, posições, book, track e agenda; sugere cartões que esperam clique humano.</td>
+              <td><span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span></td>
+            </tr>
+            <tr>
+              <td data-pt="Mel pública (/leve)" data-en="Public Mel (/leve)">Mel pública (/leve)</td>
+              <td data-pt="Visitante sem conta pergunta sobre a LEVE e seus apps. Sem banco de dados de conversa, sem ferramentas e sem histórico reenviado: só a pergunta atual e o texto das páginas públicas vão ao modelo; respostas renderizadas com textContent (nunca HTML). Escolha de modelo entre os habilitados na configuração do servidor." data-en="Account-free visitors ask about LEVE and its apps. No conversation database table, no tools and no resent history: only the current question and public page text go to the model; replies rendered with textContent (never HTML). Model picker limited to those enabled in server config.">Visitante sem conta pergunta sobre a LEVE e seus apps. Sem banco de dados de conversa, sem ferramentas e sem histórico reenviado: só a pergunta atual e o texto das páginas públicas vão ao modelo; respostas renderizadas com textContent (nunca HTML). Escolha de modelo entre os habilitados na configuração do servidor.</td>
+              <td><span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span> <span class="badge badge--live" style="margin-top:4px;" data-pt="no ar" data-en="live">no ar</span></td>
+            </tr>
+            <tr>
+              <td data-pt="Telegram e chaves (leve.ink)" data-en="Telegram and keys (leve.ink)">Telegram e chaves (leve.ink)</td>
+              <td data-pt="Conversa com a Mel pelo bot pareado do Telegram (limite 30 turnos/hora) e por programas externos via POST /mel ou tool MCP mel_ask (até 120 perguntas/chave/hora). Conversas abertas por programas ficam separadas das suas: o dono as lê com o nome da chave, mas não pode continuá-las como se fossem palavras da pessoa." data-en="Talk to Mel through the paired Telegram bot (limit 30 turns/hour) and by external programs via POST /mel or the mel_ask MCP tool (up to 120 questions/key/hour). Conversations started by programs stay separate from yours: the owner reads them tagged with the key's name, but cannot continue them as if they were the person's words.">Conversa com a Mel pelo bot pareado do Telegram (limite 30 turnos/hora) e por programas externos via POST /mel ou tool MCP mel_ask (até 120 perguntas/chave/hora). Conversas abertas por programas ficam separadas das suas: o dono as lê com o nome da chave, mas não pode continuá-las como se fossem palavras da pessoa.</td>
+              <td><span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span> <span class="badge badge--teste" style="margin-top:4px;" data-pt="produção parcial" data-en="partial prod proof">produção parcial</span></td>
+            </tr>
+            <tr>
+              <td data-pt="Care (Cuidado), Imóveis e Compras" data-en="Care, Imóveis and Compras">Care (Cuidado), Imóveis e Compras</td>
+              <td data-pt="Não têm :app/mel de propósito. Care fica sem LLM para que dados do corpo e de saúde nunca saiam para conversa com modelo externo (só saem por chave de programa se a própria pessoa marcar Care explicitamente, numa tela que avisa disso)." data-en="Deliberately declare no :app/mel. Care has no LLM so body and health data never leave for external model chats (they leave via a program key only if the person explicitly ticks Care, on a screen that warns of this).">Não têm :app/mel de propósito. Care fica sem LLM para que dados do corpo e de saúde nunca saiam para conversa com modelo externo (só saem por chave de programa se a própria pessoa marcar Care explicitamente, numa tela que avisa disso).</td>
+              <td><span class="badge" data-pt="ausência por design" data-en="absent by design">ausência por design</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.85rem;color:var(--color-text-muted);">
+        <span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span> <span data-pt="Na coluna Estado, “existe” significa implementado, testado no portão e presente na main; os selos extras marcam onde a prova ao vivo em produção tem alcance parcial declarado no inventário features.cljc (pareamento real no Telegram e LLM externo conversando com confirmação em produção, chamadas por chave a LLM real, estavam marcados como pendentes de verificação ao vivo). A Mel pública está no ar: a home https://leve.you/leve já serve o código de produção 4480ac35 que inclui a Mel pública." data-en="In the State column, “exists” means implemented, gate-tested and on main; extra badges mark where live production proof is partially declared in features.cljc (real Telegram pairing and live external-LLM chat with confirmation, plus key-initiated Mel calls to a live LLM, were marked pending live verification). Public Mel is live: https://leve.you/leve already serves production commit 4480ac35 which includes public Mel.">Na coluna Estado, “existe” significa implementado, testado no portão e presente na main; os selos extras marcam onde a prova ao vivo em produção tem alcance parcial declarado no inventário features.cljc (pareamento real no Telegram e LLM externo conversando com confirmação em produção, chamadas por chave a LLM real, estavam marcados como pendentes de verificação ao vivo). A Mel pública está no ar: a home https://leve.you/leve já serve o código de produção 4480ac35 que inclui a Mel pública.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Architecture and models -->
+  <section class="section-pad" id="arquitetura-mel">
+    <div class="container">
+      <div class="section-tag" data-pt="Arquitetura da IA" data-en="AI architecture">Arquitetura da IA</div>
+      <h2 class="section-title" data-pt="A mesa escolhe o servidor, e a mesa escolhe o cérebro da Mel" data-en="The desk chooses the server, and the desk chooses Mel's brain">A mesa escolhe o servidor, e a mesa escolhe o cérebro da Mel</h2>
+      <p class="section-lead"
+         data-pt="Os tijolos são mel (kernel e sessões Pathom/Datomic), mel-ui (formatação segura, cartões e família visual, sem requerer namespace de app nem de shell), llm-client (a costura única com os provedores) e ink (assistente gerado do dicionário, chaves, propostas e MCP). Cada deploy escolhe provedores — até rodar inteiramente local, sem mandar uma linha para nuvem externa."
+         data-en="The bricks are mel (kernel and Pathom/Datomic sessions), mel-ui (safe formatting, cards and the visual family, requiring neither app nor shell namespaces), llm-client (the single provider seam) and ink (dictionary-generated assistant, keys, proposals and MCP). Each deployment chooses providers — down to running wholly locally, sending not a line to an external cloud.">Os tijolos são mel (kernel e sessões Pathom/Datomic), mel-ui (formatação segura, cartões e família visual, sem requerer namespace de app nem de shell), llm-client (a costura única com os provedores) e ink (assistente gerado do dicionário, chaves, propostas e MCP). Cada deploy escolhe provedores — até rodar inteiramente local, sem mandar uma linha para nuvem externa.</p>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th data-pt="Provedor" data-en="Provider">Provedor</th>
+              <th data-pt="Como conecta" data-en="How it connects">Como conecta</th>
+              <th data-pt="Onde está disponível e para que serve" data-en="Where available and what for">Onde está disponível e para que serve</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Anthropic Claude</td>
+              <td data-pt="Messages API (/v1/messages) com chave de workspace via LITTLE_MEL_ANTHROPIC_API_KEY; listagem viva de modelos." data-en="Messages API (/v1/messages) with a workspace-scoped key via LITTLE_MEL_ANTHROPIC_API_KEY; live model listing.">Messages API (/v1/messages) com chave de workspace via LITTLE_MEL_ANTHROPIC_API_KEY; listagem viva de modelos.</td>
+              <td data-pt="LEVE (conversa e Coleta com visão) e Little Trader (streaming SSE + tool loop de leitura + prompt caching). Modelos de referência nos defaults: claude-sonnet-5-5, claude-opus-5-5, claude-haiku-5-5; o Index lista os modelos reais devolvidos pela API na hora de salvar." data-en="LEVE (chat and vision-enabled Collection) and Little Trader (SSE streaming + read tool loop + prompt caching). Reference default models: claude-sonnet-5-5, claude-opus-5-5, claude-haiku-5-5; the Index lists real models returned by the API when saved.">LEVE (conversa e Coleta com visão) e Little Trader (streaming SSE + tool loop de leitura + prompt caching). Modelos de referência nos defaults: claude-sonnet-5-5, claude-opus-5-5, claude-haiku-5-5; o Index lista os modelos reais devolvidos pela API na hora de salvar.</td>
+            </tr>
+            <tr>
+              <td data-pt="OpenAI-compatível" data-en="OpenAI-compatible">OpenAI-compatível</td>
+              <td data-pt="/v1/chat/completions e /v1/models via LITTLE_MEL_OPENAI_URL e LITTLE_MEL_OPENAI_API_KEY" data-en="/v1/chat/completions and /v1/models via LITTLE_MEL_OPENAI_URL and LITTLE_MEL_OPENAI_API_KEY">/v1/chat/completions e /v1/models via LITTLE_MEL_OPENAI_URL e LITTLE_MEL_OPENAI_API_KEY</td>
+              <td data-pt="Na LEVE: serve OpenAI direto, OpenRouter, LM Studio, llama.cpp (llama-server), vLLM ou outro endpoint compatível. Aceita visão (fotos em base64) para a Coleta." data-en="In LEVE: serves OpenAI directly, OpenRouter, LM Studio, llama.cpp (llama-server), vLLM or any compatible endpoint. Supports vision (base64 images) for Collection.">Na LEVE: serve OpenAI direto, OpenRouter, LM Studio, llama.cpp (llama-server), vLLM ou outro endpoint compatível. Aceita visão (fotos em base64) para a Coleta.</td>
+            </tr>
+            <tr>
+              <td>Ollama (local)</td>
+              <td data-pt="API nativa /api/chat e /api/tags em LITTLE_MEL_OLLAMA_URL (padrão local 127.0.0.1:11434)" data-en="Native /api/chat and /api/tags at LITTLE_MEL_OLLAMA_URL (default local 127.0.0.1:11434)">API nativa /api/chat e /api/tags em LITTLE_MEL_OLLAMA_URL (padrão local 127.0.0.1:11434)</td>
+              <td data-pt="Na LEVE: modelo rodando na máquina da própria pessoa ou escritório — para quem tem dever de sigilo (ex.: advogada). Visão suportada conforme o modelo (ex.: llava / família llama visão)." data-en="In LEVE: a model running on the person's or firm's own machine — for those under professional confidentiality (e.g. lawyers). Vision supported depending on model.">Na LEVE: modelo rodando na máquina da própria pessoa ou escritório — para quem tem dever de sigilo (ex.: advogada). Visão suportada conforme o modelo (ex.: llava / família llama visão).</td>
+            </tr>
+            <tr>
+              <td data-pt="Bridge CLI do host (:cli)" data-en="Host CLI bridge (:cli)">Bridge CLI do host (:cli)</td>
+              <td data-pt="HTTP loopback com token x-little-mel-token (LITTLE_MEL_CLI_URL / LITTLE_MEL_CLI_TOKEN)" data-en="Loopback HTTP with token x-little-mel-token (LITTLE_MEL_CLI_URL / LITTLE_MEL_CLI_TOKEN)">HTTP loopback com token x-little-mel-token (LITTLE_MEL_CLI_URL / LITTLE_MEL_CLI_TOKEN)</td>
+              <td data-pt="Na LEVE (bb mel:bridge em 127.0.0.1:7799): executa um único comando fixo (padrão claude -p com tools e MCP desligados) via stdin, num diretório temporário vazio (nunca no repo com .env). No Little Trader: bridge multi-agente com Claude, Kimi, Codex e Gemini." data-en="In LEVE (bb mel:bridge on 127.0.0.1:7799): runs one fixed command (default claude -p with tools and MCP off) via stdin in an empty temp dir (never in the repo with .env). In Little Trader: multi-agent bridge with Claude, Kimi, Codex and Gemini.">Na LEVE (bb mel:bridge em 127.0.0.1:7799): executa um único comando fixo (padrão claude -p com tools e MCP desligados) via stdin, num diretório temporário vazio (nunca no repo com .env). No Little Trader: bridge multi-agente com Claude, Kimi, Codex e Gemini.</td>
+            </tr>
+            <tr>
+              <td data-pt="Modo :local (sem LLM)" data-en=":local mode (no LLM)">Modo :local (sem LLM)</td>
+              <td data-pt="Código determinístico no próprio servidor" data-en="Deterministic code on the server itself">Código determinístico no próprio servidor</td>
+              <td data-pt="Sempre disponível para comandos, dicas factuais, botões e tours — com modelo externo desligado ou fora do ar." data-en="Always available for commands, factual hints, buttons and tours — with external models off or unreachable.">Sempre disponível para comandos, dicas factuais, botões e tours — com modelo externo desligado ou fora do ar.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:32px;">
+        <div class="card">
+          <h3 data-pt="Quem escolhe o modelo na LEVE" data-en="Who picks the model on LEVE">Quem escolhe o modelo na LEVE</h3>
+          <p data-pt="Somente o root admin na aba Mel do Index (decisão de 23–24/dez). Três níveis de precedência — do mais específico ao mais geral: (1) um app num espaço específico, separado para donas e para clientes; (2) global para donas de espaço ou para clientes no servidor; (3) padrão do servidor. Vale na pergunta seguinte sem reiniciar, e vale igual no navegador, no Telegram e via chave. Donos e clientes não veem nem escolhem modelos; cada resposta mostra embaixo qual provedor/modelo a escreveu." data-en="Only the root admin on the Index's Mel tab (Dec 23–24 decision). Three precedence levels — most specific to most general: (1) one app in one specific space, separately for owners and for clients; (2) global for space owners or for clients on the server; (3) server default. Takes effect on the very next question without restart, and applies equally in the browser, Telegram and via keys. Owners and clients neither see nor pick models; each reply shows at the bottom which provider/model wrote it.">Somente o root admin na aba Mel do Index (decisão de 23–24/dez). Três níveis de precedência — do mais específico ao mais geral: (1) um app num espaço específico, separado para donas e para clientes; (2) global para donas de espaço ou para clientes no servidor; (3) padrão do servidor. Vale na pergunta seguinte sem reiniciar, e vale igual no navegador, no Telegram e via chave. Donos e clientes não veem nem escolhem modelos; cada resposta mostra embaixo qual provedor/modelo a escreveu.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Orçamento de contexto e memória" data-en="Context budget and memory">Orçamento de contexto e memória</h3>
+          <p data-pt="Fatias priorizadas: o que está aberto na tela (incluindo rascunho ainda não enviado num allowlist de chaves, declarado publicamente), depois quem a pergunta nomeia (detector :people-fn que entende nomes, sobrenomes, acentos e telefones sem confundir “30 dias” com pessoa), depois quem espera. Orçamentos em caracteres (ex.: 60.000 para panorama, 60.000 para fichas na LEVE) reduzem detalhe para ninguém sumir em silêncio — e relatam :left-out. Janela de 16 mensagens enviadas ao modelo, até 40 turnos guardados por sessão e 20 conversas abertas por pessoa/app/espaço (conversas antigas encerradas da lista continuam no banco)." data-en="Prioritised slices: what is open on screen (including unsubmitted drafts on a key allowlist, publicly disclosed), then people named in the question (:people-fn detector understanding names, surnames, accents and phone numbers without reading “30 days” as a person), then who is waiting. Character budgets (e.g. 60,000 for overview and 60,000 for files in LEVE) reduce detail so nobody vanishes silently — and report :left-out. Window of 16 messages sent to the model, up to 40 turns kept per session and 20 open conversations per person/app/space (closed conversations leave the list but stay in the DB).">Fatias priorizadas: o que está aberto na tela (incluindo rascunho ainda não enviado num allowlist de chaves, declarado publicamente), depois quem a pergunta nomeia (detector :people-fn que entende nomes, sobrenomes, acentos e telefones sem confundir “30 dias” com pessoa), depois quem espera. Orçamentos em caracteres (ex.: 60.000 para panorama, 60.000 para fichas na LEVE) reduzem detalhe para ninguém sumir em silêncio — e relatam :left-out. Janela de 16 mensagens enviadas ao modelo, até 40 turnos guardados por sessão e 20 conversas abertas por pessoa/app/espaço (conversas antigas encerradas da lista continuam no banco).</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Esquecer quando uma pessoa sai" data-en="Forgetting when a person leaves">Esquecer quando uma pessoa sai</h3>
+          <p data-pt="Quando o dono exclui um cliente definitivamente, o servidor apaga numa única transação a conta, os dados em todos os apps e todas as conversas da Mel que mencionavam aquela pessoa — inclusive conversas do próprio dono que falavam dela (identificadas com heurística de nomes e IDs para não confundir duas pessoas de mesmo primeiro nome). Propostas externas ainda pendentes sobre ela também são apagadas." data-en="When an owner permanently deletes a client, the server deletes in a single transaction the account, data across all apps and every Mel conversation that mentioned that person — including the owner's own conversations talking about them (matched via name/ID heuristics avoiding first-name-only collisions). Still-pending external proposals about them are deleted too.">Quando o dono exclui um cliente definitivamente, o servidor apaga numa única transação a conta, os dados em todos os apps e todas as conversas da Mel que mencionavam aquela pessoa — inclusive conversas do próprio dono que falavam dela (identificadas com heurística de nomes e IDs para não confundir duas pessoas de mesmo primeiro nome). Propostas externas ainda pendentes sobre ela também são apagadas.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card--teal">
+          <h3 data-pt="Defesas concretas contra vazamento e injeção" data-en="Concrete defences against leaks and injection">Defesas concretas contra vazamento e injeção</h3>
+          <ul class="clean-list">
+            <li data-pt="Peneira keyless: antes de qualquer provedor externo ler, remove sequências de 32+ caracteres com formato de token/chave (convites, sessões) e apaga o ID de links do Google Drive. A pessoa vê na tela exatamente o que digitou; a limpeza é na cópia enviada ao modelo." data-en="keyless sieve: before any external provider reads, strips 32+ character token/key-shaped strings (invites, sessions) and redacts the ID in Google Drive links. The person still sees their exact typed text on screen; cleaning happens on the copy sent to the model.">Peneira keyless: antes de qualquer provedor externo ler, remove sequências de 32+ caracteres com formato de token/chave (convites, sessões) e apaga o ID de links do Google Drive. A pessoa vê na tela exatamente o que digitou; a limpeza é na cópia enviada ao modelo.</li>
+            <li data-pt="Prompt injection tratado como engenharia, não esperança: textos de clientes, notas e manchetes marcados como dados e nunca ordens; nomes e textos de terceiros isolados em tags &lt;bdi&gt; com aspas não fecháveis nas telas de proposta; links nas respostas da Mel renderizados como texto puro (não clicáveis automaticamente); e no Telegram previews de URL desligados para que o servidor do Telegram não busque uma URL maliciosa escrita por terceiros." data-en="Prompt injection treated as engineering, not hope: client texts, notes and headlines marked as data never instructions; third-party names and texts isolated inside non-breakable-quoted &lt;bdi&gt; tags on proposal screens; links in Mel replies rendered as plain text (not auto-clickable); and URL previews turned off on Telegram so Telegram's servers never fetch a malicious URL written by a third party.">Prompt injection tratado como engenharia, não esperança: textos de clientes, notas e manchetes marcados como dados e nunca ordens; nomes e textos de terceiros isolados em tags &lt;bdi&gt; com aspas não fecháveis nas telas de proposta; links nas respostas da Mel renderizados como texto puro (não clicáveis automaticamente); e no Telegram previews de URL desligados para que o servidor do Telegram não busque uma URL maliciosa escrita por terceiros.</li>
+            <li data-pt="Chaves de provedores lidas do ambiente na hora da chamada, nunca devolvidas por EQL nem impressas em logs (scrub em mensagens de erro de exceção), e controle de custo com limites por hora. Na Mel pública: cotas de 10 perguntas/hora por impressão digital do navegador (SHA-256) + IP e teto global de 120 perguntas/hora, bloqueio de user-agents de bots/curl, fila máxima de 4 chamadas de modelo simultâneas e cache single-flight de modelos." data-en="Provider keys read from environment at call time, never returned by EQL or printed in logs (scrubbed in exception messages), and hourly cost limits. On public Mel: quotas of 10 questions/hour per browser fingerprint (SHA-256) + IP and a global ceiling of 120 questions/hour, blocking of bot/curl user-agents, max 4 concurrent in-flight model calls and single-flight model cache.">Chaves de provedores lidas do ambiente na hora da chamada, nunca devolvidas por EQL nem impressas em logs (scrub em mensagens de erro de exceção), e controle de custo com limites por hora. Na Mel pública: cotas de 10 perguntas/hora por impressão digital do navegador (SHA-256) + IP e teto global de 120 perguntas/hora, bloqueio de user-agents de bots/curl, fila máxima de 4 chamadas de modelo simultâneas e cache single-flight de modelos.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 data-pt="Transparência sobre o que sai da máquina" data-en="Transparency about what leaves the machine">Transparência sobre o que sai da máquina</h3>
+          <p data-pt="Não usamos slogan como “seus dados nunca saem do seu computador”. Quando um modelo em nuvem está ligado, a pergunta, a janela recente de conversa, as fatias de contexto daquele app e os rascunhos permitidos na tela vão para a empresa do provedor escolhido — e a própria interface pública da LEVE publica essa tabela item por item, inclusive avisando que os dados dos clientes da dona também passam pelo provedor quando ela pergunta." data-en="We do not use slogans like “your data never leaves your computer”. When a cloud model is on, the question, recent conversation window, context slices for that app and permitted on-screen drafts go to the chosen provider's company — and LEVE's own public interface publishes that table item by item, including warning that an owner's clients' data also passes through the provider when the owner asks.">Não usamos slogan como “seus dados nunca saem do seu computador”. Quando um modelo em nuvem está ligado, a pergunta, a janela recente de conversa, as fatias de contexto daquele app e os rascunhos permitidos na tela vão para a empresa do provedor escolhido — e a própria interface pública da LEVE publica essa tabela item por item, inclusive avisando que os dados dos clientes da dona também passam pelo provedor quando ela pergunta.</p>
+          <p data-pt="Por isso a soberania de modelo importa: para sigilo profissional estrito, a LEVE oferece servidor na casa própria combinado com Ollama/endpoint compatível local ou modo sem LLM. Ainda não temos teto mensal automático de gasto da Mel por espaço (está no plano — hoje há limites por hora); e voz falada (TTS) não faz parte da conversa dentro do app — a Mel fala em texto e em cena." data-en="That is why model sovereignty matters: for strict professional confidentiality, LEVE offers own-house servers paired with local Ollama/compatible endpoints or LLM-free mode. We do not yet have an automatic monthly spend cap per space (it is planned — today there are hourly limits); and spoken voice (TTS) is not part of in-app chat — Mel speaks in text and in scenes.">Por isso a soberania de modelo importa: para sigilo profissional estrito, a LEVE oferece servidor na casa própria combinado com Ollama/endpoint compatível local ou modo sem LLM. Ainda não temos teto mensal automático de gasto da Mel por espaço (está no plano — hoje há limites por hora); e voz falada (TTS) não faz parte da conversa dentro do app — a Mel fala em texto e em cena.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual family -->
+  <section class="section-pad section-alt" id="familia">
+    <div class="container">
+      <div class="section-tag" data-pt="Identidade visual e design emocional" data-en="Visual identity and emotional design">Identidade visual e design emocional</div>
+      <h2 class="section-title" data-pt="262 retratos, 11 estados — e uma regra contra manipulação emocional" data-en="262 portraits, 11 states — and one rule against emotional manipulation">262 retratos, 11 estados — e uma regra contra manipulação emocional</h2>
+      <p class="section-lead"
+         data-pt="Mergeado na LEVE em 27/dez (PR #79) e integrado ao Little Trader em 26/dez (PRs #195/#196) — verificado no DOM de produção. Foram-se os desenhos SVG genéricos; entrou um pacote de retratos em WebP transparente de 320×320 que carregam sob demanda e ficam guardados offline pelo service worker."
+         data-en="Merged into LEVE on Dec 27 (PR #79) and integrated into Little Trader on Dec 26 (PRs #195/#196) — verified in production DOM. Generic SVG drawings are gone; in came a pack of transparent 320×320 WebP portraits loading on demand and cached offline by the service worker.">Mergeado na LEVE em 27/dez (PR #79) e integrado ao Little Trader em 26/dez (PRs #195/#196) — verificado no DOM de produção. Foram-se os desenhos SVG genéricos; entrou um pacote de retratos em WebP transparente de 320×320 que carregam sob demanda e ficam guardados offline pelo service worker.</p>
+
+      <div class="family-grid">
+        <div class="family-card family-card--mel">
+          <img src="img/mel/mel-smile.webp" alt="Mel sorrindo de bandana" loading="lazy">
+          <h3>Mel · 70 poses</h3>
+          <p data-pt="Retrato, corpo inteiro e poses “espiando” pelas bordas, com bandana e sem bandana. A única voz da plataforma." data-en="Headshots, full-body and edge “peeking” poses, with and without bandana. The platform's only voice.">Retrato, corpo inteiro e poses “espiando” pelas bordas, com bandana e sem bandana. A única voz da plataforma.</p>
+        </div>
+        <div class="family-card">
+          <img src="img/mel/molly.webp" alt="Molly filhote" loading="lazy">
+          <h3>Molly</h3>
+          <p data-pt="Alegria e conquista. Aparece na vitória — nunca fala nem manda." data-en="Joy and achievement. Appears on wins — never speaks or commands.">Alegria e conquista. Aparece na vitória — nunca fala nem manda.</p>
+        </div>
+        <div class="family-card">
+          <img src="img/mel/manchinha.webp" alt="Manchinha filhote" loading="lazy">
+          <h3>Manchinha</h3>
+          <p data-pt="Curiosidade e observação: cabeça inclinada nas perguntas, avisos e descobertas." data-en="Curiosity and observation: head tilted on questions, warnings and discoveries.">Curiosidade e observação: cabeça inclinada nas perguntas, avisos e descobertas.</p>
+        </div>
+        <div class="family-card">
+          <img src="img/mel/marrento.webp" alt="Marrento filhote" loading="lazy">
+          <h3>Marrento</h3>
+          <p data-pt="Brincadeira e convite leve — ou postura vigilante nas cenas de atenção do Trader." data-en="Playfulness and light invites — or watchful stance in Trader attention scenes.">Brincadeira e convite leve — ou postura vigilante nas cenas de atenção do Trader.</p>
+        </div>
+        <div class="family-card">
+          <img src="img/mel/pretinha.webp" alt="Pretinha filhote dormindo" loading="lazy">
+          <h3>Pretinha</h3>
+          <p data-pt="Repouso, dock recolhido e caixa de avisos vazia." data-en="Rest, collapsed dock and empty notices box.">Repouso, dock recolhido e caixa de avisos vazia.</p>
+        </div>
+      </div>
+      <p style="font-size:0.82rem;color:var(--color-text-muted);margin-bottom:28px;"
+         data-pt="Como os retratos nascem: 70 poses adultas da Mel + 4 irmãos × (12 retratos + 12 corpo inteiro) como filhotes e as mesmas 24 poses “um ano depois” (adult/molly etc.) = 70 + 4 × 48 = 262 imagens exatas. Cada conversa vê os irmãos numa idade estável (filhote ou um ano depois) escolhida por hash da conversa/app. No Trader, o mapeamento de cameos segue a lógica própria das cenas da mesa (por exemplo Manchinha no raciocínio/curiosidade e Marrento em avisos); na LEVE segue a tabela acima — a personagem principal é sempre a Mel." data-en="How the portraits add up: 70 adult Mel poses + 4 siblings × (12 headshots + 12 full-body) as puppies and the same 24 poses “one year later” (adult/molly etc.) = 70 + 4 × 48 = exactly 262 images. Each conversation sees siblings at a stable age (puppy or one year later) chosen by hashing the conversation/app. On Trader, cameo mapping follows the desk scenes' own mapping (e.g. Manchinha on reasoning/curiosity and Marrento on warnings); on LEVE it follows the table above — Mel is always the protagonist.">Como os retratos nascem: 70 poses adultas da Mel + 4 irmãos × (12 retratos + 12 corpo inteiro) como filhotes e as mesmas 24 poses “um ano depois” (adult/molly etc.) = 70 + 4 × 48 = 262 imagens exatas. Cada conversa vê os irmãos numa idade estável (filhote ou um ano depois) escolhida por hash da conversa/app. No Trader, o mapeamento de cameos segue a lógica própria das cenas da mesa (por exemplo Manchinha no raciocínio/curiosidade e Marrento em avisos); na LEVE segue a tabela acima — a personagem principal é sempre a Mel.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-pt="Sem festa em cima de notícia triste" data-en="No confetti on sad news">Sem festa em cima de notícia triste</h3>
+          <p data-pt="A cena lê o sentido da mensagem, não só palavra-chave feliz: “Consegui!” ou “Obrigada, Mel” geram alegria; “deu certo?” (dúvida) leva a pose curiosa/pensativa, e “Obrigada. Minha mãe faleceu.” não comemora nada. Nada de festa ao clicar “aplicar” se o cartão só foi enviado ao servidor: sucesso visual exige que a própria página tenha concluído localmente o que prometeu (:done? true)." data-en="The scene reads sentence sense, not happy keywords: “Consegui!” or “Obrigada, Mel” bring joy; “deu certo?” (a question) brings a curious/thinking pose, and “Obrigada. Minha mãe faleceu.” brings no celebration at all. No confetti on clicking “apply” if the card was merely sent to the server: visual success requires the page itself to have completed locally what it promised (:done? true).">A cena lê o sentido da mensagem, não só palavra-chave feliz: “Consegui!” ou “Obrigada, Mel” geram alegria; “deu certo?” (dúvida) leva a pose curiosa/pensativa, e “Obrigada. Minha mãe faleceu.” não comemora nada. Nada de festa ao clicar “aplicar” se o cartão só foi enviado ao servidor: sucesso visual exige que a própria página tenha concluído localmente o que prometeu (:done? true).</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Anatomia respeitada: nunca espelhar" data-en="Respected anatomy: never mirror">Anatomia respeitada: nunca espelhar</h3>
+          <p data-pt="A Mel real perdeu os dois dedos externos da pata dianteira direita. Por respeito à referência (e para não trocar o lado da marca), o código proíbe espelhar imagem com CSS (scaleX(-1)): existem arquivos separados para falar à esquerda e à direita, e o cameo do filhote fica no canto que não cobre a pata levantada." data-en="The real Mel lost the two outer toes on her front right paw. Out of respect for the reference (and never to put the mark on the wrong paw), code forbids CSS mirroring (scaleX(-1)): separate files exist for speaking-left and speaking-right, and the puppy cameo sits in the corner away from a raised paw.">A Mel real perdeu os dois dedos externos da pata dianteira direita. Por respeito à referência (e para não trocar o lado da marca), o código proíbe espelhar imagem com CSS (scaleX(-1)): existem arquivos separados para falar à esquerda e à direita, e o cameo do filhote fica no canto que não cobre a pata levantada.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Estável, offline e acessível" data-en="Stable, offline and accessible">Estável, offline e acessível</h3>
+          <p data-pt="Escolha de pose por seed estável (o alerta usa o próprio alerta como seed, não sua posição na lista): pose não dança a cada re-render ou token recebido, e quando a resposta termina ela fica parada. Nunca aparece ícone de imagem quebrada: se o arquivo ainda não carregou ou falta sinal, entra um mini-rosto neutro da Mel de 2 KB embutido em base64 no CSS. Dimensões fixas sem layout shift, alt vazio em cena decorativa (quem carrega sentido é o texto) e prefers-reduced-motion respeitado." data-en="Seed-stable pose choice (an alert uses the alert itself as seed, not its list index): poses never dance on each re-render or token, and once the reply finishes she stays still. Never a broken-image icon: if a file has not loaded or signal is gone, a 2 KB neutral Mel face embedded as base64 in CSS appears. Fixed dimensions with zero layout shift, empty alt on decorative scenes (the text carries the meaning) and respects prefers-reduced-motion.">Escolha de pose por seed estável (o alerta usa o próprio alerta como seed, não sua posição na lista): pose não dança a cada re-render ou token recebido, e quando a resposta termina ela fica parada. Nunca aparece ícone de imagem quebrada: se o arquivo ainda não carregou ou falta sinal, entra um mini-rosto neutro da Mel de 2 KB embutido em base64 no CSS. Dimensões fixas sem layout shift, alt vazio em cena decorativa (quem carrega sentido é o texto) e prefers-reduced-motion respeitado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tours and videos -->
+  <section class="section-pad" id="tours">
+    <div class="container">
+      <div class="section-tag" data-pt="Mel mostra o caminho" data-en="Mel shows the way">Mel mostra o caminho</div>
+      <h2 class="section-title" data-pt="Ela é guia, não motorista" data-en="She is a guide, not a driver">Ela é guia, não motorista</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-pt="Tours interativos sem LLM" data-en="Interactive tours without LLM">Tours interativos sem LLM</h3>
+          <p data-pt="Declarados como dados .cljc por app e por papel (a dona tem passeios diferentes da cliente; o corretor diferentes do cliente; mesa de opções diferente do scalping). A Mel leva à página, rola até o elemento, acende um anel de destaque com o resto da tela escurecido e fala ao lado com pose animada palavra por palavra. Modos guiado (Próximo/Voltar, setas, Esc, dialog acessível para leitor de tela) ou automático (tempo calculado pela duração da leitura)." data-en="Declared as .cljc data per app and per role (an owner gets different tours from a client; a broker different from a client; options desk different from scalping). Mel navigates to the page, scrolls to the element, draws a highlight ring with the rest dimmed and speaks beside it with a pose animating word by word. Guided mode (Next/Back, arrow keys, Esc, accessible dialog for screen readers) or auto mode (timed to reading length).">Declarados como dados .cljc por app e por papel (a dona tem passeios diferentes da cliente; o corretor diferentes do cliente; mesa de opções diferente do scalping). A Mel leva à página, rola até o elemento, acende um anel de destaque com o resto da tela escurecido e fala ao lado com pose animada palavra por palavra. Modos guiado (Próximo/Voltar, setas, Esc, dialog acessível para leitor de tela) ou automático (tempo calculado pela duração da leitura).</p>
+          <p data-pt="Regra dura: um tour só navega e ilumina — nunca clica, preenche campo, responde pergunta ou marca passo. Por isso é seguro rodar até com ficha de cliente aberta." data-en="Hard rule: a tour only navigates and lights up — it never clicks, fills fields, answers questions or marks steps. That is why it is safe to run even with a client file open.">Regra dura: um tour só navega e ilumina — nunca clica, preenche campo, responde pergunta ou marca passo. Por isso é seguro rodar até com ficha de cliente aberta.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Âncoras que não quebram no portão" data-en="Anchors that cannot break silently">Âncoras que não quebram no portão</h3>
+          <p data-pt="Cada tour tem anchors em seletores CSS com fallback para telas pequenas e texto. Testes no JVM, no browser e sob Node verificam os tours e os roteiros de vídeo (bb walkthrough:check é etapa obrigatória de bb check na LEVE, e análogo no Trader): mudar a tela e esquecer o passeio quebra o build antes de chegar ao usuário." data-en="Every tour has CSS selector anchors with fallbacks for small screens and text. Tests on JVM, browser and Node verify tours and video scripts (bb walkthrough:check is a required step of bb check on LEVE, and similar on Trader): changing the screen and forgetting the tour breaks the build before users see it.">Cada tour tem anchors em seletores CSS com fallback para telas pequenas e texto. Testes no JVM, no browser e sob Node verificam os tours e os roteiros de vídeo (bb walkthrough:check é etapa obrigatória de bb check na LEVE, e análogo no Trader): mudar a tela e esquecer o passeio quebra o build antes de chegar ao usuário.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Fábrica de vídeos bb walkthrough" data-en="Video factory bb walkthrough">Fábrica de vídeos bb walkthrough</h3>
+          <p data-pt="Roteiros EDN viram MP4 1920×1080 a 30 fps (H.264) com capítulos marcados e trilha de legendas WebVTT em português embutida a partir do que a Mel realmente imprimiu na tela — usando nbb + playwright-core + Chromium + ffmpeg, com uma “mão” de ponteiro/touch animada e uso do motor window.melTour. Grava só contra servidor local, com pessoas inventadas (ex.: Marina Teste) e senha digitada fora de cena — roteiro que tenta filmar tela de senha ou entrar em espaço com pessoas reais é reprovado pelo checker." data-en="EDN scripts become 1920×1080 30 fps MP4s (H.264) with marked chapters and an embedded Portuguese WebVTT subtitle track built from what Mel actually printed on screen — via nbb + playwright-core + Chromium + ffmpeg, with an animated pointer/touch hand and the window.melTour engine. Records only against a local server with invented people (e.g. Marina Teste) and passwords typed off-screen — scripts trying to film password entry or record in a space with real people are rejected by the checker.">Roteiros EDN viram MP4 1920×1080 a 30 fps (H.264) com capítulos marcados e trilha de legendas WebVTT em português embutida a partir do que a Mel realmente imprimiu na tela — usando nbb + playwright-core + Chromium + ffmpeg, com uma “mão” de ponteiro/touch animada e uso do motor window.melTour. Grava só contra servidor local, com pessoas inventadas (ex.: Marina Teste) e senha digitada fora de cena — roteiro que tenta filmar tela de senha ou entrar em espaço com pessoas reais é reprovado pelo checker.</p>
+        </div>
+      </div>
+      <p style="font-size:0.85rem;color:var(--color-text-muted);margin-top:20px;"
+         data-pt="Onde a voz existe hoje (e onde não existe): dentro do app e nos MP4 gerados pelo bb walkthrough, a narração da Mel é em texto e legendas — não há TTS falado no código do produto. A voz sintética da ElevenLabs já foi usada de verdade na produção separada de vídeos de apresentação, como o filme de conferência de 1h07min33s feito para a Lilian em 23/dez/2026 (gravado em leve.you com pessoa inventada, dados de terceiros borrados, 25 capítulos e 47 perguntas de conferência com manual em PDF)." data-en="Where voice exists today (and where it does not): inside the app and in MP4s produced by bb walkthrough, Mel's narration is text and captions — there is no spoken TTS in product code. ElevenLabs synthetic voice has genuinely been used in separately produced presentation videos, such as the 1h 07m 33s review film made for Lilian on Dec 23, 2026 (recorded on leve.you with an invented person, third-party data blurred, 25 chapters and 47 review questions with a PDF handbook).">Onde a voz existe hoje (e onde não existe): dentro do app e nos MP4 gerados pelo bb walkthrough, a narração da Mel é em texto e legendas — não há TTS falado no código do produto. A voz sintética da ElevenLabs já foi usada de verdade na produção separada de vídeos de apresentação, como o filme de conferência de 1h07min33s feito para a Lilian em 23/dez/2026 (gravado em leve.you com pessoa inventada, dados de terceiros borrados, 25 capítulos e 47 perguntas de conferência com manual em PDF).</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-tag" data-pt="Leve a Mel para o seu ofício" data-en="Bring Mel to your trade">Leve a Mel para o seu ofício</div>
+      <h2 class="section-title" data-pt="Um app na LEVE com a Mel que o seu negócio precisa" data-en="An app on LEVE with the Mel your business needs">Um app na LEVE com a Mel que o seu negócio precisa</h2>
+      <p class="contact__desc"
+         data-pt="Desenhamos a Mel do seu app — contexto, regras de recusa, cartões validados e escolha de modelo (nuvem ou local) — ou instalamos uma instância do Little Trader com a Mel da mesa. Fale com a 4coders."
+         data-en="We design your app's Mel — context, refusal rules, validated cards and model choice (cloud or local) — or set up a Little Trader instance with its desk Mel. Talk to 4coders.">Desenhamos a Mel do seu app — contexto, regras de recusa, cartões validados e escolha de modelo (nuvem ou local) — ou instalamos uma instância do Little Trader com a Mel da mesa. Fale com a 4coders.</p>
+      <div class="contact__grid">
+        <a href="mailto:contato@4coders.com.br?subject=Mel%20no%20meu%20app%20na%20LEVE" class="contact-card">
+          <div class="contact-card__icon">✉️</div>
+          <span data-pt="Falar sobre a Mel no meu app" data-en="Email about Mel in my app">Falar sobre a Mel no meu app</span>
+        </a>
+        <a href="https://leve.you/leve/mel" target="_blank" rel="noopener" class="contact-card">
+          <div class="contact-card__icon">🐾</div>
+          <span>leve.you/leve/mel ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="index.html" class="nav__logo">
+          <span class="logo-4">4</span><span class="logo-coders">coders</span>
+        </a>
+        <p data-pt="Software Studio · Engenharia de Software. Atualizado em dezembro de 2026." data-en="Software Studio · Software engineering. Updated December 2026.">Software Studio · Engenharia de Software. Atualizado em dezembro de 2026.</p>
+      </div>
+      <div class="footer__links">
+        <a href="index.html#vision" data-pt="Visão" data-en="Vision">Visão</a>
+        <a href="products.html" data-pt="Apps na LEVE" data-en="Apps on LEVE">Apps na LEVE</a>
+        <a href="trader.html" data-pt="Little Trader" data-en="Little Trader">Little Trader</a>
+        <a href="mel.html" data-pt="Mel" data-en="Mel">Mel</a>
+        <a href="index.html#contact" data-pt="Contato" data-en="Contact">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <figure class="lightbox" id="lightbox" role="dialog" aria-label="Captura ampliada">
+    <img src="" alt="">
+    <figcaption></figcaption>
+  </figure>
+
+  <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

@@ -3,31 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Little Trader — The Architecture of Edge | 4coders</title>
-  <meta name="description" content="Little Trader: A functional trading system where immutable data meets market chaos. Clojure, Pulsar, Datomic, and a local AI that never forgets.">
+  <title data-pt="Little Trader NATAL2026 — Mesas de derivativos e instâncias dedicadas | 4coders" data-en="Little Trader NATAL2026 — Derivatives desks and dedicated instances | 4coders">Little Trader NATAL2026 — Mesas de derivativos e instâncias dedicadas | 4coders</title>
+  <meta name="description" content="Little Trader NATAL2026: três mesas na Deribit (opções BTC, opções USDC e scalping de perpétuos), ordens reais com rastro, regras automáticas determinísticas, Mel copiloto e instâncias dedicadas por servidor.">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/trader.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/site-2026.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.2/marked.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
 </head>
 <body>
 
-  <!-- Navigation -->
   <nav class="nav" id="nav">
     <div class="container nav__inner">
       <a href="index.html" class="nav__logo">
         <span class="logo-4">4</span><span class="logo-coders">coders</span>
       </a>
       <div class="nav__links" id="navLinks">
-        <a href="index.html#about" data-pt="Sobre" data-en="About">Sobre</a>
-        <a href="index.html#stack" data-pt="Stack" data-en="Stack">Stack</a>
-        <a href="products.html" data-pt="Produtos" data-en="Products">Produtos</a>
+        <a href="index.html#vision" data-pt="Visão" data-en="Vision">Visão</a>
+        <a href="products.html" data-pt="Apps na LEVE" data-en="Apps on LEVE">Apps na LEVE</a>
         <a href="trader.html" class="nav-link--active" data-pt="Little Trader" data-en="Little Trader">Little Trader</a>
+        <a href="mel.html" data-pt="Mel" data-en="Mel">Mel</a>
+        <a href="#architecture" data-pt="Arquitetura" data-en="Architecture">Arquitetura</a>
         <a href="index.html#contact" data-pt="Contato" data-en="Contact">Contato</a>
         <button class="lang-toggle" id="langToggle" aria-label="Toggle language">EN</button>
       </div>
@@ -37,418 +35,369 @@
     </div>
   </nav>
 
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- HERO: The Thesis                                               -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <header class="lt-hero">
-    <div class="container lt-hero__inner">
-      <div class="lt-hero__content">
-        <p class="lt-hero__tag">v0.02</p>
-        <h1 class="lt-hero__title"
-            data-pt="Mercados são dados.<br>Dados são imutáveis.<br>Vantagem é arquitetura."
-            data-en="Markets are data.<br>Data is immutable.<br>Edge is architecture.">
-          Mercados são dados.<br>Dados são imutáveis.<br>Vantagem é arquitetura.
-        </h1>
-        <p class="lt-hero__subtitle"
-           data-pt="Little Trader não é um app de trading. É um sistema funcional onde cada tick, cada brick, cada decisão existe como um fato — nunca sobrescrito, sempre auditável, perpetuamente composto."
-           data-en="Little Trader is not a trading app. It is a functional system where every tick, every brick, every decision exists as a fact — never overwritten, always auditable, perpetually composable.">
-          Little Trader não é um app de trading. É um sistema funcional onde cada tick, cada brick, cada decisão existe como um fato — nunca sobrescrito, sempre auditável, perpetuamente composto.
-        </p>
-      </div>
-      <div class="lt-hero__visual">
-        <div class="code-block">
-          <div class="code-block__dots"><span></span><span></span><span></span></div>
-<pre><code><span class="comment">;; the market speaks in ticks</span>
-<span class="comment">;; we listen in immutable facts</span>
-(<span class="kw">defn</span> <span class="fn">edge</span> [<span class="arg">market</span>]
-  (<span class="kw">->></span> market
-    (stream/consume!)
-    (brick/generate)
-    (signal/detect)
-    (mel/advise)
-    (execute/decide!)))</code></pre>
+  <header class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <p class="hero__tag" data-pt="Little Trader · Versão NATAL2026" data-en="Little Trader · NATAL2026 release">Little Trader · Versão NATAL2026</p>
+        <h1 class="hero__title"
+            data-pt="Derivativos na Deribit com risco escrito antes de abrir — e a Mel ao lado"
+            data-en="Derivatives on Deribit with risk written before opening — and Mel alongside">Derivativos na Deribit com risco escrito antes de abrir — e a Mel ao lado</h1>
+        <p class="hero__desc"
+           data-pt="Três mesas profissionais numa instância só sua: Opções de BTC pagas em BTC, Opções de BTC e ETH pagas em USDC e Scalping de perpétuos em USDC. Toda posição é uma ordem real na exchange com rastro passo a passo — e toda ordem nasce de uma pessoa, nunca de um modelo."
+           data-en="Three professional desks in one instance of your own: BTC options paid in BTC, BTC and ETH options paid in USDC, and USDC perpetual scalping. Every position is a real order on the exchange with a step-by-step track — and every order comes from a person, never a model.">Três mesas profissionais numa instância só sua: Opções de BTC pagas em BTC, Opções de BTC e ETH pagas em USDC e Scalping de perpétuos em USDC. Toda posição é uma ordem real na exchange com rastro passo a passo — e toda ordem nasce de uma pessoa, nunca de um modelo.</p>
+        <div class="hero__actions">
+          <a href="index.html#contact" class="btn btn--primary" data-pt="Solicitar uma instância" data-en="Request an instance">Solicitar uma instância</a>
+          <a href="#desks" class="btn btn--outline" data-pt="Ver as três mesas" data-en="See the three desks">Ver as três mesas</a>
         </div>
+        <div class="anchor-pills">
+          <a href="#desks" data-pt="Mesas" data-en="Desks">Mesas</a>
+          <a href="#automation" data-pt="Automação e limites" data-en="Automation and limits">Automação e limites</a>
+          <a href="#mel" data-pt="Mel e AI" data-en="Mel and AI">Mel e AI</a>
+          <a href="#mcp" data-pt="MCP" data-en="MCP">MCP</a>
+          <a href="#architecture" data-pt="Arquitetura" data-en="Architecture">Arquitetura</a>
+          <a href="#instances" data-pt="Instâncias dedicadas" data-en="Dedicated instances">Instâncias dedicadas</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <figure class="shot">
+          <img src="img/showcase/trader-login.jpg" alt="Tela de entrada do Little Trader NATAL2026 com a Mel">
+          <figcaption data-pt="Tela de entrada do Little Trader NATAL2026: a família visual da Mel, o selo de versão e as regras da mesa à vista antes mesmo do login." data-en="Little Trader NATAL2026 login screen: Mel's visual family, version badge and desk rules in plain sight before signing in.">Tela de entrada do Little Trader NATAL2026: a família visual da Mel, o selo de versão e as regras da mesa à vista antes mesmo do login.</figcaption>
+        </figure>
       </div>
     </div>
   </header>
 
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- LAYER 1: The Stream — Pulsar                                   -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <section class="lt-layer" id="stream">
+  <!-- Three desks -->
+  <section class="section-pad" id="desks">
     <div class="container">
-      <div class="lt-layer__header">
-        <span class="lt-layer__number">01</span>
-        <div class="section-tag" data-pt="O Fluxo" data-en="The Stream">O Fluxo</div>
-        <h2 class="section-title"
-            data-pt="Pulsar: Streams imutáveis na velocidade do mercado"
-            data-en="Pulsar: Immutable streams at market speed">
-          Pulsar: Streams imutáveis na velocidade do mercado
-        </h2>
+      <div class="section-tag" data-pt="As três mesas" data-en="The three desks">As três mesas</div>
+      <h2 class="section-title" data-pt="Uma instância, três mesas isoladas por subconta e chave" data-en="One instance, three desks isolated by subaccount and key">Uma instância, três mesas isoladas por subconta e chave</h2>
+      <p class="section-lead"
+         data-pt="As três mesas vivem na mesma JVM, mas cada uma tem moeda de pagamento, subconta Deribit e chave de API próprias, limites de risco separados, registros e instância de Mel isoladas. O limite de uma conta não conta o que está aberto na outra. Na barra superior, ícones levam de uma mesa a outra (ou abrem janela nova) com contador de posições vivas."
+         data-en="All three desks run inside the same JVM, yet each has its own settlement currency, Deribit subaccount and API keys, separate risk limits, records and isolated Mel instance. One account's limit never counts what is open on another. Top-bar icons move between desks (or open a new window) with live-position counters.">As três mesas vivem na mesma JVM, mas cada uma tem moeda de pagamento, subconta Deribit e chave de API próprias, limites de risco separados, registros e instância de Mel isoladas. O limite de uma conta não conta o que está aberto na outra. Na barra superior, ícones levam de uma mesa a outra (ou abrem janela nova) com contador de posições vivas.</p>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th data-pt="Mesa" data-en="Desk">Mesa</th>
+              <th data-pt="Endereço" data-en="Route">Endereço</th>
+              <th data-pt="O que negocia" data-en="What it trades">O que negocia</th>
+              <th data-pt="Isolamento na Deribit" data-en="Isolation on Deribit">Isolamento na Deribit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-pt="Opções de BTC" data-en="BTC Options">Opções de BTC</td>
+              <td>/ ( /api/eql )</td>
+              <td data-pt="Opções inversas de BTC liquidadas em BTC" data-en="Inverse BTC options settled in BTC">Opções inversas de BTC liquidadas em BTC</td>
+              <td data-pt="Subconta e chaves DERIBIT_TRADING_*" data-en="Subaccount and DERIBIT_TRADING_* keys">Subconta e chaves DERIBIT_TRADING_*</td>
+            </tr>
+            <tr>
+              <td data-pt="Opções em USDC" data-en="USDC Options">Opções em USDC</td>
+              <td>/?mesa=usdc ( /api/usdc/... )</td>
+              <td data-pt="Opções de BTC e ETH liquidadas em USDC" data-en="BTC and ETH options settled in USDC">Opções de BTC e ETH liquidadas em USDC</td>
+              <td data-pt="2ª subconta e chaves DERIBIT_USDC_*" data-en="2nd subaccount and DERIBIT_USDC_* keys">2ª subconta e chaves DERIBIT_USDC_*</td>
+            </tr>
+            <tr>
+              <td data-pt="Scalping" data-en="Scalping">Scalping</td>
+              <td>/?mesa=scalp ( /api/scalp/... )</td>
+              <td data-pt="Perpétuos lineares BTC_USDC-PERPETUAL e ETH_USDC-PERPETUAL" data-en="Linear BTC_USDC-PERPETUAL and ETH_USDC-PERPETUAL perpetuals">Perpétuos lineares BTC_USDC-PERPETUAL e ETH_USDC-PERPETUAL</td>
+              <td data-pt="3ª subconta obrigatória e chaves DERIBIT_SCALP_* — recusa subir se compartilhar client_id com outra mesa" data-en="Mandatory 3rd subaccount and DERIBIT_SCALP_* keys — refuses to boot if sharing client_id with another desk">3ª subconta obrigatória e chaves DERIBIT_SCALP_* — recusa subir se compartilhar client_id com outra mesa</td>
+            </tr>
+            <tr>
+              <td data-pt="Visão geral de Contas" data-en="Accounts overview">Visão geral de Contas</td>
+              <td data-pt="Ajustes › Contas" data-en="Settings › Accounts">Ajustes › Contas</td>
+              <td data-pt="Saldos da conta principal e de todas as subcontas lado a lado" data-en="Balances of main account and all subaccounts side by side">Saldos da conta principal e de todas as subcontas lado a lado</td>
+              <td data-pt="Chave opcional DERIBIT_MAIN_* somente leitura — o objeto nem tem métodos de ordem" data-en="Optional read-only DERIBIT_MAIN_* key — the object has no order methods at all">Chave opcional DERIBIT_MAIN_* somente leitura — o objeto nem tem métodos de ordem</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <div class="lt-layer__grid">
-        <div class="lt-layer__text">
-          <p data-pt="O mercado não espera. Cada milissegundo carrega informação que morre se não for capturada. Nosso fs-worker é a fonte única de verdade — um processo dedicado que se conecta diretamente às exchanges via WebSocket, consome cada tick, cada book update, cada trade, e os persiste em streams Pulsar imutáveis."
-             data-en="The market doesn't wait. Every millisecond carries information that dies if not captured. Our fs-worker is the single source of truth — a dedicated process that connects directly to exchanges via WebSocket, consumes every tick, every book update, every trade, and persists them into immutable Pulsar streams.">
-            O mercado não espera. Cada milissegundo carrega informação que morre se não for capturada. Nosso fs-worker é a fonte única de verdade — um processo dedicado que se conecta diretamente às exchanges via WebSocket, consome cada tick, cada book update, cada trade, e os persiste em streams Pulsar imutáveis.
-          </p>
-          <p data-pt="Nenhum dado é descartado. Nenhum estado é sobrescrito. O stream é o log. O log é a verdade. O sistema inteiro — do backtest à produção — consome dos mesmos fatos, na mesma ordem, com a mesma semântica."
-             data-en="No data is discarded. No state is overwritten. The stream is the log. The log is truth. The entire system — from backtest to production — consumes the same facts, in the same order, with the same semantics.">
-            Nenhum dado é descartado. Nenhum estado é sobrescrito. O stream é o log. O log é a verdade. O sistema inteiro — do backtest à produção — consome dos mesmos fatos, na mesma ordem, com a mesma semântica.
-          </p>
+
+      <div class="pd__shots" style="margin-bottom:32px;">
+        <figure class="shot">
+          <img src="img/showcase/trader-options.jpg" alt="Painel de montagem de trava de opções com pernas, prêmio, margem e execução" loading="lazy">
+          <figcaption data-pt="Montagem da posição: estrutura escolhida, preços bid/ask/referência e delta de cada perna, prêmio líquido, taxas estimadas, margem inicial adicional, perda máxima e ganho máximo em US$ e parâmetros da escada de execução." data-en="Position builder: chosen structure, bid/ask/reference prices and delta per leg, net premium, estimated fees, additional initial margin, max loss and max gain in US$, and execution ladder settings.">Montagem da posição: estrutura escolhida, preços bid/ask/referência e delta de cada perna, prêmio líquido, taxas estimadas, margem inicial adicional, perda máxima e ganho máximo em US$ e parâmetros da escada de execução.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/showcase/trader-scalp.jpg" alt="Mesa de scalping com gráfico, a jogada, limites e placar do dia" loading="lazy">
+          <figcaption data-pt="Scalping: gráfico TradingView minuto a minuto, cartão “A jogada” com entrada/stop/alvo e risco em US$, ritmos com duração máxima, limites do dia ajustáveis e placar em R (vezes o risco)." data-en="Scalping: TradingView minute chart, “A jogada” card with entry/stop/target and US$ risk, paces with max duration, adjustable daily limits and scoreboard in R (multiples of risk).">Scalping: gráfico TradingView minuto a minuto, cartão “A jogada” com entrada/stop/alvo e risco em US$, ritmos com duração máxima, limites do dia ajustáveis e placar em R (vezes o risco).</figcaption>
+        </figure>
+      </div>
+
+      <div class="grid-2">
+        <div class="card card--accent">
+          <h3 data-pt="Mesas de opções: quatro travas claras" data-en="Options desks: four clear verticals">Mesas de opções: quatro travas claras</h3>
+          <p data-pt="A perna mais próxima do preço fica perto de delta ~0,20 e a outra a distância fixa da largura do produto (US$ 2.000 no BTC, US$ 50 no ETH). São as quatro formas clássicas de estruturar uma visão:" data-en="The near leg sits near delta ~0.20 and the other at a fixed width distance (US$2,000 on BTC, US$50 on ETH). The four classic ways to structure a view:">A perna mais próxima do preço fica perto de delta ~0,20 e a outra a distância fixa da largura do produto (US$ 2.000 no BTC, US$ 50 no ETH). São as quatro formas clássicas de estruturar uma visão:</p>
+          <ul class="clean-list">
+            <li data-pt="Sobe — Trava de alta com call (compra call, vende call acima): débito, lucra com a alta." data-en="Up — Bull call spread (buy call, sell higher call): debit, gains on upside.">Sobe — Trava de alta com call (compra call, vende call acima): débito, lucra com a alta.</li>
+            <li data-pt="Cai — Trava de baixa com put (compra put, vende put abaixo): débito, lucra com a queda." data-en="Down — Bear put spread (buy put, sell lower put): debit, gains on downside.">Cai — Trava de baixa com put (compra put, vende put abaixo): débito, lucra com a queda.</li>
+            <li data-pt="Sobe ou fica de lado — Trava de alta com put (vende put, compra put abaixo): crédito, lucra se não cair além do strike vendido." data-en="Up or flat — Bull put spread (sell put, buy lower put): credit, gains unless price falls past the short strike.">Sobe ou fica de lado — Trava de alta com put (vende put, compra put abaixo): crédito, lucra se não cair além do strike vendido.</li>
+            <li data-pt="Cai ou fica de lado — Trava de baixa com call (vende call, compra call acima): crédito, lucra se não subir além do strike vendido." data-en="Down or flat — Bear call spread (sell call, buy higher call): credit, gains unless price rises past the short strike.">Cai ou fica de lado — Trava de baixa com call (vende call, compra call acima): crédito, lucra se não subir além do strike vendido.</li>
+          </ul>
+          <p style="margin-top:12px;" data-pt="Leitura do dia transparente: Tendência (médias 20 e 50), Impulso (MACD), RSI 14 e Últimos 7 dias votam (ligados por padrão); Fluxo de volume 14d é opcional. Participação/volume modula pela metade em semana fraca (regra declarada da mesa, não medição); Eventos, Notícias e Funding entram como contexto escolhível na aba Ajustes › Indicadores. Payoff desenha cada perna, breakevens, cone de preço e faixas −2σ a +2σ, e mostra a posição aberta aos preços em que executou." data-en="Transparent daily reading: Trend (20 &amp; 50 moving averages), Momentum (MACD), RSI 14 and Last 7 days vote (on by default); 14d volume flow is optional. Volume participation halves the reading in a weak week (a stated desk rule, not a measurement); Events, News and Funding enter as context selectable under Settings › Indicators. Payoff draws each leg, breakevens, price cone and −2σ to +2σ bands, and overlays the open position at its execution prices.">Leitura do dia transparente: Tendência (médias 20 e 50), Impulso (MACD), RSI 14 e Últimos 7 dias votam (ligados por padrão); Fluxo de volume 14d é opcional. Participação/volume modula pela metade em semana fraca (regra declarada da mesa, não medição); Eventos, Notícias e Funding entram como contexto escolhível na aba Ajustes › Indicadores. Payoff desenha cada perna, breakevens, cone de preço e faixas −2σ a +2σ, e mostra a posição aberta aos preços em que executou.</p>
         </div>
-        <div class="lt-layer__code">
-          <div class="code-block">
-            <div class="code-block__dots"><span></span><span></span><span></span></div>
-<pre><code><span class="comment">;; fs-worker: single source of truth</span>
-<span class="comment">;; exchange → websocket → pulsar topic</span>
 
-<span class="kw">deribit/BTC-PERPETUAL</span>
-  → ws://deribit.com/ws/api/v2
-    → pulsar://persistent/market/<span class="fn">btc-perp-ticks</span>
-      → <span class="arg">consumer-group: backtest</span>
-      → <span class="arg">consumer-group: paper</span>
-      → <span class="arg">consumer-group: production</span>
+        <div class="card card--teal">
+          <h3 data-pt="Mesa de scalping: jogo de risco controlado" data-en="Scalping desk: controlled-risk game">Mesa de scalping: jogo de risco controlado</h3>
+          <p data-pt="Desenhada em 24/dez para dias de operação rápida com risco pré-fixado — a própria tela diz que probabilidades de escolher lado são “as de uma moeda” e mostra o custo das taxas. Um lado só escolhido, dois toques na tecla vermelha enviam um único pedido REST com entrada a mercado + stop + alvo linkados (OCO) na Deribit: se o servidor apagar, stop e alvo continuam na exchange." data-en="Built on Dec 24 for fast sessions with pre-set risk — the screen itself says side-picking odds are “a coin flip's” and shows fee costs. Pick a side, two taps on the red key send one single REST request with market entry + linked stop and target (OCO) on Deribit: if the server goes down, stop and target stay on the exchange.">Desenhada em 24/dez para dias de operação rápida com risco pré-fixado — a própria tela diz que probabilidades de escolher lado são “as de uma moeda” e mostra o custo das taxas. Um lado só escolhido, dois toques na tecla vermelha enviam um único pedido REST com entrada a mercado + stop + alvo linkados (OCO) na Deribit: se o servidor apagar, stop e alvo continuam na exchange.</p>
+          <ul class="clean-list">
+            <li data-pt="Três ritmos (stop = maior entre múltiplo do ATR(14) de 5 min e piso em pontos-base; alvo na mesma distância): Relâmpago (1× ATR ou 20 bps, 15 min), Rápida (1,5× ATR ou 35 bps, 45 min) e Calma (2× ATR ou 45 bps, 90 min). O relógio do processo encerra a mercado se nada executar até lá." data-en="Three paces (stop = max of ATR(14) on 5-min bars times a multiplier and a basis-point floor; target at equal distance): Flash (1× ATR or 20 bps, 15 min), Quick (1.5× ATR or 35 bps, 45 min) and Calm (2× ATR or 45 bps, 90 min). The process clock closes at market if neither fills by then.">Três ritmos (stop = maior entre múltiplo do ATR(14) de 5 min e piso em pontos-base; alvo na mesma distância): Relâmpago (1× ATR ou 20 bps, 15 min), Rápida (1,5× ATR ou 35 bps, 45 min) e Calma (2× ATR ou 45 bps, 90 min). O relógio do processo encerra a mercado se nada executar até lá.</li>
+            <li data-pt="Sem socket e sem cancel-on-disconnect na subconta do scalping (regra testada contra uma venue que lança erro se chamarem feed). OCO carrega valid_until de 7 s; cotação com mais de 5 s não precifica ordem; registro gravado no banco antes do pedido sair." data-en="No socket and no cancel-on-disconnect on the scalping subaccount (tested with a venue that throws if feed methods are called). OCO carries valid_until of 7 s; quotes older than 5 s never price an order; record persisted to DB before the request leaves.">Sem socket e sem cancel-on-disconnect na subconta do scalping (regra testada contra uma venue que lança erro se chamarem feed). OCO carrega valid_until de 7 s; cotação com mais de 5 s não precifica ordem; registro gravado no banco antes do pedido sair.</li>
+            <li data-pt="Limites iniciais (alteráveis por admin em faixas: apertar vale na hora, afrouxar só no dia seguinte): US$ 5 de risco por trade, US$ 20 de perda no dia, 10 trades/dia, pausa de 5 min após perda (15 min após duas seguidas), alavancagem máxima de 10× e um trade por vez. Fim de dia às 00:00 UTC sem reabrir antes." data-en="Starting limits (editable by admin within bounds: tightening applies immediately, loosening only next UTC day): US$5 risk per trade, US$20 daily loss, 10 trades/day, 5 min pause after a loss (15 min after two in a row), max 10× leverage and one trade at a time. Day closes at 00:00 UTC with no early reopening.">Limites iniciais (alteráveis por admin em faixas: apertar vale na hora, afrouxar só no dia seguinte): US$ 5 de risco por trade, US$ 20 de perda no dia, 10 trades/dia, pausa de 5 min após perda (15 min após duas seguidas), alavancagem máxima de 10× e um trade por vez. Fim de dia às 00:00 UTC sem reabrir antes.</li>
+            <li data-pt="“Sair agora” e “Zerar tudo” são sempre ordens reais quando habilitado, mesmo sem ARMED — porque só reduzem posição — e exigem papel admin (:cap/trade-live). Leitura incompleta da Deribit nunca é lida como posição zerada." data-en="“Exit now” and “Flatten all” are always real orders when enabled, even without ARMED — because they only reduce exposure — and require admin role (:cap/trade-live). An incomplete Deribit read is never read as a flat position.">“Sair agora” e “Zerar tudo” são sempre ordens reais quando habilitado, mesmo sem ARMED — porque só reduzem posição — e exigem papel admin (:cap/trade-live). Leitura incompleta da Deribit nunca é lida como posição zerada.</li>
+          </ul>
+        </div>
+      </div>
 
-<span class="comment">;; same data. same order. every time.</span></code></pre>
-          </div>
+      <div class="card" style="margin-top:24px;border-color:rgba(245,158,11,0.35);">
+        <h3 style="color:#f59e0b;" data-pt="Duas honestidades que imprimimos no produto — e repetimos aqui" data-en="Two honest statements we print in the product — and repeat here">Duas honestidades que imprimimos no produto — e repetimos aqui</h3>
+        <p data-pt="1. Backtest de lado não achou vantagem após taxas: testamos 120 dias de barras de 1 minuto da Deribit (26/08 a 24/12/2026) nos dois perpétuos em 960 células (4 regras × 120 brackets × 2 instrumentos). Nenhuma regra de escolha de lado teve resultado positivo depois de taxas taker + taker em nenhuma das duas janelas de 60 dias. Por isso a tela não promete “sinal mágico”: mostra quanto a escolha custa." data-en="1. Side-picking backtest found no edge after fees: we tested 120 days of 1-minute Deribit bars (Aug 26 to Dec 24, 2026) on both perpetuals across 960 cells (4 rules × 120 brackets × 2 instruments). No side-selection rule was positive after taker + taker fees in either 60-day window. So the screen promises no “magic signal”: it shows what side-picking costs.">1. Backtest de lado não achou vantagem após taxas: testamos 120 dias de barras de 1 minuto da Deribit (26/08 a 24/12/2026) nos dois perpétuos em 960 células (4 regras × 120 brackets × 2 instrumentos). Nenhuma regra de escolha de lado teve resultado positivo depois de taxas taker + taker em nenhuma das duas janelas de 60 dias. Por isso a tela não promete “sinal mágico”: mostra quanto a escolha custa.</p>
+        <p data-pt="2. OCO linkado do scalping ainda não rodou em conta real: o pedido combinado foi escrito conforme a documentação oficial da Deribit e testado contra uma venue simulada fiel a ela, mas ainda não foi observado numa conta real. Por isso oferecemos instâncias que nascem desarmadas/dry-run e incluímos um roteiro passo a passo para o primeiro trade mínimo real validar a ordem." data-en="2. Scalping linked OCO has not run on a real account yet: the combined request was written to Deribit's official documentation and tested against a faithful simulated venue, but has not yet been observed on a real account. That is why we offer instances that start unarmed/dry-run and include a step-by-step script for the first minimum real trade to validate the order.">2. OCO linkado do scalping ainda não rodou em conta real: o pedido combinado foi escrito conforme a documentação oficial da Deribit e testado contra uma venue simulada fiel a ela, mas ainda não foi observado numa conta real. Por isso oferecemos instâncias que nascem desarmadas/dry-run e incluímos um roteiro passo a passo para o primeiro trade mínimo real validar a ordem.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Automation & safety -->
+  <section class="section-pad section-alt" id="automation">
+    <div class="container">
+      <div class="section-tag" data-pt="Execução e automação" data-en="Execution and automation">Execução e automação</div>
+      <h2 class="section-title" data-pt="A pessoa abre. A máquina vigia e só reduz." data-en="A person opens. The machine watches and only reduces.">A pessoa abre. A máquina vigia e só reduz.</h2>
+      <p class="section-lead"
+         data-pt="Sem posições simuladas na tela real: a posição entra no quadro no instante em que a ordem é enviada, com seu rastro (track) — estado de cada ordem, preço revisado, executado e atual por perna, taxas estimadas versus pagas e tudo o que aconteceu escrito em palavras. O loop de opções roda no servidor a cada 10 segundos, mesmo com o computador do trader desligado."
+         data-en="No simulated positions on the live screen: a position enters the board the instant its order is sent, with its track — status of each order, quoted vs executed vs current price per leg, estimated vs paid fees and everything that happened in words. The options loop runs on the server every 10 seconds, even with the trader's laptop off.">Sem posições simuladas na tela real: a posição entra no quadro no instante em que a ordem é enviada, com seu rastro (track) — estado de cada ordem, preço revisado, executado e atual por perna, taxas estimadas versus pagas e tudo o que aconteceu escrito em palavras. O loop de opções roda no servidor a cada 10 segundos, mesmo com o computador do trader desligado.</p>
+
+      <div class="grid-3" style="margin-bottom:32px;">
+        <div class="card">
+          <h3 data-pt="Abrir exige quatro passos" data-en="Opening takes four steps">Abrir exige quatro passos</h3>
+          <p data-pt="Revisar → escrever um motivo → armar → enviar. O servidor impõe limites a cada tamanho e tolerância de deslize de cotação (LITTLE_TRADING_QUOTE_EASE_PCT, padrão 10% sobre perda máxima + taxas de abertura; ficar mais barato sempre passa). Revisão cai suavemente para nova cotação nos mesmos strikes." data-en="Review → type a reason → arm → send. The server enforces size limits and quote slippage tolerance (LITTLE_TRADING_QUOTE_EASE_PCT, default 10% of max loss + opening fees; getting cheaper always passes). Review glides smoothly to a newer quote on the same strikes.">Revisar → escrever um motivo → armar → enviar. O servidor impõe limites a cada tamanho e tolerância de deslize de cotação (LITTLE_TRADING_QUOTE_EASE_PCT, padrão 10% sobre perda máxima + taxas de abertura; ficar mais barato sempre passa). Revisão cai suavemente para nova cotação nos mesmos strikes.</p>
+          <p data-pt="Cada mesa tem duas chaves independentes (*_TRADING_ENABLED e *_ARMED, desligadas por padrão). Com ENABLED e sem ARMED, abrir faz apenas um ensaio (dry run) que não sai ordem nem cria posição." data-en="Each desk has two independent switches (*_TRADING_ENABLED and *_ARMED, off by default). With ENABLED and without ARMED, opening only logs a dry run — no order sent, no position created.">Cada mesa tem duas chaves independentes (*_TRADING_ENABLED e *_ARMED, desligadas por padrão). Com ENABLED e sem ARMED, abrir faz apenas um ensaio (dry run) que não sai ordem nem cria posição.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Regras automáticas de proteção" data-en="Automatic protection rules">Regras automáticas de proteção</h3>
+          <p data-pt="Em travas de crédito (prêmio recebido), fecham/reduzem quando a perda chega a 2× o prêmio recebido, quando já guardou 80% do prêmio ou quando a perna vendida atinge delta 0,35. Em travas de débito essas três não valem — a perda já está limitada ao custo." data-en="On credit spreads (premium received), close/reduce when loss reaches 2× premium received, when 80% of premium is banked, or when the short leg reaches 0.35 delta. On debit spreads those three do not apply — loss is already capped at cost.">Em travas de crédito (prêmio recebido), fecham/reduzem quando a perda chega a 2× o prêmio recebido, quando já guardou 80% do prêmio ou quando a perna vendida atinge delta 0,35. Em travas de débito essas três não valem — a perda já está limitada ao custo.</p>
+          <p data-pt="Revisão em T−24h e decisão em T−2h: sem escolha do trader, fecha pernas dentro ou perto do dinheiro — e perna comprada nunca sai sem a vendida que ela cobre. Hora que já passou quando a posição nasceu fica registrada como passada, nunca executada retroativamente. Pós-vencimento registra liquidação oficial da Deribit e compara com o esperado." data-en="T−24h review and T−2h decision: without trader input, closes ITM or near-ITM legs — and a long leg never leaves without the short leg covering it. A time already past at birth is logged as past, never executed retroactively. After expiry it logs Deribit's official settlement price and compares with expected.">Revisão em T−24h e decisão em T−2h: sem escolha do trader, fecha pernas dentro ou perto do dinheiro — e perna comprada nunca sai sem a vendida que ela cobre. Hora que já passou quando a posição nasceu fica registrada como passada, nunca executada retroativamente. Pós-vencimento registra liquidação oficial da Deribit e compara com o esperado.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Cintos de segurança de infraestrutura" data-en="Infrastructure seatbelts">Cintos de segurança de infraestrutura</h3>
+          <ul class="clean-list">
+            <li data-pt="Cancel-on-disconnect no socket próprio das mesas de opções (queda cancela entradas descansando) e reconciliação no boot." data-en="Cancel-on-disconnect on the options desks' own socket (disconnect cancels resting entries) and boot reconciliation.">Cancel-on-disconnect no socket próprio das mesas de opções (queda cancela entradas descansando) e reconciliação no boot.</li>
+            <li data-pt="Dead-man switch: 60 s padrão sem resposta da venue cancelam entradas abertas e bloqueiam novas entradas até limpeza manual." data-en="Dead-man switch: 60 s default of venue silence cancels resting entries and blocks new entries until manual clear.">Dead-man switch: 60 s padrão sem resposta da venue cancelam entradas abertas e bloqueiam novas entradas até limpeza manual.</li>
+            <li data-pt="Fila de envio serializada; fechamento de posição nunca espera figuras de volume; alertas por Telegram e/ou ntfy." data-en="Serialised send queue; closing a position never waits for volume figures; alerts via Telegram and/or ntfy.">Fila de envio serializada; fechamento de posição nunca espera figuras de volume; alertas por Telegram e/ou ntfy.</li>
+            <li data-pt="Edição dos números das regras exige limites + motivo + segundo toque e nunca dispara uma ação imediata." data-en="Editing rule numbers requires bounds + reason + second tap and never triggers an immediate action.">Edição dos números das regras exige limites + motivo + segundo toque e nunca dispara uma ação imediata.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-pt="Notícias e agenda com ética de IA" data-en="News and calendar with AI ethics">Notícias e agenda com ética de IA</h3>
+          <p data-pt="Brick news (24/dez): calendário macro em EDN (Fed/FOMC, BLS CPI/payroll, BEA PCE/PIB e feriados NYSE) verificado duas vezes em páginas oficiais e válido até 31/dez/2027, olhando 90 dias à frente com horário de verão de Nova York e vencimentos da Deribit; manchetes RSS em português (Cointelegraph Brasil, InfoMoney, Money Times) lidas a cada 5 min com cache condicional." data-en="news brick (Dec 24): macro calendar in EDN (Fed/FOMC, BLS CPI/payroll, BEA PCE/GDP and NYSE holidays) double-checked on official pages and valid through Dec 31, 2027, looking 90 days ahead with New York DST and Deribit expiries; Portuguese RSS headlines (Cointelegraph Brasil, InfoMoney, Money Times) read every 5 min with conditional GETs.">Brick news (24/dez): calendário macro em EDN (Fed/FOMC, BLS CPI/payroll, BEA PCE/PIB e feriados NYSE) verificado duas vezes em páginas oficiais e válido até 31/dez/2027, olhando 90 dias à frente com horário de verão de Nova York e vencimentos da Deribit; manchetes RSS em português (Cointelegraph Brasil, InfoMoney, Money Times) lidas a cada 5 min com cache condicional.</p>
+          <p data-pt="Regra :source/ai? depois de ler os termos de uso de cada veículo: a tela mostra todas as manchetes para a pessoa ler, mas a Mel só lê as da InfoMoney (sem termos proibindo IA); Cointelegraph e Money Times proíbem uso por IA e, para a Mel, só contam como “omitidas por veículo”. Títulos entram marcados como dado (máx 220 caracteres, sem backticks nem links), e a Mel não tem nenhuma tool que aja — não há o que uma manchete hostil consiga executar." data-en="The :source/ai? rule after reading each outlet's terms: the screen shows all headlines to the human, but Mel only reads InfoMoney's (no published AI ban); Cointelegraph and Money Times ban AI use and only count for Mel as “omitted by outlet”. Headlines enter marked as data (max 220 chars, no backticks or links), and Mel has no acting tool at all — a hostile headline has nothing it can execute.">Regra :source/ai? depois de ler os termos de uso de cada veículo: a tela mostra todas as manchetes para a pessoa ler, mas a Mel só lê as da InfoMoney (sem termos proibindo IA); Cointelegraph e Money Times proíbem uso por IA e, para a Mel, só contam como “omitidas por veículo”. Títulos entram marcados como dado (máx 220 caracteres, sem backticks nem links), e a Mel não tem nenhuma tool que aja — não há o que uma manchete hostil consiga executar.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Design por forma e tom — e B3 estacionada" data-en="Design by shape and tone — and B3 parked">Design por forma e tom — e B3 estacionada</h3>
+          <p data-pt="Duas decisões de UX de 24/dez: “O que se aperta nunca parece o que só se lê” (controles têm relevo de tecla ou afundam; leituras são impressas direto sem caixa nem pílula) e “O que muda não se mistura com o que fica” (executado/taxa/máximo ficam em tom calmo; resultado atual, book, gregas e relógio ficam acesos, e o que muda vem primeiro). Telas 4K ganham mais painéis, não fonte gigante." data-en="Two UX decisions of Dec 24: “What you press never looks like what you only read” (controls have key relief or sink; readings print straight onto the panel, no box or pill) and “What moves never mixes with what stays” (executed price/fees/max stay calm-toned; live result, book, Greeks and clock stay lit, and what moves comes first). 4K screens get more panels, not giant fonts.">Duas decisões de UX de 24/dez: “O que se aperta nunca parece o que só se lê” (controles têm relevo de tecla ou afundam; leituras são impressas direto sem caixa nem pílula) e “O que muda não se mistura com o que fica” (executado/taxa/máximo ficam em tom calmo; resultado atual, book, gregas e relógio ficam acesos, e o que muda vem primeiro). Telas 4K ganham mais painéis, não fonte gigante.</p>
+          <p><span class="badge badge--ideia" data-pt="ideia · PARKED" data-en="idea · PARKED">ideia · PARKED</span></p>
+          <p data-pt="Em 21/dez pesquisamos a fundo um plano de opções na B3 (BOVA11, PETR4, VALE3 — 1.676 linhas) atrás da mesma porta venue, via ponte fina Python em host Windows rodando MetaTrader 5 da XP (fallback Nelogica do BTG) ligada por túnel SSH reverso. No mesmo dia Victor decidiu: “park the B3 for now”. Zero linhas em código — citamos como pesquisa documentada, não como integração." data-en="On Dec 21 we thoroughly researched a B3 options plan (BOVA11, PETR4, VALE3 — 1,676 lines) behind the same venue port, via a thin Python bridge on a Windows host running XP's MetaTrader 5 (fallback BTG's Nelogica) over a reverse SSH tunnel. The same day Victor decided: “park the B3 for now”. Zero lines in code — we cite it as documented research, not an integration.">Em 21/dez pesquisamos a fundo um plano de opções na B3 (BOVA11, PETR4, VALE3 — 1.676 linhas) atrás da mesma porta venue, via ponte fina Python em host Windows rodando MetaTrader 5 da XP (fallback Nelogica do BTG) ligada por túnel SSH reverso. No mesmo dia Victor decidiu: “park the B3 for now”. Zero linhas em código — citamos como pesquisa documentada, não como integração.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- LAYER 2: The Memory — Datomic + Fulcro                        -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <section class="lt-layer lt-layer--alt" id="memory">
+  <!-- Mel in the trader -->
+  <section class="pd" id="mel">
     <div class="container">
-      <div class="lt-layer__header">
-        <span class="lt-layer__number">02</span>
-        <div class="section-tag" data-pt="A Memória" data-en="The Memory">A Memória</div>
-        <h2 class="section-title"
-            data-pt="Datomic + Fulcro: Onde CRUD morre e dados vivem para sempre"
-            data-en="Datomic + Fulcro: Where CRUD dies and data lives forever">
-          Datomic + Fulcro: Onde CRUD morre e dados vivem para sempre
-        </h2>
-      </div>
-      <div class="lt-layer__grid lt-layer__grid--reverse">
-        <div class="lt-layer__code">
-          <div class="code-block">
-            <div class="code-block__dots"><span></span><span></span><span></span></div>
-<pre><code><span class="comment">;; Datomic: open schema, accretion-only</span>
-<span class="comment">;; add attributes whenever you need them</span>
-(<span class="kw">d/transact</span> conn
-  [{<span class="arg">:db/ident</span>       <span class="fn">:trade/conviction</span>
-    <span class="arg">:db/valueType</span>   :db.type/double
-    <span class="arg">:db/cardinality</span> :db.cardinality/one}])
-
-<span class="comment">;; no migrations. no downtime. just grow.</span>
-
-<span class="comment">;; Fulcro: the UI is the query</span>
-(<span class="kw">defsc</span> <span class="fn">Trade</span> [this props]
-  {<span class="arg">:query</span> [:trade/id :trade/side
-          :trade/entry-price
-          :trade/conviction]  <span class="comment">; ← just added</span>
-   <span class="arg">:ident</span> :trade/id}
-  <span class="comment">;; UI auto-normalizes. No reducers.</span>
-  <span class="comment">;; No action creators. No boilerplate.</span>
-  (render-trade props))</code></pre>
-          </div>
+      <div class="pd__head">
+        <div>
+          <div class="badge-legend" style="margin-bottom:16px;"><span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span></div>
+          <h2 class="pd__name" data-pt="Mel na mesa" data-en="Mel on the desk">Mel na mesa</h2>
+          <p class="pd__hook" data-pt="“A Mel propõe, a pessoa aplica.” Ela explica a mesa com o manual inteiro na mão e ferramentas só de leitura — nunca está dentro do laço de execução." data-en="“Mel proposes, the person applies.” She explains the desk with the whole manual in hand and read-only tools — she is never inside the execution loop.">“A Mel propõe, a pessoa aplica.” Ela explica a mesa com o manual inteiro na mão e ferramentas só de leitura — nunca está dentro do laço de execução.</p>
         </div>
-        <div class="lt-layer__text">
-          <p data-pt="Datomic não é um banco de dados. É uma linha do tempo. Cada fato tem um timestamp. Cada schema é aditivo — nunca destrutivo. Precisa de um novo atributo? Transacione. Sem migrations, sem downtime, sem medo. O schema cresce com o sistema, não contra ele."
-             data-en="Datomic is not a database. It is a timeline. Every fact has a timestamp. Every schema is additive — never destructive. Need a new attribute? Transact it. No migrations, no downtime, no fear. The schema grows with the system, not against it.">
-            Datomic não é um banco de dados. É uma linha do tempo. Cada fato tem um timestamp. Cada schema é aditivo — nunca destrutivo. Precisa de um novo atributo? Transacione. Sem migrations, sem downtime, sem medo. O schema cresce com o sistema, não contra ele.
-          </p>
-          <p data-pt="Fulcro fecha o circuito: o componente UI declara os dados que precisa como uma query EQL. O Pathom resolve. O estado se normaliza automaticamente. Não existe reducer, não existe action creator, não existe boilerplate. Você declara o que quer ver — o framework entrega."
-             data-en="Fulcro closes the loop: the UI component declares the data it needs as an EQL query. Pathom resolves it. State normalizes automatically. There are no reducers, no action creators, no boilerplate. You declare what you want to see — the framework delivers.">
-            Fulcro fecha o circuito: o componente UI declara os dados que precisa como uma query EQL. O Pathom resolve. O estado se normaliza automaticamente. Não existe reducer, não existe action creator, não existe boilerplate. Você declara o que quer ver — o framework entrega.
-          </p>
+        <div>
+          <p class="pd__lead" data-pt="Um erro que não repetimos: na geração antiga da Mel, diretivas [[mcp:…]] da resposta podiam disparar ações sem allowlist e um LLM chegou a ter peso num mix de votos de estratégia. Na NATAL2026 a separação é radical e verificada em código: motor de risco, sinais e execução são 100% determinísticos; a IA fica fora do motor lendo tudo e explicando." data-en="A mistake we did not repeat: in Mel's earlier generation, [[mcp:…]] directives from answers could trigger actions without an allowlist and an LLM once held weight in a strategy vote mix. In NATAL2026 the separation is radical and verified in code: risk engine, signals and execution are 100% deterministic; AI stays outside the engine, reading everything and explaining.">Um erro que não repetimos: na geração antiga da Mel, diretivas [[mcp:…]] da resposta podiam disparar ações sem allowlist e um LLM chegou a ter peso num mix de votos de estratégia. Na NATAL2026 a separação é radical e verificada em código: motor de risco, sinais e execução são 100% determinísticos; a IA fica fora do motor lendo tudo e explicando.</p>
+        </div>
+      </div>
+
+      <div class="pd__shots" style="margin-bottom:32px;">
+        <figure class="shot">
+          <img src="img/showcase/trader-mel.jpg" alt="Gaveta da Mel aberta na mesa de opções com retratos da família" loading="lazy">
+          <figcaption data-pt="Gaveta da Mel na NATAL2026: “explica, guia, nunca opera”. Mostrada com modelo externo desligado, quando mesmo assim os botões e o passeio funcionam (na captura de ensaio). Em produção com Anthropic configurada, conversa livre usa os provedores escolhidos." data-en="Mel's drawer in NATAL2026: “explains, guides, never trades”. Shown with external models off, when buttons and the tour still work (in the rehearsal capture). With Anthropic configured in production, free chat uses the chosen providers.">Gaveta da Mel na NATAL2026: “explica, guia, nunca opera”. Mostrada com modelo externo desligado, quando mesmo assim os botões e o passeio funcionam (na captura de ensaio). Em produção com Anthropic configurada, conversa livre usa os provedores escolhidos.</figcaption>
+        </figure>
+        <div class="card" style="justify-content:center;">
+          <h3 data-pt="O que ela lê e o que ela propõe" data-en="What she reads and what she proposes">O que ela lê e o que ela propõe</h3>
+          <ul class="clean-list">
+            <li data-pt="Em toda pergunta vai o guia inteiro da mesa (docs/desk.md) — mudou a tela, muda o manual no mesmo commit — mais hora atual, leitura de mercado de todos os vencimentos, as 4 posições precificadas em todos os vencimentos, posições abertas, book e agenda." data-en="Every question carries the whole desk guide (docs/desk.md) — screen change means manual update in the same commit — plus current time, market reading for all expiries, the 4 structures priced across all expiries, open positions, book and calendar.">Em toda pergunta vai o guia inteiro da mesa (docs/desk.md) — mudou a tela, muda o manual no mesmo commit — mais hora atual, leitura de mercado de todos os vencimentos, as 4 posições precificadas em todos os vencimentos, posições abertas, book e agenda.</li>
+            <li data-pt="Na API Anthropic: até 15 tools de leitura nas opções (read_chain, read_quote, read_track, read_positions, read_book, read_outcomes, read_alerts, read_accounts, read_agenda etc.) e 6 tools próprias no scalping, em loop máximo de 6 rodadas. O runtime do scalping sequer recebe referência ao motor de opções." data-en="On Anthropic API: up to 15 read tools on options (read_chain, read_quote, read_track, read_positions, read_book, read_outcomes, read_alerts, read_accounts, read_agenda etc.) and 6 specific tools on scalping, in a max 6-round loop. The scalping runtime is not even given a reference to the options engine.">Na API Anthropic: até 15 tools de leitura nas opções (read_chain, read_quote, read_track, read_positions, read_book, read_outcomes, read_alerts, read_accounts, read_agenda etc.) e 6 tools próprias no scalping, em loop máximo de 6 rodadas. O runtime do scalping sequer recebe referência ao motor de opções.</li>
+            <li data-pt="Sugestões em blocos JSON com conjunto fechado viram cartões que só agem no seu clique — e sob suas permissões: outlook, expiry, size, close (abre a etapa de fechamento para você revisar; não fecha!), open (Ajustes) e tour. No scalping: scalp-asset, scalp-side e scalp-pace (só selecionam na tela)." data-en="Suggestion JSON blocks with a closed kind set become cards that act only on your click — under your permissions: outlook, expiry, size, close (opens the closing step for review; does not close!), open (Settings) and tour. On scalping: scalp-asset, scalp-side and scalp-pace (only change screen selection).">Sugestões em blocos JSON com conjunto fechado viram cartões que só agem no seu clique — e sob suas permissões: outlook, expiry, size, close (abre a etapa de fechamento para você revisar; não fecha!), open (Ajustes) e tour. No scalping: scalp-asset, scalp-side e scalp-pace (só selecionam na tela).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-pt="Provedores de modelo" data-en="Model providers">Provedores de modelo</h3>
+          <p data-pt="Na nuvem: Anthropic Messages API com streaming SSE, prompt caching ligado, max_tokens de 64.000 (pensamento incluso) e escolha entre claude-sonnet-5-5 (padrão), claude-opus-5-5 e claude-haiku-5-5 em Ajustes › Mel. Resposta cortada é salva marcada; se sua internet cair, o servidor termina de gerar e grava a resposta inteira no Datomic para você reler ao abrir a gaveta." data-en="In the cloud: Anthropic Messages API with SSE streaming, prompt caching on, max_tokens of 64,000 (thinking included) and a choice among claude-sonnet-5-5 (default), claude-opus-5-5 and claude-haiku-5-5 under Settings › Mel. Cut replies are saved and marked; if your internet drops, the server finishes generating and stores the full reply in Datomic for when you reopen the drawer.">Na nuvem: Anthropic Messages API com streaming SSE, prompt caching ligado, max_tokens de 64.000 (pensamento incluso) e escolha entre claude-sonnet-5-5 (padrão), claude-opus-5-5 e claude-haiku-5-5 em Ajustes › Mel. Resposta cortada é salva marcada; se sua internet cair, o servidor termina de gerar e grava a resposta inteira no Datomic para você reler ao abrir a gaveta.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Agentes locais via bridge CLI" data-en="Local agents via CLI bridge">Agentes locais via bridge CLI</h3>
+          <p data-pt="Na instância rodando na máquina onde você tem os CLIs logados (via bb mel:bridge ou bb mel:local), a Mel pode usar sua assinatura local de Claude, Kimi, Codex ou Gemini — só oferece no seletor os executáveis instalados. Cada CLI roda sem shell, em diretório temporário vazio, ambiente mínimo (nenhuma chave da Deribit passa para o processo filho), ferramentas de arquivo/comando/web/MCP desligadas por flags/config e morte da árvore de processos no timeout. No servidor Linux dedicado atual só rodam os CLIs se instalados lá — por padrão oferecemos só “API do Claude” para nunca oferecer um caminho que vai falhar por timeout." data-en="On an instance running on a machine where you are logged into the CLIs (via bb mel:bridge or bb mel:local), Mel can use your local Claude, Kimi, Codex or Gemini subscription — the picker only offers executables actually installed. Each CLI runs without a shell, in an empty temp dir, minimal environment (no Deribit keys reach the child process), file/shell/web/MCP tools disabled via flags/config and process-tree kill on timeout. On the current dedicated Linux server only locally installed CLIs could run — by default we offer only “Claude API” so a timeout-bound option is never offered.">Na instância rodando na máquina onde você tem os CLIs logados (via bb mel:bridge ou bb mel:local), a Mel pode usar sua assinatura local de Claude, Kimi, Codex ou Gemini — só oferece no seletor os executáveis instalados. Cada CLI roda sem shell, em diretório temporário vazio, ambiente mínimo (nenhuma chave da Deribit passa para o processo filho), ferramentas de arquivo/comando/web/MCP desligadas por flags/config e morte da árvore de processos no timeout. No servidor Linux dedicado atual só rodam os CLIs se instalados lá — por padrão oferecemos só “API do Claude” para nunca oferecer um caminho que vai falhar por timeout.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Memória, auditoria e higiene" data-en="Memory, audit and hygiene">Memória, auditoria e higiene</h3>
+          <p data-pt="Conversas por usuário e por mesa no Datomic; lista “Conversas” paginada de 30 sessões por vez (nasceu porque uma pessoa real chegou a 4.273 sessões que levavam 5,6 s para carregar!) e últimos 50 turnos exibidos na gaveta. Cada resposta grava auditoria de provedor, modelo, slices, tool calls, tempos e tokens. Antes de ir ao modelo, readable remove IDs de usuário, e-mails, números de conta Deribit e rótulos de ordem; usuário sem permissão de ordens também não recebe posições, margem ou contas da Mel." data-en="Per-user, per-desk conversations in Datomic; a “Conversas” list paginated at 30 sessions (born because a real person had reached 4,273 sessions taking 5.6 s to load!) and last 50 turns shown in the drawer. Every answer writes an audit row of provider, model, slices, tool calls, timings and tokens. Before going to a model, readable strips user IDs, emails, Deribit account numbers and order labels; a user without order permission also gets no positions, margin or accounts in Mel's context.">Conversas por usuário e por mesa no Datomic; lista “Conversas” paginada de 30 sessões por vez (nasceu porque uma pessoa real chegou a 4.273 sessões que levavam 5,6 s para carregar!) e últimos 50 turnos exibidos na gaveta. Cada resposta grava auditoria de provedor, modelo, slices, tool calls, tempos e tokens. Antes de ir ao modelo, readable remove IDs de usuário, e-mails, números de conta Deribit e rótulos de ordem; usuário sem permissão de ordens também não recebe posições, margem ou contas da Mel.</p>
+          <p data-pt="Dicas determinísticas (hints calculados da mesa) e o tour “Mostrar a mesa” funcionam com modelo desligado." data-en="Deterministic hints computed by the desk and the “Mostrar a mesa” tour work with models switched off.">Dicas determinísticas (hints calculados da mesa) e o tour “Mostrar a mesa” funcionam com modelo desligado.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- LAYER 3: The Engine — Execution                                -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <section class="lt-layer" id="engine">
+  <!-- MCP -->
+  <section class="section-pad section-alt" id="mcp">
     <div class="container">
-      <div class="lt-layer__header">
-        <span class="lt-layer__number">03</span>
-        <div class="section-tag" data-pt="O Motor" data-en="The Engine">O Motor</div>
-        <h2 class="section-title"
-            data-pt="Motor de execução portado: Do backtest ao mercado vivo"
-            data-en="Ported execution engine: From backtest to live market">
-          Motor de execução portado: Do backtest ao mercado vivo
-        </h2>
-      </div>
-      <div class="lt-layer__grid">
-        <div class="lt-layer__text">
-          <p data-pt="O mesmo motor que roda contra dois anos de dados históricos em segundos é o mesmo motor que executa ordens reais no Deribit. Não há duas implementações. Não há 'modo simulação' separado do 'modo produção'. Existe um pipeline de dados, uma cadeia de interceptores, uma lógica de decisão."
-             data-en="The same engine that runs against two years of historical data in seconds is the same engine that executes real orders on Deribit. There are not two implementations. There is no 'simulation mode' separate from 'production mode'. There is one data pipeline, one interceptor chain, one decision logic.">
-            O mesmo motor que roda contra dois anos de dados históricos em segundos é o mesmo motor que executa ordens reais no Deribit. Não há duas implementações. Não há 'modo simulação' separado do 'modo produção'. Existe um pipeline de dados, uma cadeia de interceptores, uma lógica de decisão.
-          </p>
-          <p data-pt="Bricks Renko transformam caos de preço em estrutura. Clara Rules detecta padrões como fatos lógicos. O motor decide — entrar, sair, ajustar stop, escalar posição — tudo como composição de funções puras sobre dados imutáveis."
-             data-en="Renko bricks transform price chaos into structure. Clara Rules detects patterns as logical facts. The engine decides — enter, exit, adjust stop, scale position — all as composition of pure functions over immutable data.">
-            Bricks Renko transformam caos de preço em estrutura. Clara Rules detecta padrões como fatos lógicos. O motor decide — entrar, sair, ajustar stop, escalar posição — tudo como composição de funções puras sobre dados imutáveis.
-          </p>
+      <div class="section-tag" data-pt="MCP no Little Trader" data-en="MCP in Little Trader">MCP no Little Trader</div>
+      <h2 class="section-title" data-pt="MCP no desenvolvimento sim; API MCP pública de trading, não" data-en="MCP in development yes; public trading MCP API, no">MCP no desenvolvimento sim; API MCP pública de trading, não</h2>
+      <div class="grid-2">
+        <div class="card card--teal">
+          <div class="card-top"><h3 style="margin:0;" data-pt="clojure-mcp · desenvolvimento" data-en="clojure-mcp · development">clojure-mcp · desenvolvimento</h3><span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span></div>
+          <p data-pt="Servidor MCP stdio iniciado por bb mcp serve (io.github.bhauman/clojure-mcp v0.5.1), em alias :mcp-shadow-dual com :replace-deps para que o logging do projeto nunca corrompa o JSON-RPC. Conecta agentes de código ao sistema vivo nos dois runtimes:" data-en="stdio MCP server started by bb mcp serve (io.github.bhauman/clojure-mcp v0.5.1), in the :mcp-shadow-dual alias with :replace-deps so project logging never corrupts JSON-RPC. Connects coding agents to the live system in both runtimes:">Servidor MCP stdio iniciado por bb mcp serve (io.github.bhauman/clojure-mcp v0.5.1), em alias :mcp-shadow-dual com :replace-deps para que o logging do projeto nunca corrompa o JSON-RPC. Conecta agentes de código ao sistema vivo nos dois runtimes:</p>
+          <ul class="clean-list">
+            <li data-pt="clojure_eval → nREPL da JVM viva na porta 7888 (sistema Integrant, queries EQL, componentes de mercado e trading de inspeção)." data-en="clojure_eval → live JVM nREPL on port 7888 (Integrant system, EQL queries, market and trading inspection components).">clojure_eval → nREPL da JVM viva na porta 7888 (sistema Integrant, queries EQL, componentes de mercado e trading de inspeção).</li>
+            <li data-pt="clojurescript_eval → nREPL do shadow-cljs na porta 9000, avaliando dentro da aba aberta do trader (app Fulcro dev.forcoders.trader-ui.app/APP)." data-en="clojurescript_eval → shadow-cljs nREPL on port 9000, evaluating inside the open trader tab (Fulcro app dev.forcoders.trader-ui.app/APP).">clojurescript_eval → nREPL do shadow-cljs na porta 9000, avaliando dentro da aba aberta do trader (app Fulcro dev.forcoders.trader-ui.app/APP).</li>
+            <li data-pt="Ferramentas estruturadas do clojure-mcp para navegar e editar código Clojure com parênteses balanceados." data-en="clojure-mcp structured tools to navigate and edit Clojure code with balanced parens.">Ferramentas estruturadas do clojure-mcp para navegar e editar código Clojure com parênteses balanceados.</li>
+          </ul>
+          <p data-pt="É uma ferramenta de engenharia em loopback — nunca publicada na instância dedicada que opera dinheiro real. O nREPL fica em localhost e os docs K8s nem o transformam em Service exposto." data-en="It is a loopback engineering tool — never published on the dedicated instance trading real money. nREPL binds localhost and even the K8s manifests never turn it into an exposed Service.">É uma ferramenta de engenharia em loopback — nunca publicada na instância dedicada que opera dinheiro real. O nREPL fica em localhost e os docs K8s nem o transformam em Service exposto.</p>
         </div>
-        <div class="lt-layer__code">
-          <div class="code-block">
-            <div class="code-block__dots"><span></span><span></span><span></span></div>
-<pre><code><span class="comment">;; one engine. three modes. zero drift.</span>
-
-(<span class="kw">def</span> <span class="fn">execution-modes</span>
-  {<span class="arg">:backtest</span>   {<span class="arg">:source</span>  pulsar/historical
-               <span class="arg">:sink</span>    datomic/sim-trades}
-   <span class="arg">:paper</span>      {<span class="arg">:source</span>  pulsar/live-stream
-               <span class="arg">:sink</span>    datomic/paper-trades}
-   <span class="arg">:production</span> {<span class="arg">:source</span>  pulsar/live-stream
-               <span class="arg">:sink</span>    deribit/real-orders}})
-
-<span class="comment">;; Clara Rules: patterns as logic</span>
-(<span class="kw">defrule</span> <span class="fn">double-brick-reversal</span>
-  [Brick (= direction <span class="arg">+1</span>) (= idx ?i)]
-  [Brick (= direction <span class="arg">+1</span>) (= idx (inc ?i))]
-  [Brick (= direction <span class="arg">-1</span>) (= idx (+ ?i 2))]
-  =>
-  (insert! (->Signal <span class="arg">:long</span> <span class="arg">:double-brick</span>)))</code></pre>
-          </div>
+        <div class="card">
+          <div class="card-top"><h3 style="margin:0;" data-pt="Por que não há endpoint MCP de trading aberto" data-en="Why there is no open trading MCP endpoint">Por que não há endpoint MCP de trading aberto</h3><span class="badge badge--existe" data-pt="decisão" data-en="decision">decisão</span></div>
+          <p data-pt="Até 15/dez/2026 existia um brick components/mcp que publicava apenas GET /.well-known/mcp.json — um manifesto de descoberta com tools vazias e política :mutation-policy :none. Ele foi removido no PR #155, junto com o rebuild da mesa, porque a fronteira pública de segurança da mesa é a sessão HTTP/EQL com RBAC e capabilities — não uma porta MCP paralela sem governança equivalente." data-en="Until Dec 15, 2026 there was a components/mcp brick serving only GET /.well-known/mcp.json — a discovery-only manifest with an empty tools list and :mutation-policy :none. It was removed in PR #155 alongside the desk rebuild, because the desk's public security boundary is its HTTP/EQL session with RBAC and capabilities — not a parallel MCP door lacking equivalent governance.">Até 15/dez/2026 existia um brick components/mcp que publicava apenas GET /.well-known/mcp.json — um manifesto de descoberta com tools vazias e política :mutation-policy :none. Ele foi removido no PR #155, junto com o rebuild da mesa, porque a fronteira pública de segurança da mesa é a sessão HTTP/EQL com RBAC e capabilities — não uma porta MCP paralela sem governança equivalente.</p>
+          <p data-pt="Hoje a superfície externa da instância é enxuta: /api/health, /api/version, login/sessão/logout, os endpoints EQL de cada mesa, o SSE da Mel e o WebSocket autenticado /ws. Se um cliente precisar integrar um sistema externo (executor automatizado próprio ou robô de risco), desenhamos um adaptador explícito atrás da porta venue e das capabilities :cap/programmatic — com assinatura e allowlist, nunca reabrindo diretivas soltas em texto de modelo." data-en="Today's external surface of an instance is small: /api/health, /api/version, login/session/logout, each desk's EQL endpoints, Mel's SSE and the authenticated /ws WebSocket. If a client needs to integrate an external system (their own automated executor or risk bot), we design an explicit adapter behind the venue port and :cap/programmatic capabilities — with signing and allowlists, never reopening loose text directives.">Hoje a superfície externa da instância é enxuta: /api/health, /api/version, login/sessão/logout, os endpoints EQL de cada mesa, o SSE da Mel e o WebSocket autenticado /ws. Se um cliente precisar integrar um sistema externo (executor automatizado próprio ou robô de risco), desenhamos um adaptador explícito atrás da porta venue e das capabilities :cap/programmatic — com assinatura e allowlist, nunca reabrindo diretivas soltas em texto de modelo.</p>
+          <p data-pt="Para expor dados e propostas a agentes de IA externos via MCP com OAuth 2.1 e chaves limitadas, a peça pronta do estúdio é o servidor MCP da LEVE (leve.ink/mcp), descrito na home." data-en="To expose data and proposals to external AI agents via MCP with OAuth 2.1 and scoped keys, the studio's ready-made piece is LEVE's MCP server (leve.ink/mcp), described on the home page.">Para expor dados e propostas a agentes de IA externos via MCP com OAuth 2.1 e chaves limitadas, a peça pronta do estúdio é o servidor MCP da LEVE (leve.ink/mcp), descrito na home.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- LAYER 4: The Mind — Mel                                        -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <section class="lt-layer lt-layer--alt" id="mel">
+  <!-- Architecture -->
+  <section class="section-pad" id="architecture">
     <div class="container">
-      <div class="lt-layer__header">
-        <span class="lt-layer__number">04</span>
-        <div class="section-tag" data-pt="A Mente" data-en="The Mind">A Mente</div>
-        <h2 class="section-title"
-            data-pt="Mel: A assistente local que nunca esquece"
-            data-en="Mel: The local assistant that never forgets">
-          Mel: A assistente local que nunca esquece
-        </h2>
-      </div>
-      <div class="lt-layer__grid lt-layer__grid--reverse">
-        <div class="lt-layer__code">
-          <div class="code-block">
-            <div class="code-block__dots"><span></span><span></span><span></span></div>
-<pre><code><span class="comment">;; Mel runs in-browser via Cherry runtime</span>
-<span class="comment">;; she sees what you see. knows what the</span>
-<span class="comment">;; system knows. advises from the data.</span>
+      <div class="section-tag" data-pt="Arquitetura técnica" data-en="Technical architecture">Arquitetura técnica</div>
+      <h2 class="section-title" data-pt="Uma JVM, funções puras e porta de venue" data-en="One JVM, pure functions and a venue port">Uma JVM, funções puras e porta de venue</h2>
+      <p class="section-lead"
+         data-pt="Na era Wave 3 o Little Trader chegou a ter Clara Rules, Pulsar, Mount, interceptors estilo Pedestal e backtests com LLM Advisor. A reconstrução de dezembro aposentou essa complexidade: hoje 20 bricks com fronteiras estritas servem um único projeto deployável."
+         data-en="In the Wave 3 era Little Trader once had Clara Rules, Pulsar, Mount, Pedestal-style interceptors and LLM Advisor backtests. December's rebuild retired that complexity: today 20 bricks with strict boundaries serve a single deployable project.">Na era Wave 3 o Little Trader chegou a ter Clara Rules, Pulsar, Mount, interceptors estilo Pedestal e backtests com LLM Advisor. A reconstrução de dezembro aposentou essa complexidade: hoje 20 bricks com fronteiras estritas servem um único projeto deployável.</p>
 
-<span class="fn">mel&gt;</span> "BTC dropped 3 bricks in 20 min.
-      Your trailing stop saved 1.2% on the
-      last trade. Similar pattern 47 times
-      in backtest — 68% reversal within
-      5 bricks. Want me to tighten the
-      stop or let the thesis play out?"
-
-<span class="comment">;; not a chatbot. a copilot.</span>
-<span class="comment">;; grounded in YOUR data.</span>
-<span class="comment">;; running on YOUR machine.</span></code></pre>
-          </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 data-pt="20 bricks e 2 bases" data-en="20 bricks and 2 bases">20 bricks e 2 bases</h3>
+          <p data-pt="accounting, database, deribit, eql, identity, ingest, lifecycle, llm-client, market-data, mel, mel-ui, news, nrepl, options, rate-limit, storage, trader-ui, trading, venue e wire — mais http-api e web-client em bases/ e projects/little-trader como deployable. poly check garante que ninguém importe o interior de outro brick." data-en="accounting, database, deribit, eql, identity, ingest, lifecycle, llm-client, market-data, mel, mel-ui, news, nrepl, options, rate-limit, storage, trader-ui, trading, venue and wire — plus http-api and web-client in bases/ and projects/little-trader as the deployable. poly check enforces that nobody imports another brick's internals.">accounting, database, deribit, eql, identity, ingest, lifecycle, llm-client, market-data, mel, mel-ui, news, nrepl, options, rate-limit, storage, trader-ui, trading, venue e wire — mais http-api e web-client em bases/ e projects/little-trader como deployable. poly check garante que ninguém importe o interior de outro brick.</p>
         </div>
-        <div class="lt-layer__text">
-          <p data-pt="Mel não é um chatbot genérico. Ela é uma assistente local que roda no navegador via Cherry runtime, com acesso total aos dados do sistema — trades, sinais, bricks, métricas de backtest, posições abertas. Ela não alucina. Ela consulta."
-             data-en="Mel is not a generic chatbot. She is a local assistant running in-browser via Cherry runtime, with full access to system data — trades, signals, bricks, backtest metrics, open positions. She doesn't hallucinate. She queries.">
-            Mel não é um chatbot genérico. Ela é uma assistente local que roda no navegador via Cherry runtime, com acesso total aos dados do sistema — trades, sinais, bricks, métricas de backtest, posições abertas. Ela não alucina. Ela consulta.
-          </p>
-          <p data-pt="Quando Mel diz que um padrão apareceu 47 vezes no backtest com 68% de reversão, é porque ela acabou de rodar a query contra o Datomic. Quando sugere apertar o stop, é porque analisou a volatilidade atual contra o ATR histórico. Ela é a ponte entre a intuição do trader e a memória perfeita da máquina."
-             data-en="When Mel says a pattern appeared 47 times in backtest with 68% reversal, it's because she just ran the query against Datomic. When she suggests tightening the stop, it's because she analyzed current volatility against historical ATR. She is the bridge between trader intuition and the machine's perfect memory.">
-            Quando Mel diz que um padrão apareceu 47 vezes no backtest com 68% de reversão, é porque ela acabou de rodar a query contra o Datomic. Quando sugere apertar o stop, é porque analisou a volatilidade atual contra o ATR histórico. Ela é a ponte entre a intuição do trader e a memória perfeita da máquina.
-          </p>
+        <div class="card">
+          <h3 data-pt="Porta venue sem peso" data-en="Zero-weight venue port">Porta venue sem peso</h3>
+          <p data-pt="components/venue não tem HTTP, JSON, Datomic nem Integrant: declara protocolos segregados por capacidade (OrderSource, AccountSource, PerpetualSource pública e BracketSource privada do scalping). Só bases/http-api sabe que o adaptador conectado é Deribit — por isso bb rehearse consegue plugar uma venue simulada e o plano B3 poderia usar outro adaptador." data-en="components/venue has no HTTP, JSON, Datomic or Integrant: it declares capability-segregated protocols (OrderSource, AccountSource, public PerpetualSource and private BracketSource for scalping). Only bases/http-api knows the connected adapter is Deribit — which is why bb rehearse can plug in a pretend venue and the parked B3 plan could use another adapter.">components/venue não tem HTTP, JSON, Datomic nem Integrant: declara protocolos segregados por capacidade (OrderSource, AccountSource, PerpetualSource pública e BracketSource privada do scalping). Só bases/http-api sabe que o adaptador conectado é Deribit — por isso bb rehearse consegue plugar uma venue simulada e o plano B3 poderia usar outro adaptador.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Deribit e apenas Deribit (hoje)" data-en="Deribit and only Deribit (today)">Deribit e apenas Deribit (hoje)</h3>
+          <p data-pt="Única exchange com feed e execução em código atual: autenticação client_credentials enviada no corpo POST (nunca query string), rate limit próprio com orçamento de créditos e adaptador WebSocket. Binance e Hyperliquid não têm conectores na versão atual (nomes antigos aparecem só em exemplos ou em contas contábeis)." data-en="Only exchange with feed and execution in current code: client_credentials auth sent in the POST body (never query strings), own credit-budget rate limiter and WebSocket adapter. Binance and Hyperliquid have no connectors in the current version (old names appear only in test examples or ledger account labels).">Única exchange com feed e execução em código atual: autenticação client_credentials enviada no corpo POST (nunca query string), rate limit próprio com orçamento de créditos e adaptador WebSocket. Binance e Hyperliquid não têm conectores na versão atual (nomes antigos aparecem só em exemplos ou em contas contábeis).</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Dois níveis de mercado" data-en="Two-tier market storage">Dois níveis de mercado</h3>
+          <p data-pt="Datomic guarda catálogo de séries, watermark transacional :series/cold-to e barras quentes recentes; DuckDB (só no brick storage) lê e escreve Parquet particionado à la Hive para o histórico assentado, sem IDs internos de entidade nos caminhos. Consulta de intervalo junta Parquet e Datomic transparentemente marcando cada barra com sua camada. Volumes vivos ficam fora do diretório do repo — imunes a git clean e docker compose down -v." data-en="Datomic holds series catalogue, transactional watermark :series/cold-to and recent hot bars; DuckDB (only in the storage brick) reads and writes Hive-style partitioned Parquet for settled history, with no internal entity IDs in file paths. A range query joins Parquet and Datomic transparently tagging each bar's tier. Live volumes sit outside the repo directory — safe from git clean and docker compose down -v.">Datomic guarda catálogo de séries, watermark transacional :series/cold-to e barras quentes recentes; DuckDB (só no brick storage) lê e escreve Parquet particionado à la Hive para o histórico assentado, sem IDs internos de entidade nos caminhos. Consulta de intervalo junta Parquet e Datomic transparentemente marcando cada barra com sua camada. Volumes vivos ficam fora do diretório do repo — imunes a git clean e docker compose down -v.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Contabilidade e identidade" data-en="Accounting and identity">Contabilidade e identidade</h3>
+          <p data-pt="Execuções reais, taxas, liquidações e resultados do scalping postam em livros de partidas dobradas por dono (user-id) com idempotência e reenvio periódico se uma postagem falhar. Login bcrypt, cookie httpOnly, RBAC fail-closed: :cap/trade-live só para admin; open-orders para admin, trader e dev; client e analyst leem sem ver ordens alheias." data-en="Real fills, fees, settlements and closed scalping results post to per-owner double-entry books (user-id) with idempotency and periodic retry on failure. bcrypt login, httpOnly cookie, fail-closed RBAC: :cap/trade-live admin-only; open-orders for admin, trader and dev; client and analyst roles read without seeing others' orders.">Execuções reais, taxas, liquidações e resultados do scalping postam em livros de partidas dobradas por dono (user-id) com idempotência e reenvio periódico se uma postagem falhar. Login bcrypt, cookie httpOnly, RBAC fail-closed: :cap/trade-live só para admin; open-orders para admin, trader e dev; client e analyst leem sem ver ordens alheias.</p>
+        </div>
+        <div class="card">
+          <h3 data-pt="Controle de versão na tela" data-en="Release versioning on screen">Controle de versão na tela</h3>
+          <p data-pt="A versão nomeada (NATAL2026) fica gravada em release.edn e aparece no login, na barra, em Ajustes › Sistema e em GET /api/version — junto da revisão git exata do build. Você sempre sabe qual código está vigiando suas posições." data-en="The named release (NATAL2026) is stamped into release.edn and shown on the login screen, top bar, Settings › System and GET /api/version — alongside the exact git revision of the build. You always know which code is watching your positions.">A versão nomeada (NATAL2026) fica gravada em release.edn e aparece no login, na barra, em Ajustes › Sistema e em GET /api/version — junto da revisão git exata do build. Você sempre sabe qual código está vigiando suas posições.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- LAYER 5: The Playbook Levels                                   -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <section class="lt-layer" id="playbooks">
+  <!-- Dedicated instances -->
+  <section class="section-pad section-alt" id="instances">
     <div class="container">
-      <div class="lt-layer__header">
-        <span class="lt-layer__number">05</span>
-        <div class="section-tag" data-pt="Os Playbooks" data-en="The Playbooks">Os Playbooks</div>
-        <h2 class="section-title"
-            data-pt="Do crossover ao neural: Estratégia como espectro"
-            data-en="From crossover to neural: Strategy as a spectrum">
-          Do crossover ao neural: Estratégia como espectro
-        </h2>
-      </div>
-      <div class="lt-playbooks">
-        <div class="lt-playbook" data-level="1">
-          <div class="lt-playbook__level">
-            <span data-pt="Nível" data-en="Level">Nível</span> 1</div>
-          <h3 data-pt="Crossovers & Indicadores" data-en="Crossovers & Indicators">Crossovers & Indicadores</h3>
-          <p data-pt="Médias móveis, DEMA, RSI. As ferramentas clássicas. Simples, auditáveis, ponto de entrada para qualquer trader. O sistema não julga — executa."
-             data-en="Moving averages, DEMA, RSI. The classic tools. Simple, auditable, entry point for any trader. The system doesn't judge — it executes.">
-            Médias móveis, DEMA, RSI. As ferramentas clássicas. Simples, auditáveis, ponto de entrada para qualquer trader. O sistema não julga — executa.
-          </p>
+      <div class="section-tag" data-pt="Oferta comercial" data-en="Commercial offering">Oferta comercial</div>
+      <h2 class="section-title" data-pt="Instâncias do Little Trader: infraestrutura soberana por operador" data-en="Little Trader instances: sovereign infrastructure per operator">Instâncias do Little Trader: infraestrutura soberana por operador</h2>
+      <p class="section-lead"
+         data-pt="Escolhemos instância dedicada por isolamento, não multi-tenancy num único banco de corretoras. Sua instância tem seu próprio servidor, Postgres + transactor Datomic, lake Parquet, containers Docker, porta loopback, arquivo de ambiente e chaves de exchange. Quem entra nela está operando (conforme papel RBAC) as contas configuradas nela."
+         data-en="We chose dedicated instances for isolation, not multi-tenancy of brokerages in one shared database. Your instance has its own server, Postgres + Datomic transactor, Parquet lake, Docker containers, loopback port, environment file and exchange keys. Whoever logs into it operates (per RBAC role) the accounts configured on it.">Escolhemos instância dedicada por isolamento, não multi-tenancy num único banco de corretoras. Sua instância tem seu próprio servidor, Postgres + transactor Datomic, lake Parquet, containers Docker, porta loopback, arquivo de ambiente e chaves de exchange. Quem entra nela está operando (conforme papel RBAC) as contas configuradas nela.</p>
+
+      <div class="grid-2" style="margin-bottom:28px;">
+        <div class="card card--teal">
+          <h3 data-pt="Como entregamos e operamos uma instância" data-en="How we deliver and run an instance">Como entregamos e operamos uma instância</h3>
+          <ul class="clean-list">
+            <li data-pt="Provisionamento idempotente de um Ubuntu 24.04 zerado via bb desk:server setup &lt;ssh-target&gt;: Docker + Compose, Babashka, usuário desk dedicado, swap de 4 GB, ufw permitindo somente SSH, fail2ban, atualizações de segurança sem reboot automático, live-restore do Docker e rotação de logs." data-en="Idempotent provisioning of a fresh Ubuntu 24.04 via bb desk:server setup &lt;ssh-target&gt;: Docker + Compose, Babashka, dedicated desk user, 4 GB swap, ufw allowing SSH only, fail2ban, security updates without auto-reboot, Docker live-restore and log rotation.">Provisionamento idempotente de um Ubuntu 24.04 zerado via bb desk:server setup &lt;ssh-target&gt;: Docker + Compose, Babashka, usuário desk dedicado, swap de 4 GB, ufw permitindo somente SSH, fail2ban, atualizações de segurança sem reboot automático, live-restore do Docker e rotação de logs.</li>
+            <li data-pt="Stack de 3 containers (postgres:15-alpine, transactor Datomic Pro e app compilado de um commit específico, sem bind mount de código-fonte). JVM com -Xmx1g e ExitOnOutOfMemoryError + restart unless-stopped: em vez de continuar viva sem a thread que vigia posições, a JVM morre e o Docker a traz limpa." data-en="3-container stack (postgres:15-alpine, Datomic Pro transactor and an app image built from a specific commit, no source bind mount). JVM with -Xmx1g and ExitOnOutOfMemoryError + restart unless-stopped: rather than staying half-alive missing the position-watching thread, the JVM exits and Docker brings it back cleanly.">Stack de 3 containers (postgres:15-alpine, transactor Datomic Pro e app compilado de um commit específico, sem bind mount de código-fonte). JVM com -Xmx1g e ExitOnOutOfMemoryError + restart unless-stopped: em vez de continuar viva sem a thread que vigia posições, a JVM morre e o Docker a traz limpa.</li>
+            <li data-pt="Acesso sem abrir HTTP público: a aplicação escuta apenas em 127.0.0.1:48480 no servidor. Você chega a ela por túnel SSH (bb desk:server tunnel) ou por um container permanente de túnel auto-recuperável com chave exclusiva restrita (restrict, port-forwarding, permitopen=127.0.0.1:48480 — sem shell nem acesso ao Docker)." data-en="Access with zero public HTTP exposure: the app listens only on 127.0.0.1:48480 inside the server. You reach it via SSH tunnel (bb desk:server tunnel) or a self-healing permanent tunnel container using a restricted dedicated key (restrict, port-forwarding, permitopen=127.0.0.1:48480 — no shell or Docker socket).">Acesso sem abrir HTTP público: a aplicação escuta apenas em 127.0.0.1:48480 no servidor. Você chega a ela por túnel SSH (bb desk:server tunnel) ou por um container permanente de túnel auto-recuperável com chave exclusiva restrita (restrict, port-forwarding, permitopen=127.0.0.1:48480 — sem shell nem acesso ao Docker).</li>
+            <li data-pt="Localização: nossa instância de referência roda em Frankfurt (fra1) na DigitalOcean — perto do motor da Deribit (LD4), evitando o geobloqueio do Reino Unido a clientes de varejo. Podemos provisionar na nuvem ou região que combinarmos (desde que suportada pela exchange para a sua jurisdição)." data-en="Location: our reference instance runs in Frankfurt (fra1) on DigitalOcean — near Deribit's matching engine (LD4) and avoiding UK retail geoblocking. We can provision in the cloud or region we agree on (as long as the exchange supports it for your jurisdiction).">Localização: nossa instância de referência roda em Frankfurt (fra1) na DigitalOcean — perto do motor da Deribit (LD4), evitando o geobloqueio do Reino Unido a clientes de varejo. Podemos provisionar na nuvem ou região que combinarmos (desde que suportada pela exchange para a sua jurisdição).</li>
+            <li data-pt="Disciplina de deploy: backup pg_dump obrigatório antes de subir ou baixar versão; regra de nunca reiniciar com posições abertas nas subcontas (o restart interrompe os laços que as vigiam); deploy antes de merge validado olhando a mesa real. Ferramentas bb desk:server cobrem status, up, backup, down, tunnel, copy e push." data-en="Deploy discipline: mandatory pg_dump backup before up or down; rule of never restarting with open positions on subaccounts (restart interrupts their watch loops); pre-merge deploy validated by looking at the live desk. bb desk:server tooling covers status, up, backup, down, tunnel, copy and push.">Disciplina de deploy: backup pg_dump obrigatório antes de subir ou baixar versão; regra de nunca reiniciar com posições abertas nas subcontas (o restart interrompe os laços que as vigiam); deploy antes de merge validado olhando a mesa real. Ferramentas bb desk:server cobrem status, up, backup, down, tunnel, copy e push.</li>
+            <li data-pt="Duas formas de entregar suas credenciais: você mesmo digita as chaves no servidor via SSH (nunca por chat, e-mail ou Git), ou configuramos na sua presença. Recomendamos chaves com trade sem withdraw e whitelist do IP da instância." data-en="Two ways to handle your credentials: you type the keys on the server yourself over SSH (never via chat, email or Git), or we configure them in your presence. We recommend trade-only keys with no withdraw permission and IP whitelist for the instance.">Duas formas de entregar suas credenciais: você mesmo digita as chaves no servidor via SSH (nunca por chat, e-mail ou Git), ou configuramos na sua presença. Recomendamos chaves com trade sem withdraw e whitelist do IP da instância.</li>
+          </ul>
         </div>
-        <div class="lt-playbook" data-level="2">
-          <div class="lt-playbook__level">
-            <span data-pt="Nível" data-en="Level">Nível</span> 2</div>
-          <h3 data-pt="Renko Bricks & Padrões" data-en="Renko Bricks & Patterns">Renko Bricks & Padrões</h3>
-          <p data-pt="Renko filtra o ruído. Cada brick é uma decisão do mercado. Single-brick, double-brick, multi-brick — padrões detectados por Clara Rules como fatos lógicos, não heurísticas frágeis."
-             data-en="Renko filters the noise. Each brick is a market decision. Single-brick, double-brick, multi-brick — patterns detected by Clara Rules as logical facts, not fragile heuristics.">
-            Renko filtra o ruído. Cada brick é uma decisão do mercado. Single-brick, double-brick, multi-brick — padrões detectados por Clara Rules como fatos lógicos, não heurísticas frágeis.
-          </p>
-        </div>
-        <div class="lt-playbook" data-level="3">
-          <div class="lt-playbook__level">
-            <span data-pt="Nível" data-en="Level">Nível</span> 3</div>
-          <h3 data-pt="Convexidade & Volatilidade" data-en="Convexity & Volatility">Convexidade & Volatilidade</h3>
-          <p data-pt="Estratégia de convexidade: perder pouco muitas vezes, ganhar muito poucas vezes. Regime de volatilidade via ATR percentile, posicionamento dinâmico, trailing stops adaptativos. O edge não está na previsão — está na assimetria."
-             data-en="Convexity strategy: lose small many times, win big few times. Volatility regime via ATR percentile, dynamic positioning, adaptive trailing stops. The edge isn't in prediction — it's in asymmetry.">
-            Estratégia de convexidade: perder pouco muitas vezes, ganhar muito poucas vezes. Regime de volatilidade via ATR percentile, posicionamento dinâmico, trailing stops adaptativos. O edge não está na previsão — está na assimetria.
-          </p>
-        </div>
-        <div class="lt-playbook" data-level="4">
-          <div class="lt-playbook__level">
-            <span data-pt="Nível" data-en="Level">Nível</span> 4</div>
-          <h3 data-pt="Opções & Estruturas" data-en="Options & Structures">Opções & Estruturas</h3>
-          <p data-pt="Venda de volatilidade em cripto com Deribit. Near-expiry, spreads, gestão de gregas. O mesmo motor, os mesmos dados, um instrumento diferente para capturar o prêmio do tempo."
-             data-en="Volatility selling in crypto with Deribit. Near-expiry, spreads, greeks management. Same engine, same data, a different instrument to capture the time premium.">
-            Venda de volatilidade em cripto com Deribit. Near-expiry, spreads, gestão de gregas. O mesmo motor, os mesmos dados, um instrumento diferente para capturar o prêmio do tempo.
-          </p>
-        </div>
-        <div class="lt-playbook lt-playbook--frontier" data-level="5">
-          <div class="lt-playbook__level">
-            <span data-pt="Nível" data-en="Level">Nível</span> 5</div>
-          <h3 data-pt="Quant NN & LLM Advisory" data-en="Quant NN & LLM Advisory">Quant NN & LLM Advisory</h3>
-          <p data-pt="Redes neurais treinadas em features extraídas dos bricks. LLM advisory ponderado por confiança. Não para substituir o trader — para dar a ele uma memória de 100.000 trades e um instinto calibrado por dados."
-             data-en="Neural networks trained on features extracted from bricks. LLM advisory weighted by confidence. Not to replace the trader — to give them a memory of 100,000 trades and an instinct calibrated by data.">
-            Redes neurais treinadas em features extraídas dos bricks. LLM advisory ponderado por confiança. Não para substituir o trader — para dar a ele uma memória de 100.000 trades e um instinto calibrado por dados.
-          </p>
+
+        <div class="card">
+          <h3 data-pt="O que já existe versus o que combinamos no escopo" data-en="What already exists versus what we scope together">O que já existe versus o que combinamos no escopo</h3>
+          <p><span class="badge badge--existe" data-pt="existe" data-en="exists">existe</span> <strong style="font-size:0.85rem;margin-left:6px;" data-pt="Pronto e em uso hoje" data-en="Ready and in use today">Pronto e em uso hoje</strong></p>
+          <ul class="clean-list" style="margin-bottom:16px;">
+            <li data-pt="Script completo de preparo de servidor, deploy por SSH, backup pg_dump e túneis restritos." data-en="Complete server setup, SSH deploy, pg_dump backup and restricted tunnel scripts.">Script completo de preparo de servidor, deploy por SSH, backup pg_dump e túneis restritos.</li>
+            <li data-pt="As três mesas NATAL2026 com isolamento por subconta/chave, RBAC e Mel configurável." data-en="All three NATAL2026 desks with subaccount/key isolation, RBAC and configurable Mel.">As três mesas NATAL2026 com isolamento por subconta/chave, RBAC e Mel configurável.</li>
+            <li data-pt="Ambiente bb rehearse com venue simulada para demonstrar fluxos de ordem sem risco real." data-en="bb rehearse environment with simulated venue to demo order flows with zero real risk.">Ambiente bb rehearse com venue simulada para demonstrar fluxos de ordem sem risco real.</li>
+            <li data-pt="Base Kubernetes em infra/kubernetes (Kustomize + overlay local k3d, NetworkPolicies, PVC Retain, imagens não-root) — topologia de instância única." data-en="Kubernetes base in infra/kubernetes (Kustomize + local k3d overlay, NetworkPolicies, Retain PVCs, non-root images) — single-instance topology.">Base Kubernetes em infra/kubernetes (Kustomize + overlay local k3d, NetworkPolicies, PVC Retain, imagens não-root) — topologia de instância única.</li>
+          </ul>
+          <p><span class="badge badge--ideia" data-pt="roadmap / combinado por projeto" data-en="roadmap / scoped per project">roadmap / combinado por projeto</span></p>
+          <ul class="clean-list">
+            <li data-pt="Domínio próprio e HTTPS público por instância: hoje o acesso padrão é túnel SSH; expor na web exige Ingress/proxy HTTPS, LITTLE_COOKIE_SECURE=true, LITTLE_JWT_SECRET estável/rotacionado e troca das credenciais admin iniciais (checklist em docs/deployment.md). Também base K8s não inclui hoje Ingress, certificados, backup agendado ou HA." data-en="Custom domain and public HTTPS per instance: today's default is SSH tunnel; web exposure requires an HTTPS Ingress/proxy, LITTLE_COOKIE_SECURE=true, stable/rotated LITTLE_JWT_SECRET and initial admin credential rotation (checklist in docs/deployment.md). The K8s base also ships today without Ingress, certificates, scheduled backups or HA.">Domínio próprio e HTTPS público por instância: hoje o acesso padrão é túnel SSH; expor na web exige Ingress/proxy HTTPS, LITTLE_COOKIE_SECURE=true, LITTLE_JWT_SECRET estável/rotacionado e troca das credenciais admin iniciais (checklist em docs/deployment.md). Também base K8s não inclui hoje Ingress, certificados, backup agendado ou HA.</li>
+            <li data-pt="Alta disponibilidade multi-região, failover automático e distribuição de segredos por cofre: roadmap declarado — hoje failover de storage é single-instance com janela planejada." data-en="Multi-region high availability, automatic failover and vault-based secret distribution: declared roadmap — storage failover today is single-instance with planned maintenance windows.">Alta disponibilidade multi-região, failover automático e distribuição de segredos por cofre: roadmap declarado — hoje failover de storage é single-instance com janela planejada.</li>
+            <li data-pt="Control plane multi-cliente ou faturamento SaaS automático: inexistente por desenho — cada cliente tem sua instância isolada e contrato direto com a 4coders." data-en="Multi-client control plane or automated SaaS billing: non-existent by design — each client gets an isolated instance and a direct contract with 4coders.">Control plane multi-cliente ou faturamento SaaS automático: inexistente por desenho — cada cliente tem sua instância isolada e contrato direto com a 4coders.</li>
+            <li data-pt="Planos e preços: não há tabela pública de preços embutida no produto — montamos a proposta por instância (infraestrutura + setup + mesas habilitadas + acompanhamento) após a conversa inicial." data-en="Pricing tiers: there is no public pricing table built into the product — we quote per instance (infrastructure + setup + enabled desks + ongoing support) after the initial conversation.">Planos e preços: não há tabela pública de preços embutida no produto — montamos a proposta por instância (infraestrutura + setup + mesas habilitadas + acompanhamento) após a conversa inicial.</li>
+          </ul>
         </div>
       </div>
+
+      <div class="contact__grid" style="margin-top:32px;">
+        <a href="mailto:contato@4coders.com.br?subject=Inst%C3%A2ncia%20do%20Little%20Trader%20%E2%80%94%20escopo" class="contact-card">
+          <div class="contact-card__icon">✉️</div>
+          <span data-pt="Solicitar proposta de instância" data-en="Request an instance proposal">Solicitar proposta de instância</span>
+        </a>
+        <a href="index.html#contact" class="contact-card">
+          <div class="contact-card__icon">↔</div>
+          <span data-pt="Ver também: apps na LEVE" data-en="Also see: apps on LEVE">Ver também: apps na LEVE</span>
+        </a>
+      </div>
+      <p style="font-size:0.8125rem;color:var(--color-text-muted);text-align:center;margin-top:20px;"
+         data-pt="Aviso: derivativos envolvem risco real de perda. O Little Trader é ferramenta de decisão, execução e controle — não recomendação de investimento nem promessa de rentabilidade. Capturas internas nesta página foram feitas em ambiente local de ensaio (bb rehearse) com mercado público e conta/ordens simuladas em memória, sem chaves reais."
+         data-en="Disclaimer: derivatives carry real risk of loss. Little Trader is a decision, execution and control tool — not investment advice or a promise of returns. Interior screenshots on this page were taken in a local rehearsal environment (bb rehearse) with public market data and in-memory simulated account/orders, with no real keys.">Aviso: derivativos envolvem risco real de perda. O Little Trader é ferramenta de decisão, execução e controle — não recomendação de investimento nem promessa de rentabilidade. Capturas internas nesta página foram feitas em ambiente local de ensaio (bb rehearse) com mercado público e conta/ordens simuladas em memória, sem chaves reais.</p>
     </div>
   </section>
 
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- LAYER 6: The Architecture Summary                              -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <section class="lt-layer lt-layer--alt" id="architecture">
-    <div class="container">
-      <div class="lt-layer__header">
-        <span class="lt-layer__number">06</span>
-        <div class="section-tag" data-pt="A Arquitetura" data-en="The Architecture">A Arquitetura</div>
-        <h2 class="section-title"
-            data-pt="Um sistema, não uma coleção de ferramentas"
-            data-en="A system, not a collection of tools">
-          Um sistema, não uma coleção de ferramentas
-        </h2>
-      </div>
-      <div class="lt-arch-flow">
-        <div class="lt-arch-node">
-          <div class="lt-arch-node__icon">🌊</div>
-          <h4>Deribit WS</h4>
-          <p data-pt="Tick data" data-en="Tick data">Tick data</p>
-        </div>
-        <div class="lt-arch-arrow">→</div>
-        <div class="lt-arch-node">
-          <div class="lt-arch-node__icon">⚡</div>
-          <h4>fs-worker</h4>
-          <p data-pt="Captura & persiste" data-en="Capture & persist">Captura & persiste</p>
-        </div>
-        <div class="lt-arch-arrow">→</div>
-        <div class="lt-arch-node">
-          <div class="lt-arch-node__icon">📡</div>
-          <h4>Pulsar</h4>
-          <p data-pt="Streams imutáveis" data-en="Immutable streams">Streams imutáveis</p>
-        </div>
-        <div class="lt-arch-arrow">→</div>
-        <div class="lt-arch-node">
-          <div class="lt-arch-node__icon">🧱</div>
-          <h4>Renko + Clara</h4>
-          <p data-pt="Bricks & sinais" data-en="Bricks & signals">Bricks & sinais</p>
-        </div>
-        <div class="lt-arch-arrow">→</div>
-        <div class="lt-arch-node">
-          <div class="lt-arch-node__icon">🧠</div>
-          <h4>Mel + Engine</h4>
-          <p data-pt="Decisão & execução" data-en="Decision & execution">Decisão & execução</p>
-        </div>
-        <div class="lt-arch-arrow">→</div>
-        <div class="lt-arch-node">
-          <div class="lt-arch-node__icon">💎</div>
-          <h4>Datomic</h4>
-          <p data-pt="Memória eterna" data-en="Eternal memory">Memória eterna</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <!-- DOCUMENTATION (v0.01 docs viewer, nested below)                -->
-  <!-- ═══════════════════════════════════════════════════════════════ -->
-  <section class="lt-docs-section" id="docs">
-    <div class="container">
-      <div class="lt-layer__header">
-        <div class="section-tag" data-pt="Documentação Completa" data-en="Full Documentation">Documentação Completa</div>
-        <h2 class="section-title"
-            data-pt="Leia o código. Entenda a decisão."
-            data-en="Read the code. Understand the decision.">
-          Leia o código. Entenda a decisão.
-        </h2>
-        <p class="lt-docs-section__sub"
-           data-pt="Toda a documentação técnica, guias de arquitetura e materiais de aprendizado."
-           data-en="All technical documentation, architecture guides, and learning materials.">
-          Toda a documentação técnica, guias de arquitetura e materiais de aprendizado.
-        </p>
-        <a href="https://github.com/4coders-com-br/little-trader-docs-and-learn" class="btn btn--outline" target="_blank" rel="noopener"
-           data-pt="📂 Repositório no GitHub" data-en="📂 Repository on GitHub">📂 Repositório no GitHub</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Docs Viewer -->
-  <div class="trader-container" id="docsViewer">
-    <aside class="trader-sidebar">
-      <div class="trader-sidebar__header">
-        <h2 data-pt="Navegação" data-en="Navigation">Navegação</h2>
-      </div>
-      <div class="trader-sidebar__categories" id="docsCategories"></div>
-    </aside>
-    <main class="trader-docs">
-      <div class="trader-docs__content" id="docsContent">
-        <div class="trader-docs__placeholder">
-          <div class="trader-docs__empty-state">
-            <p data-pt="Selecione um documento na barra lateral" data-en="Select a document from the sidebar">Selecione um documento na barra lateral</p>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <!-- Footer -->
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
         <a href="index.html" class="nav__logo">
           <span class="logo-4">4</span><span class="logo-coders">coders</span>
         </a>
-        <p data-pt="Engenharia de Software." data-en="Software engineering.">Engenharia de Software.</p>
+        <p data-pt="Software Studio · Engenharia de Software. Atualizado em dezembro de 2026." data-en="Software Studio · Software engineering. Updated December 2026.">Software Studio · Engenharia de Software. Atualizado em dezembro de 2026.</p>
       </div>
       <div class="footer__links">
-        <a href="index.html" data-pt="Home" data-en="Home">Home</a>
-        <a href="#stream" data-pt="Stream" data-en="Stream">Stream</a>
-        <a href="#engine" data-pt="Motor" data-en="Engine">Motor</a>
-        <a href="#mel" data-pt="Mel" data-en="Mel">Mel</a>
-        <a href="#docs" data-pt="Docs" data-en="Docs">Docs</a>
-        <a href="https://github.com/4coders-com-br/little-trader-docs-and-learn" target="_blank" rel="noopener">GitHub</a>
+        <a href="index.html#vision" data-pt="Visão" data-en="Vision">Visão</a>
+        <a href="products.html" data-pt="Apps na LEVE" data-en="Apps on LEVE">Apps na LEVE</a>
+        <a href="trader.html" data-pt="Little Trader" data-en="Little Trader">Little Trader</a>
+        <a href="mel.html" data-pt="Mel" data-en="Mel">Mel</a>
+        <a href="index.html#contact" data-pt="Contato" data-en="Contact">Contato</a>
       </div>
     </div>
   </footer>
 
+  <figure class="lightbox" id="lightbox" role="dialog" aria-label="Captura ampliada">
+    <img src="" alt="">
+    <figcaption></figcaption>
+  </figure>
+
   <script src="js/main.js"></script>
-  <script src="js/trader-docs.js"></script>
+  <script src="js/products.js"></script>
 </body>
 </html>
